@@ -8096,7 +8096,7 @@ body[data-theme="light"] .proto-code-terminal {
 }
 
 /* 3. Fitts's Law — Minimum 44x44px Invisible Tap Targets on Small Icon Buttons */
-.case-password-toggle,
+/* Note: .case-password-toggle stays position: absolute (already anchors ::before) */
 .fold-lock-icon-btn,
 .leo-nav-logo,
 .leo-nav-home-btn {
