@@ -67,10 +67,21 @@ body[data-theme="dark"] {
   --font-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Google Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Smooth Easing (No vertical overshoot on slot-text so cloned text never bounces past the button) */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-slot: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Named Motion Tokens (charles-ux-animation) */
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);        /* entering, leaving, answering input */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* moving or resizing on screen */
+  --dur-press: 150ms;                                /* press, hover, colour */
+  --dur-tooltip-in: 125ms;
+  --dur-tooltip-out: 90ms;
+  --dur-modal-in: 220ms;
+  --dur-modal-out: 160ms;
+  --dur-enter: 350ms;
+  --dur-move: 300ms;
+
+  /* Legacy aliases mapped to named tokens */
+  --ease-out-expo: var(--ease-out);
+  --ease-slot: var(--ease-out);
+  --ease-spring: var(--ease-out);
 }
 
 body[data-theme="light"] {
@@ -2221,7 +2232,11 @@ body[data-theme="light"] .leo-work-card:hover .leo-work-cover {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition:
+    background-color var(--dur-press) ease,
+    color var(--dur-press) ease,
+    border-color var(--dur-press) ease,
+    scale var(--dur-press) var(--ease-out);
 }
 
 .sk-dunzo-case-tab:hover {
@@ -2400,7 +2415,11 @@ body[data-theme="light"] .leo-work-card:hover .leo-work-cover {
   padding: 7px 14px;
   font-size: 12px;
   font-weight: 600;
-  transition: all 0.25s ease;
+  transition:
+    background-color var(--dur-press) ease,
+    color var(--dur-press) ease,
+    border-color var(--dur-press) ease,
+    scale var(--dur-press) var(--ease-out);
 }
 
 @media (max-width: 768px) {
@@ -5310,21 +5329,20 @@ body[data-theme="light"] .case-h3-italic {
   transform: translateY(-2px);
 }
 
-/* Scroll Reveal Utility (Framer-style spring entrance as user scrolls down) */
+/* Scroll Reveal Utility (charles-ux-animation Entrances: 350ms ease-out, subtle rise + 2px blur) */
 .framer-reveal {
   opacity: 0;
-  transform: translateY(34px) scale(0.985);
-  filter: blur(4px);
+  transform: translateY(12px);
+  filter: blur(2px);
   transition:
-    opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
-  will-change: opacity, transform, filter;
+    opacity var(--dur-enter) var(--ease-out) var(--reveal-delay, 0s),
+    transform var(--dur-enter) var(--ease-out) var(--reveal-delay, 0s),
+    filter var(--dur-enter) var(--ease-out) var(--reveal-delay, 0s);
 }
 
 .framer-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
   filter: blur(0px);
 }
 
@@ -5917,8 +5935,8 @@ body.case-study-body.is-locked .leo-footer {
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--dur-modal-in) var(--ease-out),
+    visibility var(--dur-modal-in) var(--ease-out);
 }
 
 body[data-theme="light"] .case-password-gate {
@@ -5929,6 +5947,7 @@ body[data-theme="light"] .case-password-gate {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition-duration: var(--dur-modal-out);
 }
 
 .case-password-card {
@@ -5943,8 +5962,8 @@ body[data-theme="light"] .case-password-gate {
     0 4px 16px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   text-align: center;
-  transform: translateY(0) scale(1);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1);
+  transition: transform var(--dur-modal-in) var(--ease-out);
 }
 
 body[data-theme="light"] .case-password-card {
@@ -5955,7 +5974,8 @@ body[data-theme="light"] .case-password-card {
 }
 
 .case-password-gate.is-hidden .case-password-card {
-  transform: translateY(12px) scale(0.96);
+  transform: scale(0.97);
+  transition-duration: var(--dur-modal-out);
 }
 
 .case-password-icon {
@@ -6150,14 +6170,15 @@ body[data-theme="light"] .case-password-card {
 
 @keyframes caseGateShake {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-6px); }
-  80% { transform: translateX(6px); }
+  16% { transform: translateX(-10px); }
+  33% { transform: translateX(10px); }
+  50% { transform: translateX(-6px); }
+  66% { transform: translateX(6px); }
+  83% { transform: translateX(-3px); }
 }
 
 .case-password-card.is-shaking {
-  animation: caseGateShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: caseGateShake 360ms var(--ease-out);
 }
 
 /* ==========================================================================
@@ -8022,6 +8043,156 @@ body[data-theme="light"] .proto-code-terminal {
     transform: translate3d(0, 0, 20px) rotate(0deg) scale(1);
   }
 }
+
+/* ==========================================================================
+   CHARLES UX ANIMATION LAWS — Theme Switch, Press, Tap Targets, Loops, Touch & Reduced Motion
+   ========================================================================== */
+
+/* 1. Instant Theme Switch (Recipes: Theme switch — all colours land on one frame) */
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+  transition: none !important;
+}
+
+/* 2. Tactile Press Feedback (Recipes: Press — scale 0.97, 150ms --ease-out on buttons/chips/icon buttons) */
+.leo-nav-cta,
+.leo-nav-logo,
+.leo-nav-home-btn,
+.leo-theme-switch,
+.fold-unfold-pill,
+.fold-lock-icon-btn,
+.fold-cta,
+.fold-scroll-work-btn,
+.fold-connect-btn,
+.proto-portal-cta,
+.case-password-submit,
+.case-password-toggle,
+.sk-dunzo-case-tab,
+.back-to-top-btn,
+.case-back-btn {
+  transition-property: background-color, color, border-color, opacity, transform, scale;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+
+.leo-nav-cta:active:not(:disabled, [data-dense]),
+.leo-nav-logo:active:not(:disabled, [data-dense]),
+.leo-nav-home-btn:active:not(:disabled, [data-dense]),
+.leo-theme-switch:active:not(:disabled, [data-dense]),
+.fold-unfold-pill:active:not(:disabled, [data-dense]),
+.fold-lock-icon-btn:active:not(:disabled, [data-dense]),
+.fold-cta:active:not(:disabled, [data-dense]),
+.fold-scroll-work-btn:active:not(:disabled, [data-dense]),
+.fold-connect-btn:active:not(:disabled, [data-dense]),
+.proto-portal-cta:active:not(:disabled, [data-dense]),
+.case-password-submit:active:not(:disabled, [data-dense]),
+.case-password-toggle:active:not(:disabled, [data-dense]),
+.sk-dunzo-case-tab:active:not(:disabled, [data-dense]),
+.back-to-top-btn:active:not(:disabled, [data-dense]),
+.case-back-btn:active:not(:disabled, [data-dense]) {
+  scale: 0.97;
+}
+
+/* 3. Fitts's Law — Minimum 44x44px Invisible Tap Targets on Small Icon Buttons */
+.case-password-toggle,
+.fold-lock-icon-btn,
+.leo-nav-logo,
+.leo-nav-home-btn {
+  position: relative;
+}
+
+.case-password-toggle::before,
+.fold-lock-icon-btn::before,
+.leo-nav-logo::before,
+.leo-nav-home-btn::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+
+/* 4. Pause Ambient Loops While Offscreen (Techniques: Loops) */
+.is-offscreen,
+.is-offscreen * {
+  animation-play-state: paused !important;
+}
+
+/* 5. Turn Off Sticky Hover Transforms on Touch Screens (Anticipation, press & hover) */
+@media (hover: none), (pointer: coarse) {
+  .leo-work-card:hover,
+  .leo-work-card:hover .leo-work-media img,
+  .leo-work-card:hover .leo-work-media video,
+  .leo-nav-cta:hover,
+  .fold-unfold-pill:hover,
+  .fold-lock-icon-btn:hover,
+  .fold-cta:hover,
+  .fold-connect-btn:hover,
+  .case-password-submit:hover {
+    transform: none;
+  }
+}
+
+/* 6. Comprehensive Reduced Motion (Verify: Reduced motion — no motion/scale/rotate/blur/loops, keep opacity/colour) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .framer-reveal {
+    transform: none !important;
+    filter: none !important;
+    transition: opacity var(--dur-press) ease !important;
+  }
+
+  .case-password-gate.is-hidden .case-password-card,
+  .case-password-card {
+    transform: none !important;
+  }
+
+  .case-password-card.is-shaking {
+    animation: none !important;
+  }
+
+  .leo-work-card,
+  .leo-work-card *,
+  .slot-text-primary,
+  .slot-text-clone,
+  .proto-portal-cta-arrow,
+  .ai-flow-chip,
+  .hero-rocket-stage,
+  .hero-rocket-stage *,
+  .fold-float-device,
+  .fold-floor-shadow,
+  .fold-inside-name .fold-name-line,
+  .fold-call-name {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+
+  .leo-nav-cta:active,
+  .leo-nav-logo:active,
+  .leo-nav-home-btn:active,
+  .leo-theme-switch:active,
+  .fold-unfold-pill:active,
+  .fold-lock-icon-btn:active,
+  .fold-cta:active,
+  .fold-scroll-work-btn:active,
+  .fold-connect-btn:active,
+  .proto-portal-cta:active,
+  .case-password-submit:active,
+  .case-password-toggle:active,
+  .sk-dunzo-case-tab:active,
+  .back-to-top-btn:active,
+  .case-back-btn:active {
+    scale: 1 !important;
+  }
+}
+
 
 
 

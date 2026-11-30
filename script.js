@@ -46,10 +46,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      const root = document.documentElement;
       const current = document.body.getAttribute('data-theme') || 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-changing');
       document.body.setAttribute('data-theme', next);
-      btn.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
+      document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+        b.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
+      });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          root.classList.remove('theme-changing');
+        });
+      });
       try {
         sessionStorage.setItem('ian-theme-session', next);
       } catch (_) {}
@@ -958,10 +967,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isUnlocked) {
       document.body.classList.remove('is-locked');
       gate.classList.add('is-hidden');
+      gate.inert = true;
       syncCaseStudyPrototypeLinks();
     } else {
       document.body.classList.add('is-locked');
       gate.classList.remove('is-hidden');
+      gate.inert = false;
 
       const form = document.getElementById('case-password-form');
       const input = document.getElementById('case-password-input');
@@ -998,6 +1009,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try { sessionStorage.setItem(AUTH_STORAGE_KEY, CASE_PASSWORD_HASH); } catch (ex) {}
             document.body.classList.remove('is-locked');
             gate.classList.add('is-hidden');
+            gate.inert = true;
             syncCaseStudyPrototypeLinks();
             input.blur();
           } else {
@@ -1026,6 +1038,7 @@ document.addEventListener('DOMContentLoaded', () => {
         protoGate = document.createElement('div');
         protoGate.id = 'proto-password-gate';
         protoGate.className = 'case-password-gate is-hidden';
+        protoGate.inert = true;
         protoGate.innerHTML = `
           <div class="case-password-card" role="dialog" aria-modal="true" aria-labelledby="proto-gate-title">
             <div class="case-password-icon" aria-hidden="true">
@@ -1076,6 +1089,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const closeProtoGate = () => {
         protoGate.classList.add('is-hidden');
+        protoGate.inert = true;
         pendingProtoUrl = null;
         if (protoInput) {
           protoInput.value = '';
@@ -1086,6 +1100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const openProtoGate = (targetUrl) => {
         pendingProtoUrl = targetUrl.split('#')[0];
+        protoGate.inert = false;
         protoGate.classList.remove('is-hidden');
         if (protoInput) {
           protoInput.value = '';
@@ -1367,6 +1382,26 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       startBriefTimer();
+    }
+  }
+
+  /* =========================================================================
+     12. PAUSE AMBIENT LOOPS OFFSCREEN (charles-ux-animation: Loops)
+     ========================================================================= */
+  if ('IntersectionObserver' in window) {
+    const loopTargets = document.querySelectorAll(
+      '.fold-float-device, .fold-floor-shadow.is-floating-shadow, .fold-inside-name, .fold-call-name, .ai-ecosystem-diagram'
+    );
+    if (loopTargets.length) {
+      const loopObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+          });
+        },
+        { rootMargin: '80px 0px' }
+      );
+      loopTargets.forEach((el) => loopObserver.observe(el));
     }
   }
 });
