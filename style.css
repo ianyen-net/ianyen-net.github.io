@@ -4445,7 +4445,7 @@ body[data-theme="light"] .leo-magnetic-btn.is-secondary.is-palette-blush {
 .case-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -4456,11 +4456,11 @@ body[data-theme="light"] .leo-magnetic-btn.is-secondary.is-palette-blush {
 }
 
 .case-eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent);
+  content: '/';
+  font-weight: 700;
+  color: currentColor;
+  opacity: 0.72;
+  background: none;
 }
 
 .case-title {
@@ -6657,11 +6657,13 @@ body[data-theme="light"] .principle-num {
 }
 
 .case-eyebrow::before {
-  background: #88E2AC;
+  background: none;
+  color: #88E2AC;
 }
 
 body[data-theme="light"] .case-eyebrow::before {
-  background: #146C2E;
+  background: none;
+  color: #146C2E;
 }
 
 .metric-value,
