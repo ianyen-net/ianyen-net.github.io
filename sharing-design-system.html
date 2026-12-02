@@ -427,10 +427,25 @@
           <img src="assets/mocks/sk_signedout_s333_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by Sign in button and redirecting to a blank start screen" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
         </div>
 
-        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: 2 Interactive Turns Before the Sign-In Prompt</h4>
-        <p class="case-body">For shared text conversations, we removed the immediate login gate and gave signed-out recipients a live, interactive taste of Gemini right in context. Recipients land directly on the shared response with one-tap follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and an active <strong>Continue chat</strong> composer. They can interact with the content and model for <strong>2 full turns</strong> before Gemini surfaces a contextual <strong>"Sign in to save this chat"</strong> sheet, letting value earn the conversion instead of forcing a cold wall.</p>
+        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
+        <p class="case-body">For shared text conversations, we removed the immediate login wall and gave signed-out recipients a live, interactive taste of Gemini right in context, landing directly on the shared response with one-tap follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and an active <strong>Continue chat</strong> composer. Rather than guessing the right gating threshold, we designed a three-arm experiment before ramping to measure drop-off rates at each friction point and find the balance between letting users experience Gemini and capturing sign-ins:</p>
 
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
+        <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Arm 1 &middot; 1-Turn Trial</h4>
+            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Arm 2 &middot; 2-Turn Trial</h4>
+            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Arm 3 &middot; Dismissible Gate on Submit</h4>
+            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
+          </div>
+        </div>
+
+        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER (ARM 2) &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
         <div class="mock-grid-4 framer-reveal">
           <div class="mock-col">
             <p class="case-caption">1. LAND IN CONTEXT</p>
