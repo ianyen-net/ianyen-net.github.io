@@ -8089,7 +8089,7 @@ body[data-theme="light"] .proto-code-terminal {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 44px;
-  cursor: pointer;
+  cursor: default;
 }
 
 .leo-work-card .leo-work-caption {
@@ -8164,14 +8164,6 @@ body[data-theme="light"] .leo-work-tag {
     scale var(--dur-press) var(--ease-out);
 }
 
-.leo-work-cta-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-}
-
-.leo-work-card:hover .leo-work-cta-btn,
 .leo-work-cta-btn:hover,
 .leo-work-cta-btn:focus-visible {
   background: #9DD2FF;
@@ -8180,29 +8172,25 @@ body[data-theme="light"] .leo-work-tag {
   outline: none;
 }
 
-/* Per-card View Case Study button hover colors matched to each project's title & cover palette */
-#project-ai-contacts:hover .leo-work-cta-btn,
+/* Per-card View Case Study button hover colors matched to each project's title & cover palette (button hover only) */
 #project-ai-contacts .leo-work-cta-btn:hover,
 #project-ai-contacts .leo-work-cta-btn:focus-visible {
   background: #F06292;
   color: #0B0B0B;
 }
 
-#project-sharekit:hover .leo-work-cta-btn,
 #project-sharekit .leo-work-cta-btn:hover,
 #project-sharekit .leo-work-cta-btn:focus-visible {
   background: #689DF6;
   color: #0B0B0B;
 }
 
-#project-contacts-editor:hover .leo-work-cta-btn,
 #project-contacts-editor .leo-work-cta-btn:hover,
 #project-contacts-editor .leo-work-cta-btn:focus-visible {
   background: #B5C98E;
   color: #0B0B0B;
 }
 
-#project-sonicare:hover .leo-work-cta-btn,
 #project-sonicare .leo-work-cta-btn:hover,
 #project-sonicare .leo-work-cta-btn:focus-visible {
   background: #5FA8D3;
@@ -8218,7 +8206,6 @@ body[data-theme="light"] .leo-work-cta-btn {
   color: #FFFFFF;
 }
 
-body[data-theme="light"] .leo-work-card:hover .leo-work-cta-btn,
 body[data-theme="light"] .leo-work-cta-btn:hover,
 body[data-theme="light"] .leo-work-cta-btn:focus-visible {
   background: #192967;
@@ -8226,28 +8213,24 @@ body[data-theme="light"] .leo-work-cta-btn:focus-visible {
   box-shadow: none;
 }
 
-body[data-theme="light"] #project-ai-contacts:hover .leo-work-cta-btn,
 body[data-theme="light"] #project-ai-contacts .leo-work-cta-btn:hover,
 body[data-theme="light"] #project-ai-contacts .leo-work-cta-btn:focus-visible {
   background: #C2185B;
   color: #FFFFFF;
 }
 
-body[data-theme="light"] #project-sharekit:hover .leo-work-cta-btn,
 body[data-theme="light"] #project-sharekit .leo-work-cta-btn:hover,
 body[data-theme="light"] #project-sharekit .leo-work-cta-btn:focus-visible {
   background: #1B6EF3;
   color: #FFFFFF;
 }
 
-body[data-theme="light"] #project-contacts-editor:hover .leo-work-cta-btn,
 body[data-theme="light"] #project-contacts-editor .leo-work-cta-btn:hover,
 body[data-theme="light"] #project-contacts-editor .leo-work-cta-btn:focus-visible {
   background: #4F6826;
   color: #FFFFFF;
 }
 
-body[data-theme="light"] #project-sonicare:hover .leo-work-cta-btn,
 body[data-theme="light"] #project-sonicare .leo-work-cta-btn:hover,
 body[data-theme="light"] #project-sonicare .leo-work-cta-btn:focus-visible {
   background: #1B6294;
@@ -8259,7 +8242,6 @@ body[data-theme="light"] #project-sonicare .leo-work-cta-btn:focus-visible {
   transition: transform var(--dur-press) var(--ease-out);
 }
 
-.leo-work-card:hover .leo-work-cta-btn span,
 .leo-work-cta-btn:hover span,
 .leo-work-cta-btn:focus-visible span {
   transform: translateX(4px);
