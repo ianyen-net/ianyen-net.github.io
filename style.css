@@ -8140,14 +8140,38 @@ body[data-theme="light"] .proto-code-terminal {
 }
 
 /* ==========================================================================
-   CASE STUDY HOOKS, ARCHIVED CARD DE-EMPHASIS & DIRECT PROTOTYPE LAUNCHER
+   HORIZONTAL CASE STUDY ROWS, HOOKS & DIRECT PROTOTYPE LAUNCHER
    ========================================================================== */
+.leo-work-grid {
+  grid-template-columns: 1fr;
+  gap: 56px;
+}
+
+.leo-work-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.leo-work-card .leo-work-caption {
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.leo-work-card .leo-work-title {
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.15;
+}
+
 .leo-work-hook {
   font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.48;
+  font-size: 15px;
+  line-height: 1.58;
   color: var(--text-secondary);
-  max-width: 44ch;
+  max-width: 48ch;
   margin: 0;
 }
 
@@ -8155,33 +8179,45 @@ body[data-theme="light"] .leo-work-hook {
   color: #4A5160;
 }
 
-/* De-emphasized / Greyed-Out Archived Card (Philips Sonicare 2020–2021) */
-.leo-work-card.is-archived-card .leo-work-cover {
-  filter: grayscale(1);
-  opacity: 0.56;
-  transition:
-    filter var(--dur-move) var(--ease-out),
-    opacity var(--dur-move) var(--ease-out);
+.leo-work-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #9DD2FF;
+  transition: color var(--dur-press) ease;
 }
 
-.leo-work-card.is-archived-card .leo-work-caption {
-  opacity: 0.58;
-  transition: opacity var(--dur-press) ease;
+body[data-theme="light"] .leo-work-read-more {
+  color: #1F3B9B;
 }
 
-.leo-work-card.is-archived-card .leo-work-metric {
-  color: var(--text-muted);
+.leo-work-read-more span {
+  display: inline-block;
+  transition: transform var(--dur-press) var(--ease-out);
 }
 
-.leo-work-card.is-archived-card:hover .leo-work-cover,
-.leo-work-card.is-archived-card:focus-visible .leo-work-cover {
-  filter: grayscale(0.25);
-  opacity: 0.9;
+.leo-work-card:hover .leo-work-read-more span,
+.leo-work-card:focus-visible .leo-work-read-more span {
+  transform: translateX(4px);
 }
 
-.leo-work-card.is-archived-card:hover .leo-work-caption,
-.leo-work-card.is-archived-card:focus-visible .leo-work-caption {
-  opacity: 0.92;
+@media (max-width: 900px) {
+  .leo-work-grid {
+    gap: 48px;
+  }
+
+  .leo-work-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .leo-work-card .leo-work-caption {
+    padding: 0;
+  }
 }
 
 /* Direct 1-Click Live Prototype Launcher inside Terminal */
