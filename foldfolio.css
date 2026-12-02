@@ -193,6 +193,33 @@ body.is-fold-mode .leo-work-metric {
   color: var(--accent);
 }
 
+/* Harmonious companion metric colors paired with each card's title palette (no hover change) */
+body.is-fold-mode #project-ai-contacts .leo-work-metric {
+  color: #D4A5FF;
+}
+body.is-fold-mode #project-sharekit .leo-work-metric {
+  color: #7CE3C3;
+}
+body.is-fold-mode #project-contacts-editor .leo-work-metric {
+  color: #F0C674;
+}
+body.is-fold-mode #project-sonicare .leo-work-metric {
+  color: #A5D8FF;
+}
+
+body.is-fold-mode[data-theme="light"] #project-ai-contacts .leo-work-metric {
+  color: #6D3B9E;
+}
+body.is-fold-mode[data-theme="light"] #project-sharekit .leo-work-metric {
+  color: #0F766E;
+}
+body.is-fold-mode[data-theme="light"] #project-contacts-editor .leo-work-metric {
+  color: #9A5B13;
+}
+body.is-fold-mode[data-theme="light"] #project-sonicare .leo-work-metric {
+  color: #2B4C7E;
+}
+
 body.is-fold-mode .bio-highlight.is-navy {
   background: rgba(17, 17, 17, 0.08);
   color: #111111;

@@ -6652,14 +6652,6 @@ body[data-theme="light"] .leo-exp-period {
   font-weight: 600;
 }
 
-.leo-work-card:hover .leo-work-metric {
-  color: #88E2AC;
-}
-
-body[data-theme="light"] .leo-work-card:hover .leo-work-metric {
-  color: #146C2E;
-}
-
 .leo-work-meta-dot {
   background: #3186FF;
 }
