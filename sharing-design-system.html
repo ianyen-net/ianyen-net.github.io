@@ -56,6 +56,13 @@
       </span>
     </a>
 
+    <a href="#system" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">System</span>
+        <span class="slot-text-clone" aria-hidden="true">System</span>
+      </span>
+    </a>
+
     <a href="#adoption" class="leo-nav-link" data-nav-hover>
       <span class="slot-text-wrap">
         <span class="slot-text-primary">Impact</span>
@@ -70,17 +77,10 @@
       </span>
     </a>
 
-    <a href="#viral" class="leo-nav-link" data-nav-hover>
+    <a href="#tier" class="leo-nav-link" data-nav-hover>
       <span class="slot-text-wrap">
-        <span class="slot-text-primary">Viral</span>
-        <span class="slot-text-clone" aria-hidden="true">Viral</span>
-      </span>
-    </a>
-
-    <a href="#system" class="leo-nav-link" data-nav-hover>
-      <span class="slot-text-wrap">
-        <span class="slot-text-primary">System</span>
-        <span class="slot-text-clone" aria-hidden="true">System</span>
+        <span class="slot-text-primary">Tier</span>
+        <span class="slot-text-clone" aria-hidden="true">Tier</span>
       </span>
     </a>
 
@@ -277,387 +277,6 @@
         </div>
 
         <p class="case-body" style="margin-top: 24px;">Those four funnel leaks set our growth hypothesis: elevate entry points at value moments, show rich previews before sending, confirm every handoff clearly, and keep the native OS ShareSheet fast and familiar.</p>
-      </div>
-    </section>
-
-    <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
-    <section class="case-section framer-reveal" id="adoption">
-      <div class="case-container">
-        <p class="case-eyebrow">SHIPPED GROWTH EXPERIMENTS</p>
-        <h2 class="case-h2">Moving Real Numbers Across</h2>
-        <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
-
-        <h4 class="case-h4">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
-        <p class="case-body">In Gemini's mobile response view, outbound actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were scattered inside the three-dot overflow menu, creating friction right after a user received a great AI answer. Partnering with Gemini PM and mobile engineering, we simplified the response action bar and routed all outbound distribution through ShareKit's native mobile sheet so users had one unmistakable path to act on an answer.</p>
-
-        <div class="mock-group-split framer-reveal">
-          <div class="mock-group-half">
-            <p class="case-caption">BEFORE</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_1.png?v=14" alt="Gemini Before 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_2.png?v=14" alt="Gemini Before 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-          <div class="mock-group-half">
-            <p class="case-caption is-accent">AFTER</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_3.png?v=14" alt="Gemini After 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_4.png?v=14" alt="Gemini After 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics-block">
-          <p class="case-eyebrow">GEMINI MOBILE EXPERIMENT RESULTS</p>
-          <div class="metrics-grid">
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+20%</div>
-              <div class="metric-label">Lift in successful shares on Gemini iOS</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+33%</div>
-              <div class="metric-label">Lift in successful shares on Gemini Android</div>
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 64px;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
-        <p class="case-body">Before ShareKit, NotebookLM had zero artifact sharing. Users generated high-value Audio Overviews and video outputs, then hit a wall with no native way to send them to friends or colleagues, stranding the product's best viral hook inside the app. Adopting ShareKit's turnkey mobile sheet let the team ship 0-to-1 artifact sharing with zero custom UI build, immediately turning AI outputs into an organic acquisition channel.</p>
-
-        <div class="mock-group-split framer-reveal">
-          <div class="mock-group-half">
-            <p class="case-caption">BEFORE</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_1.png?v=14" alt="NotebookLM Before 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_2.png?v=14" alt="NotebookLM Before 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-          <div class="mock-group-half">
-            <p class="case-caption is-accent">AFTER</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_3.png?v=14" alt="NotebookLM After 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_4.png?v=14" alt="NotebookLM After 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics-block">
-          <p class="case-eyebrow">NOTEBOOKLM LAUNCH RESULTS</p>
-          <div class="metrics-grid">
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">73%</div>
-              <div class="metric-label">Share completion rate on turnkey artifact sharing</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">1.6M</div>
-              <div class="metric-label">Monthly active users sharing NotebookLM artifacts</div>
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 64px;">Google Maps: Validating Channel Conversion Through Experimentation</h4>
-        <p class="case-body">For Google Maps, we started with a controlled web experiment on place listings before scaling to mobile, isolating how clearer visual hierarchy, rich location previews, and cleaner destination targets affected outbound conversion. Even small layout refinements moved high-volume channels across the board, making the business case for mobile rollout self-evident.</p>
-
-        <div class="case-grid-2 framer-reveal" style="align-items: start; gap: 28px; margin-top: 20px;">
-          <div>
-            <p class="case-caption">BEFORE</p>
-            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
-              <img src="assets/mocks/sk_maps_before.png?v=15" alt="Google Maps Share Web Dialog: Before" loading="lazy">
-            </div>
-          </div>
-          <div>
-            <p class="case-caption is-accent">AFTER</p>
-            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
-              <img src="assets/mocks/sk_maps_after.png?v=15" alt="Google Maps ShareKit Web Dialog: After" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics-block">
-          <p class="case-eyebrow">MAPS EXPERIMENT RESULTS</p>
-          <div class="metrics-grid">
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+2.2%</div>
-              <div class="metric-label">Increase in overall outbound shares</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+4.3%</div>
-              <div class="metric-label">Increase in Copy link conversions</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+16%</div>
-              <div class="metric-label">Increase in WhatsApp shares</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+15%</div>
-              <div class="metric-label">Increase in "Embed a map" clicks</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Fixing the Gemini Signed-Out Dead End (Receive & Activation Funnel) -->
-    <section class="case-section alt-bg framer-reveal" id="activation">
-      <div class="case-container">
-        <p class="case-eyebrow">RECEIVE &amp; ACTIVATION &middot; GEMINI WEB</p>
-        <h2 class="case-h2">Fixing the Signed-Out Dead End</h2>
-        <h3 class="case-h3-italic">Balancing Product Value Before Gating Sign-In</h3>
-        <p class="case-body">Lifting outbound shares is only half of an acquisition loop. When a signed-out recipient tapped a shared Gemini link in their mobile browser, they hit an immediate wall: a static read-only transcript capped by a floating <strong>Sign in</strong> blocker. Worse, even if they signed in, Gemini dropped them onto a blank <em>"Where should we start?"</em> screen, erasing the shared conversation that brought them there in the first place.</p>
-        <p class="case-body">We needed to strike a deliberate growth balance between gating users early for sign-in capture and letting them actually experience Gemini's value before asking for an account. We redesigned the signed-out landing experience across both text and image shares.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE &middot; SIGNED-OUT WALL &amp; LOST CONTEXT</p>
-        <div class="case-figure framer-reveal" style="max-width: 720px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
-          <img src="assets/mocks/sk_signedout_s333_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by Sign in button and redirecting to a blank start screen" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
-        <p class="case-body">For shared text conversations, we removed the immediate login wall and gave signed-out recipients a live, interactive taste of Gemini right in context, landing directly on the shared response with one-tap follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and an active <strong>Continue chat</strong> composer. Rather than guessing the right gating threshold, we designed a three-arm experiment before ramping to measure drop-off rates at each friction point and find the balance between letting users experience Gemini and capturing sign-ins:</p>
-
-        <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 1</span>
-            <h4 class="principle-title">1-Turn Trial</h4>
-            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 2</span>
-            <h4 class="principle-title">2-Turn Trial</h4>
-            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 3</span>
-            <h4 class="principle-title">Dismissible Gate on Submit</h4>
-            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
-          </div>
-        </div>
-
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER (ARM 2) &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. LAND IN CONTEXT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s334_1.png?v=1" alt="After: Signed-out user lands with follow-up chips and live Continue chat composer" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. TURN 1 RESPONSE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s335_1.png?v=1" alt="After: Gemini streams a live Turn 1 answer while signed out" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">3. TURN 2 FOLLOW-UP</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s334_4.png?v=1" alt="After: User asks a second follow-up question directly in the composer" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 52px;">Image Sharing: High-Intent Remix Entry &amp; Preserved Context</h4>
-        <p class="case-body">Previously, opening a shared image dropped recipients into a generic chat view with no clear way to edit or remix what they were looking at. Because image generation and photo uploads carry higher compute and safety requirements that still require a signed-in account, we surfaced two clear creative actions directly beneath the shared image (<strong>Make edits</strong> and <strong>Make my own</strong>) so recipients declare their intent first. Tapping triggers a lightweight <strong>Sign in to continue</strong> sheet explaining what signing in unlocks, and then drops the user straight back into the shared image with their chosen flow ready to go instead of a blank screen.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 24px;">BEFORE &middot; GENERIC SHARED CHAT VIEW (NO REMIX ACTIONS)</p>
-        <div class="case-figure framer-reveal" style="max-width: 640px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
-          <img src="assets/mocks/sk_signedout_s336_1.png?v=1" alt="Before: Shared Gemini image landing in a generic chat view without remix actions" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
-        </div>
-
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; IMAGE REMIX ENTRY &rarr; SIGN-IN GATE &rarr; PRESERVED CONTEXT</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. REMIX ACTIONS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_1.png?v=1" alt="Shared Gemini image with Make edits and Make my own actions" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. VALUE-FRAMED GATE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_2.png?v=1" alt="Contextual Sign in to continue sheet for image creation" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">3. MAKE MY OWN</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_3.png?v=1" alt="Post-sign-in lands directly in Make my own flow with shared image preserved" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">4. MAKE EDITS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_4.png?v=1" alt="Post-sign-in lands directly in Make edits flow with shared image preserved" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
-    <section class="case-section framer-reveal" id="viral">
-      <div class="case-container">
-        <p class="case-eyebrow">0-TO-1 AI VIRAL LOOP</p>
-        <h2 class="case-h2">Gemini Prompt Sharing</h2>
-        <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
-        <p class="case-body">After Gemini's turnkey launch lifted share conversion, the growth team targeted a 0-to-1 viral loop ahead of the World Cup: letting users share a Gemini-generated image paired with the prompt that created it so recipients could tap once to remix their own version in Gemini.</p>
-        <p class="case-body">This introduced a real funnel tension. Including the prompt was essential to drive recipient activation, yet users needed to inspect and edit personal details out of their prompt before sending. Static mocks could not tell us whether adding an edit step would hurt share completion or raise sender trust.</p>
-
-        <div class="mock-grid-2 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY &middot; BASELINE FUNNEL</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_prompt_1_curr.png?v=211" alt="Currently Supported Image Only Share" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">IMAGE + PROMPT &middot; VIRAL REMIX LOOP</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_prompt_2_want.png?v=211" alt="Gemini Prompt Sharing Image + Prompt" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4">Testing three conversion paths with interactive prototypes</h4>
-        <p class="case-body">Gemini's PM pushed for a custom one-off modal from day one. Instead of debating opinions in a meeting, I built interactive prototypes across three funnel architectures and tested them with users to measure comprehension, confidence, and step friction.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">PATH 1 &middot; SINGLE-SHEET TURNKEY (LOWEST BUILD COST)</p>
-        <div class="mock-grid-3 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_1.png?v=211" alt="Turnkey Exploration: Image Only" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_2.png?v=211" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">PROMPT EDITING</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_3.png?v=211" alt="Turnkey Exploration: Prompt Editing" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="case-body">Packing the image preview, prompt toggle, edit control, and share targets into one sheet caused immediate hesitation. Users misread toggle pills as send actions and were unsure whether their raw prompt would be exposed, risking drop-off right before sending.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">PATH 2 &middot; TABBED CONFIGURED SHEET</p>
-        <div class="mock-grid-3 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_config_1.png?v=211" alt="Configured Exploration: Image Only" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_config_2.png?v=211" alt="Configured Exploration: Image + Prompt" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">PROMPT EDITING</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_config_3.png?v=211" alt="Configured Exploration: Prompt Editing" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="case-body">Adding tabs above the preview clarified state but added visual noise. The controls competed directly with the image, turning a quick viral share into what felt like a heavy editor.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">PATH 3 &middot; TWO-STEP PRE-SHARE HALF SHEET (WINNER)</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_1.png?v=211" alt="Extended Half Sheet: Image Only" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_2.png?v=211" alt="Extended Half Sheet: Image + Prompt" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">PROMPT EDITING</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_3.png?v=211" alt="Extended Half Sheet: Prompt Editing" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">NATIVE SHARESHEET</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_4.png?v=211" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="case-body">Splitting the flow into two focused jobs won decisively in testing: a clean pre-share half sheet to toggle and sanitize the prompt, handing off smoothly into the native ShareKit sheet for distribution. Adding one clear step actually raised user confidence to complete the share.</p>
-
-        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
-          <a href="https://ianyen-net.github.io/prompt-sharing/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the live prototype ↗</a>
-        </div>
-
-        <div style="display: flex; flex-direction: column; align-items: center; margin: 28px auto;">
-          <p class="case-caption">INTERACTIVE HALF SHEET PROTOTYPE &middot; BUILT IN CODE</p>
-          <div class="device-frame framer-reveal" style="max-width: 248px; margin-top: 10px;">
-            <video autoplay muted loop playsinline poster="assets/mocks/sk_extended_demo_poster.jpg?v=21">
-              <source src="assets/mocks/sk_extended_demo.mp4?v=21" type="video/mp4">
-            </video>
-          </div>
-        </div>
-
-        <h4 class="case-h4">Going 0 to 1 while making decisions scale</h4>
-        <p class="case-body">Growth teams need speed to test 0-to-1 bets without fragmenting the mobile codebase. I defined four evidence-based criteria and a three-tier scaling model with PM and engineering so growth experiments could ship fast on shared infrastructure and promote into core patterns only once multi-app demand and metrics proved out:</p>
-
-        <div class="case-grid-3">
-          <div class="principle-card framer-reveal">
-            <h4 class="principle-title">Turnkey</h4>
-            <p class="principle-desc">Ship native ShareKit out of the box for fast growth wins (NotebookLM, Maps)</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <h4 class="principle-title">Configured</h4>
-            <p class="principle-desc">Tested funnel variants within the shared layout and token model</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <h4 class="principle-title">Extended (Incubated)</h4>
-            <p class="principle-desc">0-to-1 growth experiments co-built on ShareKit infrastructure, tracked with conversion metrics before promotion</p>
-          </div>
-        </div>
-
-        <div class="sk-governance-registry framer-reveal" role="region" aria-label="ShareKit Experiment & Incubation Registry">
-          <div class="sk-reg-row"><span class="sk-reg-key is-highlight">Experiment:</span><span class="sk-reg-val is-highlight">Prompt edit half sheet (viral remix flow)</span></div>
-          <div class="sk-reg-row"><span class="sk-reg-key is-accent">Status:</span><span class="sk-reg-val is-accent">Incubated extension (review due Nov 2026)</span></div>
-          <div class="sk-reg-row"><span class="sk-reg-key is-accent">Owners:</span><span class="sk-reg-val is-accent">Growth &amp; Sharing UX (Ian Yen), PM &amp; Mobile Eng</span></div>
-          <div class="sk-reg-row"><span class="sk-reg-key">Funnel gap:</span><span class="sk-reg-val">Media-first preview lacks an inline prompt privacy-edit step</span></div>
-          <div class="sk-reg-row"><span class="sk-reg-key">Success metrics:</span><span class="sk-reg-val">Share completion, prompt edit rate, pre-share abandonment</span></div>
-          <div class="sk-reg-row"><span class="sk-reg-key">Platforms:</span><span class="sk-reg-val">iOS, Android (native ShareSheet handoff)</span></div>
-          <div class="sk-reg-row"><span class="sk-reg-key">Promotion bar:</span><span class="sk-reg-val">2nd AI app demand (NotebookLM / AI Mode) + stable API + metrics lift</span></div>
-        </div>
-
-        <p class="case-body" style="margin-top: 24px;">Gemini later paused the remix launch due to model-consistency and privacy constraints (sender edits and recipient context altered the remixed output unless prompts were locked to templates). Even so, testing in code gave leadership a clear call in days rather than months and established the incubation model for future AI growth experiments.</p>
       </div>
     </section>
 
@@ -1194,6 +813,387 @@
             <source src="https://video.wixstatic.com/video/e3505c_1adc08c3b8b843aea0e6e18078ba6eb8/1080p/mp4/file.mp4" type="video/mp4">
           </video>
         </div>
+      </div>
+    </section>
+
+    <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
+    <section class="case-section framer-reveal" id="adoption">
+      <div class="case-container">
+        <p class="case-eyebrow">SHIPPED GROWTH EXPERIMENTS</p>
+        <h2 class="case-h2">Moving Real Numbers Across</h2>
+        <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
+
+        <h4 class="case-h4">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
+        <p class="case-body">In Gemini's mobile response view, outbound actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were scattered inside the three-dot overflow menu, creating friction right after a user received a great AI answer. Partnering with Gemini PM and mobile engineering, we simplified the response action bar and routed all outbound distribution through ShareKit's native mobile sheet so users had one unmistakable path to act on an answer.</p>
+
+        <div class="mock-group-split framer-reveal">
+          <div class="mock-group-half">
+            <p class="case-caption">BEFORE</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_1.png?v=14" alt="Gemini Before 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_2.png?v=14" alt="Gemini Before 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="mock-group-half">
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_3.png?v=14" alt="Gemini After 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_4.png?v=14" alt="Gemini After 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">GEMINI MOBILE EXPERIMENT RESULTS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+20%</div>
+              <div class="metric-label">Lift in successful shares on Gemini iOS</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+33%</div>
+              <div class="metric-label">Lift in successful shares on Gemini Android</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 64px;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
+        <p class="case-body">Before ShareKit, NotebookLM had zero artifact sharing. Users generated high-value Audio Overviews and video outputs, then hit a wall with no native way to send them to friends or colleagues, stranding the product's best viral hook inside the app. Adopting ShareKit's turnkey mobile sheet let the team ship 0-to-1 artifact sharing with zero custom UI build, immediately turning AI outputs into an organic acquisition channel.</p>
+
+        <div class="mock-group-split framer-reveal">
+          <div class="mock-group-half">
+            <p class="case-caption">BEFORE</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_1.png?v=14" alt="NotebookLM Before 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_2.png?v=14" alt="NotebookLM Before 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="mock-group-half">
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_3.png?v=14" alt="NotebookLM After 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_4.png?v=14" alt="NotebookLM After 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">NOTEBOOKLM LAUNCH RESULTS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">73%</div>
+              <div class="metric-label">Share completion rate on turnkey artifact sharing</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">1.6M</div>
+              <div class="metric-label">Monthly active users sharing NotebookLM artifacts</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 64px;">Google Maps: Validating Channel Conversion Through Experimentation</h4>
+        <p class="case-body">For Google Maps, we started with a controlled web experiment on place listings before scaling to mobile, isolating how clearer visual hierarchy, rich location previews, and cleaner destination targets affected outbound conversion. Even small layout refinements moved high-volume channels across the board, making the business case for mobile rollout self-evident.</p>
+
+        <div class="case-grid-2 framer-reveal" style="align-items: start; gap: 28px; margin-top: 20px;">
+          <div>
+            <p class="case-caption">BEFORE</p>
+            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
+              <img src="assets/mocks/sk_maps_before.png?v=15" alt="Google Maps Share Web Dialog: Before" loading="lazy">
+            </div>
+          </div>
+          <div>
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
+              <img src="assets/mocks/sk_maps_after.png?v=15" alt="Google Maps ShareKit Web Dialog: After" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">MAPS EXPERIMENT RESULTS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+2.2%</div>
+              <div class="metric-label">Increase in overall outbound shares</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+4.3%</div>
+              <div class="metric-label">Increase in Copy link conversions</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+16%</div>
+              <div class="metric-label">Increase in WhatsApp shares</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+15%</div>
+              <div class="metric-label">Increase in "Embed a map" clicks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Fixing the Gemini Signed-Out Dead End (Receive & Activation Funnel) -->
+    <section class="case-section alt-bg framer-reveal" id="activation">
+      <div class="case-container">
+        <p class="case-eyebrow">RECEIVE &amp; ACTIVATION &middot; GEMINI WEB</p>
+        <h2 class="case-h2">Fixing the Signed-Out Dead End</h2>
+        <h3 class="case-h3-italic">Balancing Product Value Before Gating Sign-In</h3>
+        <p class="case-body">Lifting outbound shares is only half of an acquisition loop. When a signed-out recipient tapped a shared Gemini link in their mobile browser, they hit an immediate wall: a static read-only transcript capped by a floating <strong>Sign in</strong> blocker. Worse, even if they signed in, Gemini dropped them onto a blank <em>"Where should we start?"</em> screen, erasing the shared conversation that brought them there in the first place.</p>
+        <p class="case-body">We needed to strike a deliberate growth balance between gating users early for sign-in capture and letting them actually experience Gemini's value before asking for an account. We redesigned the signed-out landing experience across both text and image shares.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE &middot; SIGNED-OUT WALL &amp; LOST CONTEXT</p>
+        <div class="case-figure framer-reveal" style="max-width: 720px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
+          <img src="assets/mocks/sk_signedout_s333_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by Sign in button and redirecting to a blank start screen" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
+        <p class="case-body">For shared text conversations, we removed the immediate login wall and gave signed-out recipients a live, interactive taste of Gemini right in context, landing directly on the shared response with one-tap follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and an active <strong>Continue chat</strong> composer. Rather than guessing the right gating threshold, we designed a three-arm experiment before ramping to measure drop-off rates at each friction point and find the balance between letting users experience Gemini and capturing sign-ins:</p>
+
+        <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 1</span>
+            <h4 class="principle-title">1-Turn Trial</h4>
+            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 2</span>
+            <h4 class="principle-title">2-Turn Trial</h4>
+            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 3</span>
+            <h4 class="principle-title">Dismissible Gate on Submit</h4>
+            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
+          </div>
+        </div>
+
+        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER (ARM 2) &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. LAND IN CONTEXT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s334_1.png?v=1" alt="After: Signed-out user lands with follow-up chips and live Continue chat composer" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. TURN 1 RESPONSE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s335_1.png?v=1" alt="After: Gemini streams a live Turn 1 answer while signed out" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">3. TURN 2 FOLLOW-UP</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s334_4.png?v=1" alt="After: User asks a second follow-up question directly in the composer" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 52px;">Image Sharing: High-Intent Remix Entry &amp; Preserved Context</h4>
+        <p class="case-body">Previously, opening a shared image dropped recipients into a generic chat view with no clear way to edit or remix what they were looking at. Because image generation and photo uploads carry higher compute and safety requirements that still require a signed-in account, we surfaced two clear creative actions directly beneath the shared image (<strong>Make edits</strong> and <strong>Make my own</strong>) so recipients declare their intent first. Tapping triggers a lightweight <strong>Sign in to continue</strong> sheet explaining what signing in unlocks, and then drops the user straight back into the shared image with their chosen flow ready to go instead of a blank screen.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 24px;">BEFORE &middot; GENERIC SHARED CHAT VIEW (NO REMIX ACTIONS)</p>
+        <div class="case-figure framer-reveal" style="max-width: 640px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
+          <img src="assets/mocks/sk_signedout_s336_1.png?v=1" alt="Before: Shared Gemini image landing in a generic chat view without remix actions" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
+        </div>
+
+        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; IMAGE REMIX ENTRY &rarr; SIGN-IN GATE &rarr; PRESERVED CONTEXT</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. REMIX ACTIONS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_1.png?v=1" alt="Shared Gemini image with Make edits and Make my own actions" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. VALUE-FRAMED GATE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_2.png?v=1" alt="Contextual Sign in to continue sheet for image creation" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">3. MAKE MY OWN</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_3.png?v=1" alt="Post-sign-in lands directly in Make my own flow with shared image preserved" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">4. MAKE EDITS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_4.png?v=1" alt="Post-sign-in lands directly in Make edits flow with shared image preserved" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
+    <section class="case-section framer-reveal" id="tier">
+      <div class="case-container">
+        <p class="case-eyebrow">EXTENDED TIER &middot; GEMINI PROMPT SHARING</p>
+        <h2 class="case-h2">Gemini Prompt Sharing</h2>
+        <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
+        <p class="case-body">After Gemini's turnkey launch lifted share conversion, the growth team targeted a 0-to-1 viral loop ahead of the World Cup: letting users share a Gemini-generated image paired with the prompt that created it so recipients could tap once to remix their own version in Gemini.</p>
+        <p class="case-body">This introduced a real funnel tension. Including the prompt was essential to drive recipient activation, yet users needed to inspect and edit personal details out of their prompt before sending. Static mocks could not tell us whether adding an edit step would hurt share completion or raise sender trust.</p>
+
+        <div class="mock-grid-2 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY &middot; BASELINE FUNNEL</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_prompt_1_curr.png?v=211" alt="Currently Supported Image Only Share" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">IMAGE + PROMPT &middot; VIRAL REMIX LOOP</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_prompt_2_want.png?v=211" alt="Gemini Prompt Sharing Image + Prompt" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Testing three conversion paths with interactive prototypes</h4>
+        <p class="case-body">Gemini's PM pushed for a custom one-off modal from day one. Instead of debating opinions in a meeting, I built interactive prototypes across three funnel architectures and tested them with users to measure comprehension, confidence, and step friction.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">PATH 1 &middot; SINGLE-SHEET TURNKEY (LOWEST BUILD COST)</p>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_1.png?v=211" alt="Turnkey Exploration: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_2.png?v=211" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_3.png?v=211" alt="Turnkey Exploration: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Packing the image preview, prompt toggle, edit control, and share targets into one sheet caused immediate hesitation. Users misread toggle pills as send actions and were unsure whether their raw prompt would be exposed, risking drop-off right before sending.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">PATH 2 &middot; TABBED CONFIGURED SHEET</p>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_1.png?v=211" alt="Configured Exploration: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_2.png?v=211" alt="Configured Exploration: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_3.png?v=211" alt="Configured Exploration: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Adding tabs above the preview clarified state but added visual noise. The controls competed directly with the image, turning a quick viral share into what felt like a heavy editor.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">PATH 3 &middot; TWO-STEP PRE-SHARE HALF SHEET (WINNER)</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_1.png?v=211" alt="Extended Half Sheet: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_2.png?v=211" alt="Extended Half Sheet: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_3.png?v=211" alt="Extended Half Sheet: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">NATIVE SHARESHEET</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_4.png?v=211" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Splitting the flow into two focused jobs won decisively in testing: a clean pre-share half sheet to toggle and sanitize the prompt, handing off smoothly into the native ShareKit sheet for distribution. Adding one clear step actually raised user confidence to complete the share.</p>
+
+        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
+          <a href="https://ianyen-net.github.io/prompt-sharing/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the live prototype ↗</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; margin: 28px auto;">
+          <p class="case-caption">INTERACTIVE HALF SHEET PROTOTYPE &middot; BUILT IN CODE</p>
+          <div class="device-frame framer-reveal" style="max-width: 248px; margin-top: 10px;">
+            <video autoplay muted loop playsinline poster="assets/mocks/sk_extended_demo_poster.jpg?v=21">
+              <source src="assets/mocks/sk_extended_demo.mp4?v=21" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Going 0 to 1 while making decisions scale</h4>
+        <p class="case-body">Growth teams need speed to test 0-to-1 bets without fragmenting the mobile codebase. I defined four evidence-based criteria and a three-tier scaling model with PM and engineering so growth experiments could ship fast on shared infrastructure and promote into core patterns only once multi-app demand and metrics proved out:</p>
+
+        <div class="case-grid-3">
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Turnkey</h4>
+            <p class="principle-desc">Ship native ShareKit out of the box for fast growth wins (NotebookLM, Maps)</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Configured</h4>
+            <p class="principle-desc">Tested funnel variants within the shared layout and token model</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Extended (Incubated)</h4>
+            <p class="principle-desc">0-to-1 growth experiments co-built on ShareKit infrastructure, tracked with conversion metrics before promotion</p>
+          </div>
+        </div>
+
+        <div class="sk-governance-registry framer-reveal" role="region" aria-label="ShareKit Experiment & Incubation Registry">
+          <div class="sk-reg-row"><span class="sk-reg-key is-highlight">Experiment:</span><span class="sk-reg-val is-highlight">Prompt edit half sheet (viral remix flow)</span></div>
+          <div class="sk-reg-row"><span class="sk-reg-key is-accent">Status:</span><span class="sk-reg-val is-accent">Incubated extension (review due Nov 2026)</span></div>
+          <div class="sk-reg-row"><span class="sk-reg-key is-accent">Owners:</span><span class="sk-reg-val is-accent">Growth &amp; Sharing UX (Ian Yen), PM &amp; Mobile Eng</span></div>
+          <div class="sk-reg-row"><span class="sk-reg-key">Funnel gap:</span><span class="sk-reg-val">Media-first preview lacks an inline prompt privacy-edit step</span></div>
+          <div class="sk-reg-row"><span class="sk-reg-key">Success metrics:</span><span class="sk-reg-val">Share completion, prompt edit rate, pre-share abandonment</span></div>
+          <div class="sk-reg-row"><span class="sk-reg-key">Platforms:</span><span class="sk-reg-val">iOS, Android (native ShareSheet handoff)</span></div>
+          <div class="sk-reg-row"><span class="sk-reg-key">Promotion bar:</span><span class="sk-reg-val">2nd AI app demand (NotebookLM / AI Mode) + stable API + metrics lift</span></div>
+        </div>
+
+        <p class="case-body" style="margin-top: 24px;">Gemini later paused the remix launch due to model-consistency and privacy constraints (sender edits and recipient context altered the remixed output unless prompts were locked to templates). Even so, testing in code gave leadership a clear call in days rather than months and established the incubation model for future AI growth experiments.</p>
       </div>
     </section>
 
