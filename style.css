@@ -8076,40 +8076,71 @@ body[data-theme="light"] .proto-code-terminal {
 }
 
 /* ==========================================================================
-   HORIZONTAL CASE STUDY ROWS, HOOKS & DIRECT PROTOTYPE LAUNCHER
+   HORIZONTAL CASE STUDY ROWS, FULL-ROW HOVER, CATEGORY + 2 METRICS & CHEVRON BUTTON
    ========================================================================== */
 .leo-work-grid {
   grid-template-columns: 1fr;
-  gap: 56px;
+  gap: 32px;
 }
 
 .leo-work-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 44px;
-  cursor: default;
+  gap: 36px;
+  padding: 20px 28px 20px 20px;
+  border-radius: 34px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    background-color var(--dur-press) ease,
+    border-color var(--dur-press) ease;
+}
+
+.leo-work-card:hover,
+.leo-work-card:focus-visible {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+body[data-theme="light"] .leo-work-card:hover,
+body[data-theme="light"] .leo-work-card:focus-visible {
+  background: rgba(25, 41, 103, 0.04);
+  border-color: rgba(25, 41, 103, 0.14);
 }
 
 .leo-work-card .leo-work-caption {
   align-items: flex-start;
   text-align: left;
-  gap: 14px;
-  padding: 0 8px;
+  gap: 12px;
+  padding: 0;
+}
+
+.leo-work-category {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .leo-work-card .leo-work-title {
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: clamp(24px, 2.4vw, 31px);
   line-height: 1.15;
 }
 
 .leo-work-hook {
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.58;
+  line-height: 1.56;
   color: var(--text-secondary);
-  max-width: 48ch;
+  max-width: 46ch;
   margin: 0;
 }
 
@@ -8142,123 +8173,120 @@ body[data-theme="light"] .leo-work-tag {
   color: #192967;
 }
 
-.leo-work-cta-btn {
+.leo-work-chevron-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  background: #F4F7FE;
-  color: #0B0B0B;
-  border: none;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F4F7FE;
   box-shadow: none;
-  cursor: pointer;
   transition:
     background-color var(--dur-press) ease,
+    border-color var(--dur-press) ease,
     color var(--dur-press) ease,
-    scale var(--dur-press) var(--ease-out);
+    transform var(--dur-press) var(--ease-out);
 }
 
-.leo-work-cta-btn:hover,
-.leo-work-cta-btn:focus-visible {
-  background: #9DD2FF;
-  color: #0B0B0B;
-  box-shadow: none;
-  outline: none;
+body[data-theme="light"] .leo-work-chevron-btn {
+  background: rgba(17, 17, 17, 0.05);
+  border-color: rgba(17, 17, 17, 0.14);
+  color: #111111;
 }
 
-/* Per-card View Case Study button hover colors matched to each project's title & cover palette (button hover only) */
-#project-ai-contacts .leo-work-cta-btn:hover,
-#project-ai-contacts .leo-work-cta-btn:focus-visible {
-  background: #F06292;
-  color: #0B0B0B;
-}
-
-#project-sharekit .leo-work-cta-btn:hover,
-#project-sharekit .leo-work-cta-btn:focus-visible {
-  background: #689DF6;
-  color: #0B0B0B;
-}
-
-#project-contacts-editor .leo-work-cta-btn:hover,
-#project-contacts-editor .leo-work-cta-btn:focus-visible {
-  background: #B5C98E;
-  color: #0B0B0B;
-}
-
-#project-sonicare .leo-work-cta-btn:hover,
-#project-sonicare .leo-work-cta-btn:focus-visible {
-  background: #5FA8D3;
-  color: #0B0B0B;
-}
-
-.leo-work-cta-btn:active {
-  scale: 0.97;
-}
-
-body[data-theme="light"] .leo-work-cta-btn {
-  background: #111111;
-  color: #FFFFFF;
-}
-
-body[data-theme="light"] .leo-work-cta-btn:hover,
-body[data-theme="light"] .leo-work-cta-btn:focus-visible {
-  background: #192967;
-  color: #FFFFFF;
-  box-shadow: none;
-}
-
-body[data-theme="light"] #project-ai-contacts .leo-work-cta-btn:hover,
-body[data-theme="light"] #project-ai-contacts .leo-work-cta-btn:focus-visible {
-  background: #C2185B;
-  color: #FFFFFF;
-}
-
-body[data-theme="light"] #project-sharekit .leo-work-cta-btn:hover,
-body[data-theme="light"] #project-sharekit .leo-work-cta-btn:focus-visible {
-  background: #1B6EF3;
-  color: #FFFFFF;
-}
-
-body[data-theme="light"] #project-contacts-editor .leo-work-cta-btn:hover,
-body[data-theme="light"] #project-contacts-editor .leo-work-cta-btn:focus-visible {
-  background: #4F6826;
-  color: #FFFFFF;
-}
-
-body[data-theme="light"] #project-sonicare .leo-work-cta-btn:hover,
-body[data-theme="light"] #project-sonicare .leo-work-cta-btn:focus-visible {
-  background: #1B6294;
-  color: #FFFFFF;
-}
-
-.leo-work-cta-btn span {
-  display: inline-block;
+.leo-work-chevron-btn svg {
   transition: transform var(--dur-press) var(--ease-out);
 }
 
-.leo-work-cta-btn:hover span,
-.leo-work-cta-btn:focus-visible span {
-  transform: translateX(4px);
+.leo-work-card:hover .leo-work-chevron-btn svg,
+.leo-work-card:focus-visible .leo-work-chevron-btn svg {
+  transform: translateX(2px);
+}
+
+/* Per-card chevron button hover fill matched to each project's palette */
+#project-ai-contacts:hover .leo-work-chevron-btn,
+#project-ai-contacts:focus-visible .leo-work-chevron-btn {
+  background: #F06292;
+  border-color: #F06292;
+  color: #0B0B0B;
+}
+
+#project-sharekit:hover .leo-work-chevron-btn,
+#project-sharekit:focus-visible .leo-work-chevron-btn {
+  background: #689DF6;
+  border-color: #689DF6;
+  color: #0B0B0B;
+}
+
+#project-contacts-editor:hover .leo-work-chevron-btn,
+#project-contacts-editor:focus-visible .leo-work-chevron-btn {
+  background: #B5C98E;
+  border-color: #B5C98E;
+  color: #0B0B0B;
+}
+
+#project-sonicare:hover .leo-work-chevron-btn,
+#project-sonicare:focus-visible .leo-work-chevron-btn {
+  background: #5FA8D3;
+  border-color: #5FA8D3;
+  color: #0B0B0B;
+}
+
+body[data-theme="light"] #project-ai-contacts:hover .leo-work-chevron-btn,
+body[data-theme="light"] #project-ai-contacts:focus-visible .leo-work-chevron-btn {
+  background: #C2185B;
+  border-color: #C2185B;
+  color: #FFFFFF;
+}
+
+body[data-theme="light"] #project-sharekit:hover .leo-work-chevron-btn,
+body[data-theme="light"] #project-sharekit:focus-visible .leo-work-chevron-btn {
+  background: #1B6EF3;
+  border-color: #1B6EF3;
+  color: #FFFFFF;
+}
+
+body[data-theme="light"] #project-contacts-editor:hover .leo-work-chevron-btn,
+body[data-theme="light"] #project-contacts-editor:focus-visible .leo-work-chevron-btn {
+  background: #4F6826;
+  border-color: #4F6826;
+  color: #FFFFFF;
+}
+
+body[data-theme="light"] #project-sonicare:hover .leo-work-chevron-btn,
+body[data-theme="light"] #project-sonicare:focus-visible .leo-work-chevron-btn {
+  background: #1B6294;
+  border-color: #1B6294;
+  color: #FFFFFF;
 }
 
 @media (max-width: 900px) {
   .leo-work-grid {
-    gap: 48px;
+    gap: 36px;
   }
 
   .leo-work-card {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: 1fr auto;
+    gap: 18px 16px;
+    padding: 14px;
+    border-radius: 26px;
+  }
+
+  .leo-work-card .leo-work-cover {
+    grid-column: 1 / -1;
   }
 
   .leo-work-card .leo-work-caption {
-    padding: 0;
+    grid-column: 1;
+  }
+
+  .leo-work-chevron-btn {
+    grid-column: 2;
+    align-self: center;
   }
 }
 
