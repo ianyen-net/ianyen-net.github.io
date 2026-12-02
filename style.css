@@ -1950,15 +1950,6 @@ body[data-theme="light"] .leo-work-cover {
   transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.leo-work-cover:hover::after {
-  opacity: 1;
-}
-
-.leo-work-cover:hover .leo-work-media-inner > img.wix-static-card-img,
-.leo-work-cover:hover .leo-work-media-inner > video.wix-card-1-video {
-  filter: brightness(0.86) saturate(0.98);
-}
-
 /* Hover Chips on Case Study Cover Images (Matched to Each Card's Cover Image Palette) */
 .work-card-hover-chips {
   position: absolute;
@@ -6652,14 +6643,6 @@ body[data-theme="light"] .leo-exp-period {
   font-weight: 600;
 }
 
-.leo-work-meta-dot {
-  background: #3186FF;
-}
-
-body[data-theme="light"] .leo-work-meta-dot {
-  background: #1F3B9B;
-}
-
 /* Hero Name Pill — consistent bolding and location highlight across Dark and Light themes */
 .hero-name-pill > span:first-of-type {
   color: var(--text-primary);
@@ -8101,11 +8084,12 @@ body[data-theme="light"] .proto-code-terminal {
 }
 
 .leo-work-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 44px;
-  cursor: default;
+  cursor: pointer;
 }
 
 .leo-work-card .leo-work-caption {
@@ -8180,6 +8164,14 @@ body[data-theme="light"] .leo-work-tag {
     scale var(--dur-press) var(--ease-out);
 }
 
+.leo-work-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.leo-work-card:hover .leo-work-cta-btn,
 .leo-work-cta-btn:hover,
 .leo-work-cta-btn:focus-visible {
   background: #9DD2FF;
@@ -8197,6 +8189,7 @@ body[data-theme="light"] .leo-work-cta-btn {
   color: #FFFFFF;
 }
 
+body[data-theme="light"] .leo-work-card:hover .leo-work-cta-btn,
 body[data-theme="light"] .leo-work-cta-btn:hover,
 body[data-theme="light"] .leo-work-cta-btn:focus-visible {
   background: #192967;
@@ -8209,6 +8202,7 @@ body[data-theme="light"] .leo-work-cta-btn:focus-visible {
   transition: transform var(--dur-press) var(--ease-out);
 }
 
+.leo-work-card:hover .leo-work-cta-btn span,
 .leo-work-cta-btn:hover span,
 .leo-work-cta-btn:focus-visible span {
   transform: translateX(4px);
