@@ -8091,27 +8091,23 @@ body[data-theme="light"] .proto-code-terminal {
   gap: 36px;
   padding: 20px 28px 20px 20px;
   border-radius: 34px;
-  border: 1px solid transparent;
+  border: none;
   background: transparent;
   cursor: pointer;
   text-decoration: none;
   color: inherit;
-  transition:
-    background-color var(--dur-press) ease,
-    border-color var(--dur-press) ease;
+  transition: background-color var(--dur-press) ease;
 }
 
 .leo-work-card:hover,
 .leo-work-card:focus-visible {
   background: rgba(255, 255, 255, 0.045);
-  border-color: rgba(255, 255, 255, 0.12);
   outline: none;
 }
 
 body[data-theme="light"] .leo-work-card:hover,
 body[data-theme="light"] .leo-work-card:focus-visible {
   background: rgba(25, 41, 103, 0.04);
-  border-color: rgba(25, 41, 103, 0.14);
 }
 
 .leo-work-card .leo-work-caption {
@@ -8163,13 +8159,13 @@ body[data-theme="light"] .leo-work-hook {
   padding: 5px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: none;
   color: rgba(244, 247, 254, 0.84);
 }
 
 body[data-theme="light"] .leo-work-tag {
   background: rgba(25, 41, 103, 0.06);
-  border-color: rgba(25, 41, 103, 0.14);
+  border: none;
   color: #192967;
 }
 
@@ -8182,19 +8178,18 @@ body[data-theme="light"] .leo-work-tag {
   justify-content: center;
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: none;
   color: #F4F7FE;
   box-shadow: none;
   transition:
     background-color var(--dur-press) ease,
-    border-color var(--dur-press) ease,
     color var(--dur-press) ease,
     transform var(--dur-press) var(--ease-out);
 }
 
 body[data-theme="light"] .leo-work-chevron-btn {
   background: rgba(17, 17, 17, 0.05);
-  border-color: rgba(17, 17, 17, 0.14);
+  border: none;
   color: #111111;
 }
 
