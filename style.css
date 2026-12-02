@@ -8139,6 +8139,274 @@ body[data-theme="light"] .proto-code-terminal {
   }
 }
 
+/* ==========================================================================
+   CASE STUDY HOOKS, FLAGSHIP CARD, ARCHIVED BREADTH ROW & DIRECT PROTOTYPE LAUNCHER
+   ========================================================================== */
+.leo-work-card.is-flagship {
+  grid-column: 1 / -1;
+}
+
+.leo-work-card.is-flagship .leo-work-cover {
+  height: 460px;
+}
+
+.leo-work-hook {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  max-width: 44ch;
+  margin: 0;
+}
+
+.leo-work-card.is-flagship .leo-work-hook {
+  max-width: 58ch;
+}
+
+body[data-theme="light"] .leo-work-hook {
+  color: #4A5160;
+}
+
+/* Archived Hardware & IoT Breadth Row (Philips Sonicare 2020–2021) */
+.leo-work-archive-row {
+  width: 100%;
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 24px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition:
+    background-color var(--dur-press) ease,
+    border-color var(--dur-press) ease;
+}
+
+.leo-work-archive-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(157, 210, 255, 0.28);
+}
+
+body[data-theme="light"] .leo-work-archive-row {
+  background: rgba(31, 59, 155, 0.03);
+  border-color: rgba(25, 41, 103, 0.12);
+}
+
+body[data-theme="light"] .leo-work-archive-row:hover {
+  background: rgba(31, 59, 155, 0.06);
+  border-color: rgba(31, 59, 155, 0.28);
+}
+
+.leo-work-archive-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0D1017;
+}
+
+.leo-work-archive-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.leo-work-archive-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.leo-work-archive-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.leo-work-archive-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(157, 210, 255, 0.12);
+  color: #9DD2FF;
+}
+
+body[data-theme="light"] .leo-work-archive-badge {
+  background: rgba(25, 41, 103, 0.08);
+  color: #192967;
+}
+
+.leo-work-archive-domain {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.leo-work-archive-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.leo-work-archive-hook {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 60ch;
+}
+
+body[data-theme="light"] .leo-work-archive-hook {
+  color: #4A5160;
+}
+
+.leo-work-archive-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.leo-work-archive-cta {
+  color: #9DD2FF;
+  font-weight: 500;
+}
+
+body[data-theme="light"] .leo-work-archive-cta {
+  color: #1F3B9B;
+}
+
+/* Direct 1-Click Live Prototype Launcher inside Terminal */
+.proto-directory-portal {
+  cursor: default;
+}
+
+.proto-portal-cta {
+  text-decoration: none;
+}
+
+.proto-terminal-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.56);
+  letter-spacing: 0.02em;
+}
+
+.proto-launcher-list {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 12px;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.proto-launcher-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #E6EDF3;
+  background: transparent;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-press) ease,
+    border-color var(--dur-press) ease,
+    color var(--dur-press) ease;
+}
+
+.proto-launcher-item:hover,
+.proto-launcher-item:focus-visible {
+  background: rgba(49, 134, 255, 0.14);
+  border-color: rgba(157, 210, 255, 0.24);
+  outline: none;
+}
+
+.proto-launcher-item:active {
+  background: rgba(49, 134, 255, 0.22);
+}
+
+.proto-launcher-file {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #9DD2FF;
+  white-space: nowrap;
+}
+
+.proto-launcher-desc {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: rgba(230, 237, 243, 0.84);
+  text-align: left;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.proto-launcher-arrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #9DD2FF;
+  opacity: 0.72;
+  transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-press) ease;
+}
+
+.proto-launcher-item:hover .proto-launcher-arrow,
+.proto-launcher-item:focus-visible .proto-launcher-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .leo-work-card.is-flagship .leo-work-cover {
+    height: 300px;
+  }
+
+  .leo-work-archive-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .proto-launcher-item {
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+  }
+
+  .proto-launcher-file {
+    grid-column: 1;
+  }
+
+  .proto-launcher-desc {
+    grid-column: 1;
+    font-size: 12px;
+  }
+
+  .proto-launcher-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
 /* 6. Comprehensive Reduced Motion (Verify: Reduced motion — no motion/scale/rotate/blur/loops, keep opacity/colour) */
 @media (prefers-reduced-motion: reduce) {
   html {
