@@ -70,17 +70,17 @@
       </span>
     </a>
 
-    <a href="#adoption" class="leo-nav-link" data-nav-hover>
-      <span class="slot-text-wrap">
-        <span class="slot-text-primary">Impact</span>
-        <span class="slot-text-clone" aria-hidden="true">Impact</span>
-      </span>
-    </a>
-
     <a href="#tier" class="leo-nav-link" data-nav-hover>
       <span class="slot-text-wrap">
         <span class="slot-text-primary">Tier</span>
         <span class="slot-text-clone" aria-hidden="true">Tier</span>
+      </span>
+    </a>
+
+    <a href="#adoption" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Impact</span>
+        <span class="slot-text-clone" aria-hidden="true">Impact</span>
       </span>
     </a>
 
@@ -884,141 +884,8 @@
       </div>
     </section>
 
-    <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
-    <section class="case-section alt-bg framer-reveal" id="adoption">
-      <div class="case-container">
-        <p class="case-eyebrow">SHIPPED GROWTH EXPERIMENTS</p>
-        <h2 class="case-h2">Moving Real Numbers Across</h2>
-        <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
-
-        <h4 class="case-h4">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
-        <p class="case-body">In Gemini's mobile response view, outbound actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were scattered inside the three-dot overflow menu, creating friction right after a user received a great AI answer. Partnering with Gemini PM and mobile engineering, we simplified the response action bar and routed all outbound distribution through ShareKit's native mobile sheet so users had one unmistakable path to act on an answer.</p>
-
-        <div class="mock-group-split framer-reveal">
-          <div class="mock-group-half">
-            <p class="case-caption">BEFORE</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_1.png?v=14" alt="Gemini Before 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_2.png?v=14" alt="Gemini Before 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-          <div class="mock-group-half">
-            <p class="case-caption is-accent">AFTER</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_3.png?v=14" alt="Gemini After 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_gem_4.png?v=14" alt="Gemini After 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics-block">
-          <p class="case-eyebrow">GEMINI MOBILE EXPERIMENT RESULTS</p>
-          <div class="metrics-grid">
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+20%</div>
-              <div class="metric-label">Lift in successful shares on Gemini iOS</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+33%</div>
-              <div class="metric-label">Lift in successful shares on Gemini Android</div>
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 64px;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
-        <p class="case-body">Before ShareKit, NotebookLM had zero artifact sharing. Users generated high-value Audio Overviews and video outputs, then hit a wall with no native way to send them to friends or colleagues, stranding the product's best viral hook inside the app. Adopting ShareKit's turnkey mobile sheet let the team ship 0-to-1 artifact sharing with zero custom UI build, immediately turning AI outputs into an organic acquisition channel.</p>
-
-        <div class="mock-group-split framer-reveal">
-          <div class="mock-group-half">
-            <p class="case-caption">BEFORE</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_1.png?v=14" alt="NotebookLM Before 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_2.png?v=14" alt="NotebookLM Before 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-          <div class="mock-group-half">
-            <p class="case-caption is-accent">AFTER</p>
-            <div class="mock-pair">
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_3.png?v=14" alt="NotebookLM After 1" loading="lazy">
-              </div>
-              <div class="device-frame">
-                <img src="assets/mocks/sk_nlm_4.png?v=14" alt="NotebookLM After 2" loading="lazy">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics-block">
-          <p class="case-eyebrow">NOTEBOOKLM LAUNCH RESULTS</p>
-          <div class="metrics-grid">
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">73%</div>
-              <div class="metric-label">Share completion rate on turnkey artifact sharing</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">1.6M</div>
-              <div class="metric-label">Monthly active users sharing NotebookLM artifacts</div>
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 64px;">Google Maps: Validating Channel Conversion Through Experimentation</h4>
-        <p class="case-body">For Google Maps, we started with a controlled web experiment on place listings before scaling to mobile, isolating how clearer visual hierarchy, rich location previews, and cleaner destination targets affected outbound conversion. Even small layout refinements moved high-volume channels across the board, making the business case for mobile rollout self-evident.</p>
-
-        <div class="case-grid-2 framer-reveal" style="align-items: start; gap: 28px; margin-top: 20px;">
-          <div>
-            <p class="case-caption">BEFORE</p>
-            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
-              <img src="assets/mocks/sk_maps_before.png?v=15" alt="Google Maps Share Web Dialog: Before" loading="lazy">
-            </div>
-          </div>
-          <div>
-            <p class="case-caption is-accent">AFTER</p>
-            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
-              <img src="assets/mocks/sk_maps_after.png?v=15" alt="Google Maps ShareKit Web Dialog: After" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <div class="metrics-block">
-          <p class="case-eyebrow">MAPS EXPERIMENT RESULTS</p>
-          <div class="metrics-grid">
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+2.2%</div>
-              <div class="metric-label">Increase in overall outbound shares</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+4.3%</div>
-              <div class="metric-label">Increase in Copy link conversions</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+16%</div>
-              <div class="metric-label">Increase in WhatsApp shares</div>
-            </div>
-            <div class="metric-card framer-reveal">
-              <div class="metric-value">+15%</div>
-              <div class="metric-label">Increase in "Embed a map" clicks</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
-    <section class="case-section framer-reveal" id="tier">
+    <section class="case-section alt-bg framer-reveal" id="tier">
       <div class="case-container">
         <p class="case-eyebrow">EXTENDED TIER &middot; GEMINI PROMPT SHARING</p>
         <h2 class="case-h2">Gemini Prompt Sharing</h2>
@@ -1164,8 +1031,141 @@
       </div>
     </section>
 
+    <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
+    <section class="case-section framer-reveal" id="adoption">
+      <div class="case-container">
+        <p class="case-eyebrow">SHIPPED GROWTH EXPERIMENTS</p>
+        <h2 class="case-h2">Moving Real Numbers Across</h2>
+        <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
+
+        <h4 class="case-h4">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
+        <p class="case-body">In Gemini's mobile response view, outbound actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were scattered inside the three-dot overflow menu, creating friction right after a user received a great AI answer. Partnering with Gemini PM and mobile engineering, we simplified the response action bar and routed all outbound distribution through ShareKit's native mobile sheet so users had one unmistakable path to act on an answer.</p>
+
+        <div class="mock-group-split framer-reveal">
+          <div class="mock-group-half">
+            <p class="case-caption">BEFORE</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_1.png?v=14" alt="Gemini Before 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_2.png?v=14" alt="Gemini Before 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="mock-group-half">
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_3.png?v=14" alt="Gemini After 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_4.png?v=14" alt="Gemini After 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">GEMINI MOBILE EXPERIMENT RESULTS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+20%</div>
+              <div class="metric-label">Lift in successful shares on Gemini iOS</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+33%</div>
+              <div class="metric-label">Lift in successful shares on Gemini Android</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 64px;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
+        <p class="case-body">Before ShareKit, NotebookLM had zero artifact sharing. Users generated high-value Audio Overviews and video outputs, then hit a wall with no native way to send them to friends or colleagues, stranding the product's best viral hook inside the app. Adopting ShareKit's turnkey mobile sheet let the team ship 0-to-1 artifact sharing with zero custom UI build, immediately turning AI outputs into an organic acquisition channel.</p>
+
+        <div class="mock-group-split framer-reveal">
+          <div class="mock-group-half">
+            <p class="case-caption">BEFORE</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_1.png?v=14" alt="NotebookLM Before 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_2.png?v=14" alt="NotebookLM Before 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="mock-group-half">
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="mock-pair">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_3.png?v=14" alt="NotebookLM After 1" loading="lazy">
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_nlm_4.png?v=14" alt="NotebookLM After 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">NOTEBOOKLM LAUNCH RESULTS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">73%</div>
+              <div class="metric-label">Share completion rate on turnkey artifact sharing</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">1.6M</div>
+              <div class="metric-label">Monthly active users sharing NotebookLM artifacts</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 64px;">Google Maps: Validating Channel Conversion Through Experimentation</h4>
+        <p class="case-body">For Google Maps, we started with a controlled web experiment on place listings before scaling to mobile, isolating how clearer visual hierarchy, rich location previews, and cleaner destination targets affected outbound conversion. Even small layout refinements moved high-volume channels across the board, making the business case for mobile rollout self-evident.</p>
+
+        <div class="case-grid-2 framer-reveal" style="align-items: start; gap: 28px; margin-top: 20px;">
+          <div>
+            <p class="case-caption">BEFORE</p>
+            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
+              <img src="assets/mocks/sk_maps_before.png?v=15" alt="Google Maps Share Web Dialog: Before" loading="lazy">
+            </div>
+          </div>
+          <div>
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
+              <img src="assets/mocks/sk_maps_after.png?v=15" alt="Google Maps ShareKit Web Dialog: After" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">MAPS EXPERIMENT RESULTS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+2.2%</div>
+              <div class="metric-label">Increase in overall outbound shares</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+4.3%</div>
+              <div class="metric-label">Increase in Copy link conversions</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+16%</div>
+              <div class="metric-label">Increase in WhatsApp shares</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+15%</div>
+              <div class="metric-label">Increase in "Embed a map" clicks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Section: Reflection -->
-    <section class="case-section framer-reveal" id="learnings">
+    <section class="case-section alt-bg framer-reveal" id="learnings">
       <div class="case-container">
         <p class="case-eyebrow">REFLECTION</p>
         <h2 class="case-h2">Growth Learnings</h2>
