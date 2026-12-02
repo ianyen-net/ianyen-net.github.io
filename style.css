@@ -4781,7 +4781,7 @@ body[data-theme="light"] .sk-annotated-mock .sk-annot-layer {
 /* ShareKit Governance Registry Terminal Card (Slide 87) */
 .sk-governance-registry {
   background: #08090C;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: none;
   border-radius: 22px;
   padding: 28px 32px;
   margin: 24px 0 32px;
@@ -4867,7 +4867,7 @@ body[data-theme="light"] .share-icons-direct {
   padding: 18px 20px;
   border-radius: 18px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
 }
 
 .case-meta-label {
@@ -5065,8 +5065,8 @@ body[data-theme="light"] .case-h3-italic {
   padding: 26px;
   border-radius: 20px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--card-inner-shadow);
+  border: none;
+  box-shadow: none;
 }
 
 .alt-bg .metric-card,

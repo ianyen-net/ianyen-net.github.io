@@ -2471,14 +2471,14 @@ body.case-study-body .next-case-banner {
 body.case-study-body .next-case-inner {
   background: #111111;
   color: #FFFFFF;
-  border: 1px solid rgba(17, 17, 17, 0.14);
+  border: none;
   border-radius: 28px;
   box-shadow: 0 20px 48px -18px rgba(17, 17, 17, 0.24);
 }
 
 body.case-study-body[data-theme="dark"] .next-case-inner {
   background: #141416;
-  border-color: rgba(255, 255, 255, 0.12);
+  border: none;
   box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.65);
 }
 
