@@ -8140,16 +8140,8 @@ body[data-theme="light"] .proto-code-terminal {
 }
 
 /* ==========================================================================
-   CASE STUDY HOOKS, FLAGSHIP CARD, ARCHIVED BREADTH ROW & DIRECT PROTOTYPE LAUNCHER
+   CASE STUDY HOOKS, ARCHIVED CARD DE-EMPHASIS & DIRECT PROTOTYPE LAUNCHER
    ========================================================================== */
-.leo-work-card.is-flagship {
-  grid-column: 1 / -1;
-}
-
-.leo-work-card.is-flagship .leo-work-cover {
-  height: 460px;
-}
-
 .leo-work-hook {
   font-family: var(--font-sans);
   font-size: 14.5px;
@@ -8159,137 +8151,37 @@ body[data-theme="light"] .proto-code-terminal {
   margin: 0;
 }
 
-.leo-work-card.is-flagship .leo-work-hook {
-  max-width: 58ch;
-}
-
 body[data-theme="light"] .leo-work-hook {
   color: #4A5160;
 }
 
-/* Archived Hardware & IoT Breadth Row (Philips Sonicare 2020–2021) */
-.leo-work-archive-row {
-  width: 100%;
-  margin-top: 28px;
-  padding: 18px 22px;
-  border-radius: 22px;
-  display: grid;
-  grid-template-columns: 210px 1fr;
-  gap: 24px;
-  align-items: center;
-  text-decoration: none;
-  color: inherit;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+/* De-emphasized / Greyed-Out Archived Card (Philips Sonicare 2020–2021) */
+.leo-work-card.is-archived-card .leo-work-cover {
+  filter: grayscale(1);
+  opacity: 0.56;
   transition:
-    background-color var(--dur-press) ease,
-    border-color var(--dur-press) ease;
+    filter var(--dur-move) var(--ease-out),
+    opacity var(--dur-move) var(--ease-out);
 }
 
-.leo-work-archive-row:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(157, 210, 255, 0.28);
+.leo-work-card.is-archived-card .leo-work-caption {
+  opacity: 0.58;
+  transition: opacity var(--dur-press) ease;
 }
 
-body[data-theme="light"] .leo-work-archive-row {
-  background: rgba(31, 59, 155, 0.03);
-  border-color: rgba(25, 41, 103, 0.12);
-}
-
-body[data-theme="light"] .leo-work-archive-row:hover {
-  background: rgba(31, 59, 155, 0.06);
-  border-color: rgba(31, 59, 155, 0.28);
-}
-
-.leo-work-archive-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0D1017;
-}
-
-.leo-work-archive-thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.leo-work-archive-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-}
-
-.leo-work-archive-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.leo-work-archive-badge {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(157, 210, 255, 0.12);
-  color: #9DD2FF;
-}
-
-body[data-theme="light"] .leo-work-archive-badge {
-  background: rgba(25, 41, 103, 0.08);
-  color: #192967;
-}
-
-.leo-work-archive-domain {
-  font-family: var(--font-sans);
-  font-size: 12.5px;
+.leo-work-card.is-archived-card .leo-work-metric {
   color: var(--text-muted);
 }
 
-.leo-work-archive-title {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  margin: 0;
+.leo-work-card.is-archived-card:hover .leo-work-cover,
+.leo-work-card.is-archived-card:focus-visible .leo-work-cover {
+  filter: grayscale(0.25);
+  opacity: 0.9;
 }
 
-.leo-work-archive-hook {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.48;
-  color: var(--text-secondary);
-  margin: 0;
-  max-width: 60ch;
-}
-
-body[data-theme="light"] .leo-work-archive-hook {
-  color: #4A5160;
-}
-
-.leo-work-archive-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 2px;
-  font-size: 13px;
-}
-
-.leo-work-archive-cta {
-  color: #9DD2FF;
-  font-weight: 500;
-}
-
-body[data-theme="light"] .leo-work-archive-cta {
-  color: #1F3B9B;
+.leo-work-card.is-archived-card:hover .leo-work-caption,
+.leo-work-card.is-archived-card:focus-visible .leo-work-caption {
+  opacity: 0.92;
 }
 
 /* Direct 1-Click Live Prototype Launcher inside Terminal */
@@ -8377,16 +8269,6 @@ body[data-theme="light"] .leo-work-archive-cta {
 }
 
 @media (max-width: 768px) {
-  .leo-work-card.is-flagship .leo-work-cover {
-    height: 300px;
-  }
-
-  .leo-work-archive-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px;
-  }
-
   .proto-launcher-item {
     grid-template-columns: 1fr auto;
     row-gap: 2px;
