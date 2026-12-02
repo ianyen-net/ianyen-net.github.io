@@ -63,17 +63,17 @@
       </span>
     </a>
 
-    <a href="#adoption" class="leo-nav-link" data-nav-hover>
-      <span class="slot-text-wrap">
-        <span class="slot-text-primary">Impact</span>
-        <span class="slot-text-clone" aria-hidden="true">Impact</span>
-      </span>
-    </a>
-
     <a href="#activation" class="leo-nav-link" data-nav-hover>
       <span class="slot-text-wrap">
         <span class="slot-text-primary">Activation</span>
         <span class="slot-text-clone" aria-hidden="true">Activation</span>
+      </span>
+    </a>
+
+    <a href="#adoption" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Impact</span>
+        <span class="slot-text-clone" aria-hidden="true">Impact</span>
       </span>
     </a>
 
@@ -783,8 +783,109 @@
       </div>
     </section>
 
+    <!-- Section: Fixing the Gemini Signed-Out Dead End (Receive & Activation Funnel) -->
+    <section class="case-section framer-reveal" id="activation">
+      <div class="case-container">
+        <p class="case-eyebrow">RECEIVE &amp; ACTIVATION &middot; GEMINI WEB</p>
+        <h2 class="case-h2">Fixing the Signed-Out Dead End</h2>
+        <h3 class="case-h3-italic">Balancing Product Value Before Gating Sign-In</h3>
+        <p class="case-body">Lifting outbound shares is only half of an acquisition loop. When a signed-out recipient tapped a shared Gemini link in their mobile browser, they hit an immediate wall: a static read-only transcript capped by a floating <strong>Sign in</strong> blocker. Worse, even if they signed in, Gemini dropped them onto a blank <em>"Where should we start?"</em> screen, erasing the shared conversation that brought them there in the first place.</p>
+        <p class="case-body">We needed to strike a deliberate growth balance between gating users early for sign-in capture and letting them actually experience Gemini's value before asking for an account. We redesigned the signed-out landing experience across both text and image shares.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE &middot; SIGNED-OUT WALL &amp; LOST CONTEXT</p>
+        <div class="case-figure framer-reveal" style="max-width: 720px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
+          <img src="assets/mocks/sk_signedout_s333_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by Sign in button and redirecting to a blank start screen" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
+        <p class="case-body">For shared text conversations, we removed the immediate login wall and gave signed-out recipients a live, interactive taste of Gemini right in context, landing directly on the shared response with one-tap follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and an active <strong>Continue chat</strong> composer. Rather than guessing the right gating threshold, we designed a three-arm experiment before ramping to measure drop-off rates at each friction point and find the balance between letting users experience Gemini and capturing sign-ins:</p>
+
+        <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 1</span>
+            <h4 class="principle-title">1-Turn Trial</h4>
+            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 2</span>
+            <h4 class="principle-title">2-Turn Trial</h4>
+            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 3</span>
+            <h4 class="principle-title">Dismissible Gate on Submit</h4>
+            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
+          </div>
+        </div>
+
+        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER (ARM 2) &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. LAND IN CONTEXT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s334_1.png?v=1" alt="After: Signed-out user lands with follow-up chips and live Continue chat composer" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. TURN 1 RESPONSE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s335_1.png?v=1" alt="After: Gemini streams a live Turn 1 answer while signed out" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">3. TURN 2 FOLLOW-UP</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s334_4.png?v=1" alt="After: User asks a second follow-up question directly in the composer" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 52px;">Image Sharing: High-Intent Remix Entry &amp; Preserved Context</h4>
+        <p class="case-body">Previously, opening a shared image dropped recipients into a generic chat view with no clear way to edit or remix what they were looking at. Because image generation and photo uploads carry higher compute and safety requirements that still require a signed-in account, we surfaced two clear creative actions directly beneath the shared image (<strong>Make edits</strong> and <strong>Make my own</strong>) so recipients declare their intent first. Tapping triggers a lightweight <strong>Sign in to continue</strong> sheet explaining what signing in unlocks, and then drops the user straight back into the shared image with their chosen flow ready to go instead of a blank screen.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 24px;">BEFORE &middot; GENERIC SHARED CHAT VIEW (NO REMIX ACTIONS)</p>
+        <div class="case-figure framer-reveal" style="max-width: 640px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
+          <img src="assets/mocks/sk_signedout_s336_1.png?v=1" alt="Before: Shared Gemini image landing in a generic chat view without remix actions" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
+        </div>
+
+        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; IMAGE REMIX ENTRY &rarr; SIGN-IN GATE &rarr; PRESERVED CONTEXT</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. REMIX ACTIONS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_1.png?v=1" alt="Shared Gemini image with Make edits and Make my own actions" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. VALUE-FRAMED GATE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_2.png?v=1" alt="Contextual Sign in to continue sheet for image creation" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">3. MAKE MY OWN</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_3.png?v=1" alt="Post-sign-in lands directly in Make my own flow with shared image preserved" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">4. MAKE EDITS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s337_4.png?v=1" alt="Post-sign-in lands directly in Make edits flow with shared image preserved" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
-    <section class="case-section framer-reveal" id="adoption">
+    <section class="case-section alt-bg framer-reveal" id="adoption">
       <div class="case-container">
         <p class="case-eyebrow">SHIPPED GROWTH EXPERIMENTS</p>
         <h2 class="case-h2">Moving Real Numbers Across</h2>
@@ -910,107 +1011,6 @@
             <div class="metric-card framer-reveal">
               <div class="metric-value">+15%</div>
               <div class="metric-label">Increase in "Embed a map" clicks</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section: Fixing the Gemini Signed-Out Dead End (Receive & Activation Funnel) -->
-    <section class="case-section alt-bg framer-reveal" id="activation">
-      <div class="case-container">
-        <p class="case-eyebrow">RECEIVE &amp; ACTIVATION &middot; GEMINI WEB</p>
-        <h2 class="case-h2">Fixing the Signed-Out Dead End</h2>
-        <h3 class="case-h3-italic">Balancing Product Value Before Gating Sign-In</h3>
-        <p class="case-body">Lifting outbound shares is only half of an acquisition loop. When a signed-out recipient tapped a shared Gemini link in their mobile browser, they hit an immediate wall: a static read-only transcript capped by a floating <strong>Sign in</strong> blocker. Worse, even if they signed in, Gemini dropped them onto a blank <em>"Where should we start?"</em> screen, erasing the shared conversation that brought them there in the first place.</p>
-        <p class="case-body">We needed to strike a deliberate growth balance between gating users early for sign-in capture and letting them actually experience Gemini's value before asking for an account. We redesigned the signed-out landing experience across both text and image shares.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE &middot; SIGNED-OUT WALL &amp; LOST CONTEXT</p>
-        <div class="case-figure framer-reveal" style="max-width: 720px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
-          <img src="assets/mocks/sk_signedout_s333_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by Sign in button and redirecting to a blank start screen" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
-        <p class="case-body">For shared text conversations, we removed the immediate login wall and gave signed-out recipients a live, interactive taste of Gemini right in context, landing directly on the shared response with one-tap follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and an active <strong>Continue chat</strong> composer. Rather than guessing the right gating threshold, we designed a three-arm experiment before ramping to measure drop-off rates at each friction point and find the balance between letting users experience Gemini and capturing sign-ins:</p>
-
-        <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 1</span>
-            <h4 class="principle-title">1-Turn Trial</h4>
-            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 2</span>
-            <h4 class="principle-title">2-Turn Trial</h4>
-            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 3</span>
-            <h4 class="principle-title">Dismissible Gate on Submit</h4>
-            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
-          </div>
-        </div>
-
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER (ARM 2) &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. LAND IN CONTEXT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s334_1.png?v=1" alt="After: Signed-out user lands with follow-up chips and live Continue chat composer" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. TURN 1 RESPONSE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s335_1.png?v=1" alt="After: Gemini streams a live Turn 1 answer while signed out" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">3. TURN 2 FOLLOW-UP</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s334_4.png?v=1" alt="After: User asks a second follow-up question directly in the composer" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 52px;">Image Sharing: High-Intent Remix Entry &amp; Preserved Context</h4>
-        <p class="case-body">Previously, opening a shared image dropped recipients into a generic chat view with no clear way to edit or remix what they were looking at. Because image generation and photo uploads carry higher compute and safety requirements that still require a signed-in account, we surfaced two clear creative actions directly beneath the shared image (<strong>Make edits</strong> and <strong>Make my own</strong>) so recipients declare their intent first. Tapping triggers a lightweight <strong>Sign in to continue</strong> sheet explaining what signing in unlocks, and then drops the user straight back into the shared image with their chosen flow ready to go instead of a blank screen.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 24px;">BEFORE &middot; GENERIC SHARED CHAT VIEW (NO REMIX ACTIONS)</p>
-        <div class="case-figure framer-reveal" style="max-width: 640px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
-          <img src="assets/mocks/sk_signedout_s336_1.png?v=1" alt="Before: Shared Gemini image landing in a generic chat view without remix actions" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
-        </div>
-
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; IMAGE REMIX ENTRY &rarr; SIGN-IN GATE &rarr; PRESERVED CONTEXT</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. REMIX ACTIONS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_1.png?v=1" alt="Shared Gemini image with Make edits and Make my own actions" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. VALUE-FRAMED GATE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_2.png?v=1" alt="Contextual Sign in to continue sheet for image creation" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">3. MAKE MY OWN</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_3.png?v=1" alt="Post-sign-in lands directly in Make my own flow with shared image preserved" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">4. MAKE EDITS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_4.png?v=1" alt="Post-sign-in lands directly in Make edits flow with shared image preserved" loading="lazy">
             </div>
           </div>
         </div>
