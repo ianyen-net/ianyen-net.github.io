@@ -2545,15 +2545,19 @@ body[data-theme="light"] .leo-work-cover {
   pointer-events: none;
 }
 
-/* Sharing Design System Specimen Preview Cover (#project-sharekit) — Exact Black Canvas + Contain so Token Palette Never Crops */
+/* Sharing Design System Specimen Preview Cover (#project-sharekit) — Match Exact 1088x1002 Video Ratio Edge-to-Edge */
 #project-sharekit .leo-work-cover {
   background: #060709;
+  height: auto;
+  aspect-ratio: 1088 / 1002;
 }
 
 #project-sharekit .leo-work-media-inner > video.wix-card-1-video {
-  object-fit: contain;
-  background: #060709;
-  padding: 10px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 0;
+  background: transparent;
 }
 
 .sharekit-dunzo-cover {
