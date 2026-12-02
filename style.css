@@ -2545,9 +2545,15 @@ body[data-theme="light"] .leo-work-cover {
   pointer-events: none;
 }
 
-/* Sharing Design System Specimen Preview Cover (#project-sharekit) — Dunzo Colour Palette 2x2 Layout */
+/* Sharing Design System Specimen Preview Cover (#project-sharekit) — Exact Black Canvas + Contain so Token Palette Never Crops */
 #project-sharekit .leo-work-cover {
-  background: #081220;
+  background: #060709;
+}
+
+#project-sharekit .leo-work-media-inner > video.wix-card-1-video {
+  object-fit: contain;
+  background: #060709;
+  padding: 10px;
 }
 
 .sharekit-dunzo-cover {
