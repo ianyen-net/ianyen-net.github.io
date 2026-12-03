@@ -8660,6 +8660,78 @@ body[data-theme="light"] .sk-sankey-stat-val.is-conv { color: #059669; }
   }
 }
 
+/* ==========================================================================
+   GLOBAL BORDERLESS CARDS & CONTAINERS
+   Removes all 1px/1.5px borders from cards, boxes, figures, stages, and panels
+   across ShareKit (Funnel, Systems, Activation) and all other pages.
+   ========================================================================== */
+.feature-row,
+.feature-tag,
+.case-figure,
+.case-meta-item,
+.metric-card,
+.case-card,
+.callout-box,
+.principle-card,
+.sk-governance-registry,
+.hmw-box,
+.hmw-box.revised,
+.proto-banner,
+.next-case-inner,
+.desktop-panel-card,
+.single-border-mock,
+.share-icon-card,
+.case-password-card,
+.case-password-icon,
+.editor-ba-card,
+.editor-ba-card.is-after,
+.final-product-stage,
+.leo-fade-card,
+.validation-step-card,
+.proto-carousel-stage,
+.proto-carousel-chip,
+.proto-directory-portal,
+.proto-portal-tag,
+.sonicare-shipped-stage,
+.hero-card-inner,
+.dock-preview-card,
+.leo-exp-role-card,
+.leo-exp-role-card::after,
+.sk-dunzo-card,
+.sk-dunzo-q-primary,
+.sk-dunzo-q-utility,
+.sk-dunzo-q-component,
+.sk-dunzo-case-tabs,
+.sk-dunzo-case-tab,
+.sk-dunzo-case-tab.is-active,
+.sk-dunzo-case-badge,
+.sk-dunzo-pills,
+.sk-dunzo-pill,
+.sk-dunzo-pill.is-active,
+.sk-sankey-card,
+.sk-sankey-takeaways,
+body[data-theme="light"] .feature-row,
+body[data-theme="light"] .feature-tag,
+body[data-theme="light"] .editor-ba-card,
+body[data-theme="light"] .editor-ba-card.is-after,
+body[data-theme="light"] .leo-fade-card,
+body[data-theme="light"] .validation-step-card,
+body[data-theme="light"] .proto-carousel-stage,
+body[data-theme="light"] .sonicare-shipped-stage,
+body[data-theme="light"] .proto-directory-portal,
+body[data-theme="light"] .proto-portal-tag,
+body[data-theme="light"] .hero-card-inner,
+body[data-theme="light"] .leo-exp-role-card::after,
+.validation-step-card:hover,
+.proto-carousel-card:hover .proto-carousel-stage,
+.proto-directory-portal:hover,
+body[data-theme="light"] .proto-directory-portal:hover,
+.proto-directory-portal:hover .proto-portal-tag,
+.leo-exp-role-card:hover::after,
+body[data-theme="light"] .leo-exp-role-card:hover::after {
+  border: none !important;
+}
+
 
 
 

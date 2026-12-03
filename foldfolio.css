@@ -2522,26 +2522,26 @@ body.case-study-body[data-theme="dark"] .case-password-gate {
 
 body.case-study-body .case-password-card {
   background: #FFFFFF;
-  border: 1px solid rgba(17, 17, 17, 0.10);
+  border: none;
   border-radius: 28px;
   box-shadow: 0 24px 64px -18px rgba(17, 17, 17, 0.18);
   font-family: var(--ff-font-sans);
 }
 body.case-study-body[data-theme="dark"] .case-password-card {
   background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: none;
   box-shadow: 0 28px 68px -18px rgba(0, 0, 0, 0.72);
 }
 
 body.case-study-body .case-password-icon {
   background: #F4F3F0;
   color: #111111;
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  border: none;
 }
 body.case-study-body[data-theme="dark"] .case-password-icon {
   background: #1E1F24;
   color: #F6F6F5;
-  border-color: rgba(255, 255, 255, 0.12);
+  border: none;
 }
 
 body.case-study-body .case-password-kicker {
@@ -2905,4 +2905,16 @@ body.is-fold-mode[data-theme="light"] #process.is-rocket-launched .fold-process-
   width: 36px;
   height: 36px;
   left: calc(100% + 10px);
+}
+
+/* Global borderless cards & glass containers in Foldfolio mode */
+.fold-notif-card,
+.fold-intro-glass,
+body.is-fold-mode[data-theme="dark"] .fold-intro-glass,
+.fold-slide-talk,
+body.case-study-body .case-password-card,
+body.case-study-body[data-theme="dark"] .case-password-card,
+body.case-study-body .case-password-icon,
+body.case-study-body[data-theme="dark"] .case-password-icon {
+  border: none !important;
 }
