@@ -2147,20 +2147,20 @@ body[data-theme="light"] .leo-work-cover {
 }
 
 #project-ai-contacts {
-  --case-hue-1: #F9DADA;
-  --case-hue-2: #E99E9F;
-  --case-hue-3: #D06B6E;
-  --case-hue-light-1: #9E3E42;
-  --case-hue-light-2: #C45E62;
-  --case-hue-light-3: #DF8486;
-  --chip-bg: rgba(94, 34, 38, 0.84);
-  --chip-border: rgba(242, 184, 186, 0.56);
-  --chip-text: #FCE8E8;
-  --cover-tint: linear-gradient(180deg, rgba(42, 14, 16, 0.08) 0%, rgba(78, 28, 32, 0.28) 56%, rgba(98, 36, 40, 0.62) 100%);
+  --case-hue-1: #E6F1FC;
+  --case-hue-2: #9FC3E4;
+  --case-hue-3: #6996C2;
+  --case-hue-light-1: #244F7A;
+  --case-hue-light-2: #4878A8;
+  --case-hue-light-3: #1B3F63;
+  --chip-bg: rgba(15, 38, 66, 0.72);
+  --chip-border: rgba(168, 200, 240, 0.52);
+  --chip-text: #EBF4FF;
+  --cover-tint: linear-gradient(180deg, rgba(14, 30, 52, 0.08) 0%, rgba(28, 56, 92, 0.28) 56%, rgba(36, 72, 118, 0.62) 100%);
 }
 
 #project-ai-contacts .leo-work-cover {
-  background: #DB8D8E;
+  background: #C4D9F2;
 }
 
 /* Interactive Dunzo Colour Palette & Component Variants Specimen on sharing-design-system.html (No Outer Background Container) */
@@ -2917,11 +2917,11 @@ body[data-theme="light"] .leo-work-cover {
 
 /* Persistent title colors matched to each Case Study Card's cover palette */
 #project-ai-contacts .leo-work-title {
-  color: #F06292;
+  color: #689DF6;
 }
 
 #project-sharekit .leo-work-title {
-  color: #689DF6;
+  color: #FB5B76;
 }
 
 #project-contacts-editor .leo-work-title {
@@ -2937,11 +2937,11 @@ body[data-theme="light"] .leo-work-title {
 }
 
 body[data-theme="light"] #project-ai-contacts .leo-work-title {
-  color: #C2185B;
+  color: #1B6EF3;
 }
 
 body[data-theme="light"] #project-sharekit .leo-work-title {
-  color: #1B6EF3;
+  color: #E11D48;
 }
 
 body[data-theme="light"] #project-contacts-editor .leo-work-title {
@@ -8220,15 +8220,15 @@ body[data-theme="light"] .leo-work-chevron-btn {
 /* Per-card chevron button hover fill matched to each project's palette */
 #project-ai-contacts:hover .leo-work-chevron-btn,
 #project-ai-contacts:focus-visible .leo-work-chevron-btn {
-  background: #F06292;
-  border-color: #F06292;
+  background: #689DF6;
+  border-color: #689DF6;
   color: #0B0B0B;
 }
 
 #project-sharekit:hover .leo-work-chevron-btn,
 #project-sharekit:focus-visible .leo-work-chevron-btn {
-  background: #689DF6;
-  border-color: #689DF6;
+  background: #FB5B76;
+  border-color: #FB5B76;
   color: #0B0B0B;
 }
 
@@ -8248,15 +8248,15 @@ body[data-theme="light"] .leo-work-chevron-btn {
 
 body[data-theme="light"] #project-ai-contacts:hover .leo-work-chevron-btn,
 body[data-theme="light"] #project-ai-contacts:focus-visible .leo-work-chevron-btn {
-  background: #C2185B;
-  border-color: #C2185B;
+  background: #1B6EF3;
+  border-color: #1B6EF3;
   color: #FFFFFF;
 }
 
 body[data-theme="light"] #project-sharekit:hover .leo-work-chevron-btn,
 body[data-theme="light"] #project-sharekit:focus-visible .leo-work-chevron-btn {
-  background: #1B6EF3;
-  border-color: #1B6EF3;
+  background: #E11D48;
+  border-color: #E11D48;
   color: #FFFFFF;
 }
 
