@@ -791,7 +791,7 @@
             <span class="sk-sankey-subtitle">PRE-SHAREKIT BASELINE &middot; 10.00M SHARE INTENTS</span>
           </div>
           <div class="sk-sankey-scroll">
-            <svg class="sk-sankey-svg" viewBox="0 0 1040 480" role="img" aria-label="Sankey funnel of the Gemini sharing journey showing 56% drop-off at the system ShareSheet, 9.2% link ingress, and 1.7% signed-in receiver activation">
+            <svg class="sk-sankey-svg" viewBox="0 0 1040 480" role="img" aria-label="Sankey funnel of the Gemini sharing journey showing 56% drop-off at the system ShareSheet, 22% link ingress, and 1.7% signed-in receiver activation">
               <!-- Stage Column Headers -->
               <text x="24" y="24" class="sk-sankey-stage-hdr" text-anchor="start">STAGE 1: SHARE ENTRY</text>
               <text x="333" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 2: SYSTEM SHARESHEET</text>
@@ -812,18 +812,18 @@
                   d="M 38 219.36 C 182 219.36, 182 251.36, 326 251.36 L 326 444 C 182 444, 182 412, 38 412 Z"/>
 
                 <!-- Ribbons: Stage 2 -> Stage 3 -->
-                <!-- Destination App (64..87.39) -> Link Clicked Ingress (64..87.39) [0.68M] -->
-                <path class="sk-sankey-ribbon" data-from="dest" data-to="ingress" fill="#14B8A6" fill-opacity="0.38"
-                  d="M 340 64 C 483 64, 483 64, 626 64 L 626 87.39 C 483 87.39, 483 87.39, 340 87.39 Z"/>
-                <!-- Destination App (87.39..170.64) -> Never Sent / Unclicked (113.65..196.90) [2.42M] -->
+                <!-- Destination App (64..120.76) -> Link Clicked Ingress (64..120.76) [1.65M] -->
+                <path class="sk-sankey-ribbon" data-from="dest" data-to="ingress" fill="#14B8A6" fill-opacity="0.36"
+                  d="M 340 64 C 483 64, 483 64, 626 64 L 626 120.76 C 483 120.76, 483 120.76, 340 120.76 Z"/>
+                <!-- Destination App (120.76..170.64) -> Unsent / Unopened (157.68..207.56) [1.45M] -->
                 <path class="sk-sankey-ribbon" data-from="dest" data-to="unclicked" fill="#F59E0B" fill-opacity="0.28"
-                  d="M 340 87.39 C 483 87.39, 483 113.65, 626 113.65 L 626 196.90 C 483 196.90, 483 170.64, 340 170.64 Z"/>
-                <!-- Copy Link (188.64..196.90) -> Link Clicked Ingress (87.39..95.65) [0.24M] -->
-                <path class="sk-sankey-ribbon" data-from="copy" data-to="ingress" fill="#14B8A6" fill-opacity="0.36"
-                  d="M 340 188.64 C 483 188.64, 483 87.39, 626 87.39 L 626 95.65 C 483 95.65, 483 196.90, 340 196.90 Z"/>
-                <!-- Copy Link (196.90..233.36) -> Never Sent / Unclicked (196.90..233.36) [1.06M] -->
+                  d="M 340 120.76 C 483 120.76, 483 157.68, 626 157.68 L 626 207.56 C 483 207.56, 483 170.64, 340 170.64 Z"/>
+                <!-- Copy Link (188.64..207.56) -> Link Clicked Ingress (120.76..139.68) [0.55M] -->
+                <path class="sk-sankey-ribbon" data-from="copy" data-to="ingress" fill="#14B8A6" fill-opacity="0.34"
+                  d="M 340 188.64 C 483 188.64, 483 120.76, 626 120.76 L 626 139.68 C 483 139.68, 483 207.56, 340 207.56 Z"/>
+                <!-- Copy Link (207.56..233.36) -> Unsent / Unopened (207.56..233.36) [0.75M] -->
                 <path class="sk-sankey-ribbon" data-from="copy" data-to="unclicked" fill="#F59E0B" fill-opacity="0.26"
-                  d="M 340 196.90 C 483 196.90, 483 196.90, 626 196.90 L 626 233.36 C 483 233.36, 483 233.36, 340 233.36 Z"/>
+                  d="M 340 207.56 C 483 207.56, 483 207.56, 626 207.56 L 626 233.36 C 483 233.36, 483 233.36, 340 233.36 Z"/>
                 <!-- Sheet Dismissed (251.36..444) -> Exited at ShareSheet (251.36..444) [5.60M] -->
                 <path class="sk-sankey-ribbon" data-from="dismiss" data-to="exited" fill="#F43F5E" fill-opacity="0.22"
                   d="M 340 251.36 C 483 251.36, 483 251.36, 626 251.36 L 626 444 C 483 444, 483 444, 340 444 Z"/>
@@ -832,15 +832,15 @@
                 <!-- Link Clicked (64..69.85) -> Signed In & Interacted (64..71) [0.17M] -->
                 <path class="sk-sankey-ribbon" data-from="ingress" data-to="signin" fill="#10B981" fill-opacity="0.52"
                   d="M 640 64 C 821 64, 821 64, 1002 64 L 1002 71 C 821 71, 821 69.85, 640 69.85 Z"/>
-                <!-- Link Clicked (69.85..95.65) -> Bounced at Sign-In Wall (94..119.8) [0.75M] -->
-                <path class="sk-sankey-ribbon" data-from="ingress" data-to="bounced" fill="#8B5CF6" fill-opacity="0.38"
-                  d="M 640 69.85 C 821 69.85, 821 94, 1002 94 L 1002 119.8 C 821 119.8, 821 95.65, 640 95.65 Z"/>
-                <!-- Never Sent / Unclicked (113.65..233.36) -> No Ingress Traffic (136..255.71) [3.48M] -->
+                <!-- Link Clicked (69.85..139.68) -> Bounced at Sign-In Wall (92..161.83) [2.03M] -->
+                <path class="sk-sankey-ribbon" data-from="ingress" data-to="bounced" fill="#8B5CF6" fill-opacity="0.36"
+                  d="M 640 69.85 C 821 69.85, 821 92, 1002 92 L 1002 161.83 C 821 161.83, 821 139.68, 640 139.68 Z"/>
+                <!-- Unsent / Unopened (157.68..233.36) -> No Ingress Traffic (179.83..255.51) [2.20M] -->
                 <path class="sk-sankey-ribbon" data-from="unclicked" data-to="noingress" fill="#F59E0B" fill-opacity="0.24"
-                  d="M 640 113.65 C 821 113.65, 821 136, 1002 136 L 1002 255.71 C 821 255.71, 821 233.36, 640 233.36 Z"/>
-                <!-- Exited at ShareSheet (251.36..444) -> No Ingress Traffic (255.71..448.35) [5.60M] -->
+                  d="M 640 157.68 C 821 157.68, 821 179.83, 1002 179.83 L 1002 255.51 C 821 255.51, 821 233.36, 640 233.36 Z"/>
+                <!-- Exited at ShareSheet (251.36..444) -> No Ingress Traffic (255.51..448.15) [5.60M] -->
                 <path class="sk-sankey-ribbon" data-from="exited" data-to="noingress" fill="#F43F5E" fill-opacity="0.22"
-                  d="M 640 251.36 C 821 251.36, 821 255.71, 1002 255.71 L 1002 448.35 C 821 448.35, 821 444, 640 444 Z"/>
+                  d="M 640 251.36 C 821 251.36, 821 255.51, 1002 255.51 L 1002 448.15 C 821 448.15, 821 444, 640 444 Z"/>
               </g>
 
               <!-- Nodes & Labels -->
@@ -872,14 +872,14 @@
 
               <!-- Stage 3 -->
               <g class="sk-sankey-node" data-node="ingress">
-                <rect x="626" y="64" width="14" height="31.65" rx="5" fill="#14B8A6"/>
-                <text x="650" y="77" class="sk-sankey-lbl-main" text-anchor="start">Link Clicked (Ingress)</text>
-                <text x="650" y="94" class="sk-sankey-lbl-sub" text-anchor="start">0.92M (9.2%)</text>
+                <rect x="626" y="64" width="14" height="75.68" rx="5" fill="#14B8A6"/>
+                <text x="650" y="98" class="sk-sankey-lbl-main" text-anchor="start">Link Clicked (Ingress)</text>
+                <text x="650" y="115" class="sk-sankey-lbl-sub" text-anchor="start">2.20M (22.0%)</text>
               </g>
               <g class="sk-sankey-node" data-node="unclicked">
-                <rect x="626" y="113.65" width="14" height="119.71" rx="5" fill="#F59E0B"/>
-                <text x="650" y="169" class="sk-sankey-lbl-main" text-anchor="start">Unsent or Unopened by Receiver</text>
-                <text x="650" y="186" class="sk-sankey-lbl-sub" text-anchor="start">3.48M (34.8% &middot; No Ingress)</text>
+                <rect x="626" y="157.68" width="14" height="75.68" rx="5" fill="#F59E0B"/>
+                <text x="650" y="191" class="sk-sankey-lbl-main" text-anchor="start">Unsent or Unopened by Receiver</text>
+                <text x="650" y="208" class="sk-sankey-lbl-sub" text-anchor="start">2.20M (22.0% &middot; No Ingress)</text>
               </g>
               <g class="sk-sankey-node" data-node="exited">
                 <rect x="626" y="251.36" width="14" height="192.64" rx="5" fill="#F43F5E" fill-opacity="0.65"/>
@@ -894,14 +894,14 @@
                 <text x="992" y="83" class="sk-sankey-lbl-sub" text-anchor="end">0.17M (1.7% &middot; Sub-2%)</text>
               </g>
               <g class="sk-sankey-node" data-node="bounced">
-                <rect x="1002" y="94" width="14" height="25.8" rx="5" fill="#8B5CF6"/>
-                <text x="992" y="105" class="sk-sankey-lbl-main" text-anchor="end">Bounced (Signed-Out Wall)</text>
-                <text x="992" y="121" class="sk-sankey-lbl-sub" text-anchor="end">0.75M (7.5%)</text>
+                <rect x="1002" y="92" width="14" height="69.83" rx="5" fill="#8B5CF6"/>
+                <text x="992" y="123" class="sk-sankey-lbl-main" text-anchor="end">Bounced (Signed-Out Wall)</text>
+                <text x="992" y="140" class="sk-sankey-lbl-sub" text-anchor="end">2.03M (20.3%)</text>
               </g>
               <g class="sk-sankey-node" data-node="noingress">
-                <rect x="1002" y="136" width="14" height="312.35" rx="5" fill="#F43F5E"/>
-                <text x="992" y="288" class="sk-sankey-lbl-main" text-anchor="end">No Ingress Traffic</text>
-                <text x="992" y="305" class="sk-sankey-lbl-sub" text-anchor="end">9.08M (90.8%)</text>
+                <rect x="1002" y="179.83" width="14" height="268.32" rx="5" fill="#F43F5E"/>
+                <text x="992" y="310" class="sk-sankey-lbl-main" text-anchor="end">No Ingress Traffic</text>
+                <text x="992" y="327" class="sk-sankey-lbl-sub" text-anchor="end">7.80M (78.0%)</text>
               </g>
             </svg>
           </div>
@@ -912,8 +912,8 @@
               <span class="sk-sankey-stat-desc">Dropped directly on the bare OS ShareSheet before picking a destination</span>
             </div>
             <div class="sk-sankey-stat">
-              <span class="sk-sankey-stat-val is-warn">9.2%</span>
-              <span class="sk-sankey-stat-desc">Reached link ingress; 34.8% tapped an app or copied a link but either never hit send or the receiver never opened it</span>
+              <span class="sk-sankey-stat-val is-warn">22.0%</span>
+              <span class="sk-sankey-stat-desc">Reached link ingress; another 22.0% tapped an app or copied a link but either never hit send or the receiver never opened it</span>
             </div>
             <div class="sk-sankey-stat">
               <span class="sk-sankey-stat-val is-conv">&lt;2% (1.7%)</span>
