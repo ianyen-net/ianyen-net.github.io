@@ -8732,6 +8732,20 @@ body[data-theme="light"] .leo-exp-role-card:hover::after {
   border: none !important;
 }
 
+/* Keep device-frame mocks level even if a caption wraps on narrower screens */
+.mock-grid-2,
+.mock-grid-3,
+.mock-grid-4 {
+  align-items: stretch;
+}
+.mock-col {
+  display: flex;
+  flex-direction: column;
+}
+.mock-col > .device-frame {
+  margin-top: auto;
+}
+
 
 
 
