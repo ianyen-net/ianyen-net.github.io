@@ -8456,6 +8456,205 @@ body[data-theme="light"] #project-sonicare:focus-visible .leo-work-chevron-btn {
   }
 }
 
+/* ==========================================================================
+   SHAREKIT GEMINI SHARING FUNNEL (SLIDE 338 SANKEY DIAGRAM)
+   ========================================================================== */
+.sk-sankey-card {
+  margin: 28px 0 36px;
+  padding: 26px 26px 22px;
+  border-radius: 20px;
+  background: var(--bg-card, #141416);
+  color: var(--text-primary, #F6F6F5);
+}
+
+body[data-theme="light"] .sk-sankey-card {
+  background: #FFFFFF;
+  color: #111111;
+}
+
+.sk-sankey-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.sk-sankey-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sk-sankey-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.78;
+}
+
+.sk-sankey-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sk-sankey-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  overflow: visible;
+}
+
+.sk-sankey-stage-hdr {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--text-secondary);
+  opacity: 0.76;
+}
+
+.sk-sankey-divider {
+  stroke: var(--border-subtle, rgba(255, 255, 255, 0.1));
+  stroke-width: 1;
+}
+
+body[data-theme="light"] .sk-sankey-divider {
+  stroke: rgba(17, 17, 17, 0.08);
+}
+
+.sk-sankey-ribbon {
+  transition: fill-opacity 0.22s ease, opacity 0.22s ease;
+  cursor: pointer;
+}
+
+.sk-sankey-node {
+  transition: opacity 0.22s ease;
+  cursor: pointer;
+}
+
+.sk-sankey-svg.is-hovering .sk-sankey-ribbon {
+  opacity: 0.14;
+}
+
+.sk-sankey-svg.is-hovering .sk-sankey-ribbon.is-lit {
+  opacity: 1;
+}
+
+.sk-sankey-svg.is-hovering .sk-sankey-node {
+  opacity: 0.35;
+}
+
+.sk-sankey-svg.is-hovering .sk-sankey-node.is-lit {
+  opacity: 1;
+}
+
+.sk-sankey-lbl-main {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--text-primary);
+  paint-order: stroke;
+  stroke: var(--bg-card, #141416);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+body[data-theme="light"] .sk-sankey-lbl-main {
+  fill: #111827;
+  stroke: #FFFFFF;
+}
+
+.sk-sankey-lbl-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--text-secondary);
+  paint-order: stroke;
+  stroke: var(--bg-card, #141416);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+body[data-theme="light"] .sk-sankey-lbl-sub {
+  fill: #4B5563;
+  stroke: #FFFFFF;
+}
+
+.sk-sankey-badge-txt {
+  font-family: var(--font-mono);
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.sk-sankey-takeaways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+}
+
+body[data-theme="light"] .sk-sankey-takeaways {
+  border-top-color: rgba(17, 17, 17, 0.08);
+}
+
+.sk-sankey-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sk-sankey-stat-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.sk-sankey-stat-val.is-drop { color: #F43F5E; }
+.sk-sankey-stat-val.is-warn { color: #F59E0B; }
+.sk-sankey-stat-val.is-conv { color: #10B981; }
+
+body[data-theme="light"] .sk-sankey-stat-val.is-drop { color: #E11D48; }
+body[data-theme="light"] .sk-sankey-stat-val.is-warn { color: #D97706; }
+body[data-theme="light"] .sk-sankey-stat-val.is-conv { color: #059669; }
+
+.sk-sankey-stat-desc {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.sk-sankey-footnote {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .sk-sankey-card {
+    padding: 18px 16px;
+  }
+  .sk-sankey-takeaways {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
 
 
 
