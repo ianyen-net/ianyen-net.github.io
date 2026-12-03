@@ -2591,19 +2591,23 @@ body.case-study-body[data-theme="dark"] .case-password-input:focus {
 body.case-study-body .case-password-submit {
   font-family: var(--ff-font-sans);
   font-weight: 600;
-  background: #111111;
-  color: #FFFFFF;
-  border-radius: 999px;
+  background: transparent;
+  color: #111111;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 body.case-study-body .case-password-submit:hover {
-  background: #2A2C30;
+  background: transparent;
+  color: #1F3B9B;
 }
 body.case-study-body[data-theme="dark"] .case-password-submit {
-  background: #FFFFFF;
-  color: #0B0B0B;
+  background: transparent;
+  color: #F6F6F5;
 }
 body.case-study-body[data-theme="dark"] .case-password-submit:hover {
-  background: #E2E4E8;
+  background: transparent;
+  color: #9DD2FF;
 }
 
 /* Center-align Expectation vs Reality phone mocks on desktop (ignoring left-side callout annotations) */
