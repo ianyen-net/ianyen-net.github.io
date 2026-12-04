@@ -953,8 +953,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (e) {}
 
+    const PROTO_LINK_SELECTOR = 'a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]';
+
     const syncCaseStudyPrototypeLinks = () => {
-      document.querySelectorAll('a[href*="ianyen-net.github.io/"]').forEach((link) => {
+      document.querySelectorAll(PROTO_LINK_SELECTOR).forEach((link) => {
         const href = link.getAttribute('href') || '';
         if (!href.includes('#unlock=')) {
           link.setAttribute('href', href.split('#')[0] + '#unlock=dXhpYW4xMg==');
@@ -1028,7 +1030,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     // Homepage password gate for individual Interactive Prototype links (excluding the Prototype Directory page itself)
     const homepageProtoLinks = Array.from(
-      document.querySelectorAll('a[href*="ianyen-net.github.io/"]:not([href*="ianyen-net.github.io/prototypes"])')
+      document.querySelectorAll('a.proto-launcher-item, a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]')
     );
     if (homepageProtoLinks.length) {
       let protoGate = document.getElementById('proto-password-gate');
@@ -1164,7 +1166,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const inputHash = await sha256Hex(val);
           if (inputHash === CASE_PASSWORD_HASH) {
             try { sessionStorage.setItem(AUTH_STORAGE_KEY, CASE_PASSWORD_HASH); } catch (ex) {}
-            const launchUrl = (pendingProtoUrl || 'https://ianyen-net.github.io/prototypes/') + '#unlock=dXhpYW4xMg==';
+            const launchUrl = (pendingProtoUrl || 'https://ianyen.net/prototypes/') + '#unlock=dXhpYW4xMg==';
             closeProtoGate();
             window.open(launchUrl, '_blank', 'noopener,noreferrer');
           } else {
