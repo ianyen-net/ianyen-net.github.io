@@ -5953,6 +5953,126 @@ body[data-theme="light"] .ai-pd-svg-word.is-green  { fill: #0D652D; }
   }
 }
 
+/* Golden Dataset Deterministic UX Eval Table (Agentic Contacts) */
+.eval-dataset-card {
+  margin: 26px 0 34px;
+  padding: 24px 24px 18px;
+  border-radius: 22px;
+  background: var(--bg-surface, #141416);
+  box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme="light"] .eval-dataset-card {
+  background: #FFFFFF;
+  box-shadow: 0 18px 44px -22px rgba(14, 31, 47, 0.14);
+}
+
+.eval-dataset-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.eval-dataset-title {
+  font-family: var(--font-sans, 'Geist', sans-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.eval-dataset-count {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.eval-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.eval-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--font-sans, 'Geist', sans-serif);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.eval-table th {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 10px 12px 12px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+}
+
+.eval-table td {
+  padding: 13px 12px;
+  color: var(--text-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body[data-theme="light"] .eval-table td {
+  border-bottom-color: rgba(17, 17, 17, 0.06);
+}
+
+.eval-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.eval-id {
+  display: inline-block;
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent, #689DF6);
+  margin-right: 6px;
+}
+
+.eval-cat {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.eval-prompt {
+  color: var(--text-primary) !important;
+  font-style: italic;
+}
+
+.eval-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.eval-pill.is-blue  { background: rgba(104, 157, 246, 0.16); color: #9DD2FF; }
+.eval-pill.is-teal  { background: rgba(20, 184, 166, 0.16);  color: #5EEAD4; }
+.eval-pill.is-amber { background: rgba(245, 158, 11, 0.16);  color: #FCD34D; }
+.eval-pill.is-red   { background: rgba(244, 63, 94, 0.16);   color: #FDA4AF; }
+
+body[data-theme="light"] .eval-pill.is-blue  { background: rgba(27, 110, 243, 0.12); color: #174EA6; }
+body[data-theme="light"] .eval-pill.is-teal  { background: rgba(13, 148, 136, 0.12); color: #0F766E; }
+body[data-theme="light"] .eval-pill.is-amber { background: rgba(217, 119, 6, 0.14);  color: #92400E; }
+body[data-theme="light"] .eval-pill.is-red   { background: rgba(225, 29, 72, 0.12);  color: #BE123C; }
+
 /* Muted visual treatment for non-selected design exploration options */
 .mock-col.is-rejected-option .desktop-panel-card,
 .mock-col.is-rejected-option .device-frame {

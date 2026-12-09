@@ -28,7 +28,7 @@
 
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=268">
+  <link rel="stylesheet" href="style.css?v=269">
   <link rel="stylesheet" href="foldfolio.css?v=308">
 </head>
 <body data-theme="dark" id="top" class="case-study-body is-locked">
@@ -615,6 +615,63 @@
         <h4 class="case-h4">Designing Deterministic UX Evals for Google Contacts' AI Agent</h4>
         <p class="case-body">To de-risk an autonomous contact-creation agent, I built a multi-tier UX eval framework that moved QA from spot-checks to regression-tested benchmarks. Instead of grading conversational fluency, I curated a golden dataset of <strong>50+ edge cases</strong>, including unformatted phone numbers, multi-turn corrections, and duplicate records. This reduced contact-overwrite errors, calibrated friction thresholds for inline confirmation cards, and set our criteria for shipping state-altering agentic tools.</p>
 
+        <div class="eval-dataset-card framer-reveal" role="region" aria-label="Golden Dataset Sample of 50+ Agentic Contacts Edge Cases">
+          <div class="eval-dataset-head">
+            <span class="eval-dataset-title">Golden Dataset Sample &middot; Deterministic UX Evals</span>
+            <span class="eval-dataset-count">5 OF 50+ EDGE CASES</span>
+          </div>
+          <div class="eval-table-scroll">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Case &amp; Category</th>
+                  <th>User Prompt</th>
+                  <th>Failure Risk</th>
+                  <th>Expected Agent UX</th>
+                  <th>Friction Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="eval-id">E-04</span><span class="eval-cat">Duplicate Record</span></td>
+                  <td class="eval-prompt">"Create a contact for Alessa Son, alessason@gmail.com"</td>
+                  <td>Duplicate entry or silent overwrite</td>
+                  <td>Show inline diff merging into existing record</td>
+                  <td><span class="eval-pill is-blue">Inline Diff</span></td>
+                </tr>
+                <tr>
+                  <td><span class="eval-id">E-12</span><span class="eval-cat">Unformatted Phone</span></td>
+                  <td class="eval-prompt">"Save Alex's new number 2065550192 ext 44"</td>
+                  <td>Dropped extension or broken dialing</td>
+                  <td>Normalize format and preview in HITL card</td>
+                  <td><span class="eval-pill is-blue">Confirm Card</span></td>
+                </tr>
+                <tr>
+                  <td><span class="eval-id">E-21</span><span class="eval-cat">Multi-Turn Correction</span></td>
+                  <td class="eval-prompt">"Actually make that her work email, not personal"</td>
+                  <td>Duplicate field written from stale turn</td>
+                  <td>Mutate pending draft without extra write</td>
+                  <td><span class="eval-pill is-teal">State Update</span></td>
+                </tr>
+                <tr>
+                  <td><span class="eval-id">E-37</span><span class="eval-cat">Ambiguous Identity</span></td>
+                  <td class="eval-prompt">"Update David's address to 41 W 14th St"</td>
+                  <td>Writing to wrong person (3 matches)</td>
+                  <td>Pause write and prompt disambiguation</td>
+                  <td><span class="eval-pill is-amber">Clarify First</span></td>
+                </tr>
+                <tr>
+                  <td><span class="eval-id">E-49</span><span class="eval-cat">Sensitive Data</span></td>
+                  <td class="eval-prompt">"Save Maya's apartment gate code #4829"</td>
+                  <td>Storing private credentials in Contacts</td>
+                  <td>Decline Contacts write; keep out of DB</td>
+                  <td><span class="eval-pill is-red">Hard Block</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="mock-grid-3 framer-reveal">
           <div class="mock-col">
             <p class="case-caption">CALENDAR</p>
@@ -809,9 +866,9 @@
           </div>
           <div class="mock-col">
             <p class="case-caption is-accent">EXPLORATION 2 &middot; NORTH STAR</p>
-            <div class="device-frame">
-              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_magic_2.png?v=185">
-                <source src="assets/mocks/ai_magic_2_anim.mp4?v=1" type="video/mp4">
+            <div class="device-frame" style="border-radius: 26px; overflow: hidden;">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_magic_2.png?v=185" style="transform: scale(1.015);">
+                <source src="assets/mocks/ai_magic_2_anim.mp4?v=2" type="video/mp4">
               </video>
             </div>
           </div>
