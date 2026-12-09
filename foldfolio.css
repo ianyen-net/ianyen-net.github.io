@@ -702,11 +702,11 @@ body.case-study-body[data-theme="dark"] .case-study-wordmark:hover {
 }
 
 .fold-bg-word.is-left {
-  right: calc(50% + 235px * var(--ff-scale));
+  right: calc(50% + 256px * var(--ff-scale));
 }
 
 .fold-bg-word.is-right {
-  left: calc(50% + 235px * var(--ff-scale));
+  left: calc(50% + 256px * var(--ff-scale));
 }
 
 /* ==========================================================================
@@ -2748,13 +2748,6 @@ body.is-fold-mode[data-theme="dark"] .fold-unfold-pill.fold-projects-pill.is-in-
 
 /* 1280x800 / compact laptop viewport tuning for hero breathing room & contrast */
 @media (max-height: 840px) and (min-width: 900px) {
-  :root {
-    --ff-scale: 0.88;
-  }
-  .fold-bg-word {
-    font-size: clamp(110px, 14.5vh, 178px);
-    opacity: 0.92;
-  }
   .fold-projects-stack {
     bottom: 20px;
     gap: 10px;
