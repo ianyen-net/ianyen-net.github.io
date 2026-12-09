@@ -5503,7 +5503,8 @@ body[data-theme="light"] .device-frame {
 
 .device-frame.is-equal-phone img,
 .device-frame.is-equal-phone video,
-.mock-grid-4 .device-frame img {
+.mock-grid-4 .device-frame img,
+.mock-grid-4 .device-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
