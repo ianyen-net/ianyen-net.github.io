@@ -323,9 +323,157 @@
           </div>
         </div>
 
-        <div class="case-figure framer-reveal">
-          <img src="https://static.wixstatic.com/media/e3505c_b147d8b42d7e47ed80ef2e83b7460324~mv2.png/v1/crop/x_0,y_333,w_2932,h_995/fill/w_1694,h_574,al_c,q_90/e3505c_b147d8b42d7e47ed80ef2e83b7460324~mv2.png" alt="Task Flow Observation" loading="lazy">
+        <div class="case-figure framer-reveal" style="background: transparent; box-shadow: none; padding: 0;">
+          <img src="assets/mocks/ce_task_flow_clean.png?v=1" alt="7-step Contacts editing task flow showing Steps 4 to 6 inside the editor" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 0;">
         </div>
+
+        <!-- Contacts Editing Friction Sankey Funnel (Matches ShareKit Sankey System) -->
+        <div class="sk-sankey-card framer-reveal" id="ce-friction-funnel" style="margin-top: 28px;">
+          <div class="sk-sankey-top">
+            <h4 class="sk-sankey-title">Contacts Editing Friction Funnel</h4>
+            <span class="sk-sankey-subtitle">USABILITY STUDY &middot; 50% OF TOTAL TASK TIME SPENT INSIDE EDITOR</span>
+          </div>
+          <div class="sk-sankey-scroll">
+            <svg class="sk-sankey-svg" viewBox="0 0 1040 460" role="img" aria-label="Sankey friction funnel of the Contacts editing journey showing 46% drop-off inside the dense editor form where users spent 50% of total task time">
+              <!-- Stage Column Headers -->
+              <text x="24" y="24" class="sk-sankey-stage-hdr" text-anchor="start">STAGE 1: TASK ENTRY</text>
+              <text x="333" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 2: NAVIGATION (1&ndash;3)</text>
+              <text x="633" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 3: INSIDE EDITOR (4&ndash;6)</text>
+              <text x="1016" y="24" class="sk-sankey-stage-hdr" text-anchor="end">STAGE 4: OUTCOME (7)</text>
+              <line x1="24" y1="40" x2="1016" y2="40" class="sk-sankey-divider"/>
+
+              <!-- Ribbons -->
+              <g class="sk-sankey-ribbons">
+                <!-- Stage 1 -> Stage 2 -->
+                <!-- Entry (68..350) [82%] -> Reached Editor (64..346) -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="reached" fill="#6366F1" fill-opacity="0.30"
+                  d="M 38 68 C 182 68, 182 64, 326 64 L 326 346 C 182 346, 182 350, 38 350 Z"/>
+                <!-- Entry (350..412) [18%] -> Nav Drop-Off (364..426) -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="navdrop" fill="#F59E0B" fill-opacity="0.24"
+                  d="M 38 350 C 182 350, 182 364, 326 364 L 326 426 C 182 426, 182 412, 38 412 Z"/>
+
+                <!-- Stage 2 -> Stage 3 -->
+                <!-- Reached Editor (64..188) [36%] -> Found Target Field (64..188) -->
+                <path class="sk-sankey-ribbon" data-from="reached" data-to="found" fill="#14B8A6" fill-opacity="0.32"
+                  d="M 340 64 C 483 64, 483 64, 626 64 L 626 188 C 483 188, 483 188, 340 188 Z"/>
+                <!-- Reached Editor (188..346) [46%] -> Editor Friction Drop (206..364) -->
+                <path class="sk-sankey-ribbon" data-from="reached" data-to="friction" fill="#F43F5E" fill-opacity="0.36"
+                  d="M 340 188 C 483 188, 483 206, 626 206 L 626 364 C 483 364, 483 346, 340 346 Z"/>
+                <!-- Nav Drop-Off (364..426) [18%] -> Exited Early (382..444) -->
+                <path class="sk-sankey-ribbon" data-from="navdrop" data-to="early" fill="#F59E0B" fill-opacity="0.22"
+                  d="M 340 364 C 483 364, 483 382, 626 382 L 626 444 C 483 444, 483 426, 340 426 Z"/>
+
+                <!-- Stage 3 -> Stage 4 -->
+                <!-- Found Field (64..164) [29%] -> Saved Rich Detail (64..164) -->
+                <path class="sk-sankey-ribbon" data-from="found" data-to="saved" fill="#10B981" fill-opacity="0.48"
+                  d="M 640 64 C 821 64, 821 64, 1002 64 L 1002 164 C 821 164, 821 164, 640 164 Z"/>
+                <!-- Found Field (164..188) [7%] -> Discarded / Incomplete (182..206) -->
+                <path class="sk-sankey-ribbon" data-from="found" data-to="discarded" fill="#8B5CF6" fill-opacity="0.34"
+                  d="M 640 164 C 821 164, 821 182, 1002 182 L 1002 206 C 821 206, 821 188, 640 188 Z"/>
+                <!-- Editor Friction Drop (206..364) [46%] -> Did Not Save (224..382) -->
+                <path class="sk-sankey-ribbon" data-from="friction" data-to="nosave" fill="#F43F5E" fill-opacity="0.32"
+                  d="M 640 206 C 821 206, 821 224, 1002 224 L 1002 382 C 821 382, 821 364, 640 364 Z"/>
+                <!-- Exited Early (382..444) [18%] -> Did Not Save (382..444) -->
+                <path class="sk-sankey-ribbon" data-from="early" data-to="nosave" fill="#F59E0B" fill-opacity="0.22"
+                  d="M 640 382 C 821 382, 821 382, 1002 382 L 1002 444 C 821 444, 821 444, 640 444 Z"/>
+              </g>
+
+              <!-- Nodes & Labels -->
+              <!-- Stage 1 -->
+              <g class="sk-sankey-node" data-node="entry">
+                <rect x="24" y="68" width="14" height="344" rx="5" fill="#2563EB"/>
+                <text x="48" y="236" class="sk-sankey-lbl-main" text-anchor="start">Intent to Save Detail</text>
+                <text x="48" y="253" class="sk-sankey-lbl-sub" text-anchor="start">100% of tasks</text>
+              </g>
+
+              <!-- Stage 2 -->
+              <g class="sk-sankey-node" data-node="reached">
+                <rect x="326" y="64" width="14" height="282" rx="5" fill="#6366F1"/>
+                <text x="350" y="201" class="sk-sankey-lbl-main" text-anchor="start">Reached Editor</text>
+                <text x="350" y="218" class="sk-sankey-lbl-sub" text-anchor="start">82% (fast nav)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="navdrop">
+                <rect x="326" y="364" width="14" height="62" rx="5" fill="#F59E0B"/>
+                <text x="350" y="391" class="sk-sankey-lbl-main" text-anchor="start">Nav Drop-Off</text>
+                <text x="350" y="408" class="sk-sankey-lbl-sub" text-anchor="start">18%</text>
+              </g>
+
+              <!-- Stage 3 -->
+              <g class="sk-sankey-node" data-node="found">
+                <rect x="626" y="64" width="14" height="124" rx="5" fill="#14B8A6"/>
+                <text x="650" y="122" class="sk-sankey-lbl-main" text-anchor="start">Found Target Field</text>
+                <text x="650" y="139" class="sk-sankey-lbl-sub" text-anchor="start">36%</text>
+              </g>
+              <g class="sk-sankey-node" data-node="friction">
+                <rect x="626" y="206" width="14" height="158" rx="5" fill="#F43F5E"/>
+                <rect x="650" y="252" width="136" height="18" rx="9" fill="#F43F5E" fill-opacity="0.16"/>
+                <text x="718" y="264.2" class="sk-sankey-badge-txt" fill="#F43F5E" text-anchor="middle">MOST FRICTION &middot; 50% TIME</text>
+                <text x="650" y="288" class="sk-sankey-lbl-main" text-anchor="start">Scroll &amp; Field Hunt Drop</text>
+                <text x="650" y="305" class="sk-sankey-lbl-sub" text-anchor="start">46% stalled in dense form</text>
+              </g>
+              <g class="sk-sankey-node" data-node="early">
+                <rect x="626" y="382" width="14" height="62" rx="5" fill="#F59E0B"/>
+                <text x="650" y="409" class="sk-sankey-lbl-main" text-anchor="start">Exited Early</text>
+                <text x="650" y="426" class="sk-sankey-lbl-sub" text-anchor="start">18%</text>
+              </g>
+
+              <!-- Stage 4 -->
+              <g class="sk-sankey-node" data-node="saved">
+                <rect x="1002" y="64" width="14" height="100" rx="5" fill="#10B981"/>
+                <text x="992" y="110" class="sk-sankey-lbl-main" text-anchor="end">Saved Rich Detail</text>
+                <text x="992" y="127" class="sk-sankey-lbl-sub" text-anchor="end">29%</text>
+              </g>
+              <g class="sk-sankey-node" data-node="discarded">
+                <rect x="1002" y="182" width="14" height="24" rx="5" fill="#8B5CF6"/>
+                <text x="992" y="191" class="sk-sankey-lbl-main" text-anchor="end">Discarded / Partial</text>
+                <text x="992" y="206" class="sk-sankey-lbl-sub" text-anchor="end">7%</text>
+              </g>
+              <g class="sk-sankey-node" data-node="nosave">
+                <rect x="1002" y="224" width="14" height="220" rx="5" fill="#F43F5E"/>
+                <text x="992" y="330" class="sk-sankey-lbl-main" text-anchor="end">Did Not Save</text>
+                <text x="992" y="347" class="sk-sankey-lbl-sub" text-anchor="end">64% total drop-off</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <script>
+        (function() {
+          const card = document.getElementById('ce-friction-funnel');
+          if (!card) return;
+          const svg = card.querySelector('.sk-sankey-svg');
+          const nodes = card.querySelectorAll('.sk-sankey-node');
+          const ribbons = card.querySelectorAll('.sk-sankey-ribbon');
+          const reset = () => {
+            svg.classList.remove('is-hovering');
+            nodes.forEach(n => n.classList.remove('is-lit'));
+            ribbons.forEach(r => r.classList.remove('is-lit'));
+          };
+          nodes.forEach(node => {
+            node.addEventListener('mouseenter', () => {
+              const id = node.dataset.node;
+              svg.classList.add('is-hovering');
+              const litNodes = new Set([id]);
+              ribbons.forEach(r => {
+                if (r.dataset.from === id || r.dataset.to === id) {
+                  r.classList.add('is-lit');
+                  litNodes.add(r.dataset.from);
+                  litNodes.add(r.dataset.to);
+                } else { r.classList.remove('is-lit'); }
+              });
+              nodes.forEach(n => n.classList.toggle('is-lit', litNodes.has(n.dataset.node)));
+            });
+            node.addEventListener('mouseleave', reset);
+          });
+          ribbons.forEach(r => {
+            r.addEventListener('mouseenter', () => {
+              svg.classList.add('is-hovering');
+              ribbons.forEach(rb => rb.classList.toggle('is-lit', rb === r));
+              nodes.forEach(n => n.classList.toggle('is-lit', n.dataset.node === r.dataset.from || n.dataset.node === r.dataset.to));
+            });
+            r.addEventListener('mouseleave', reset);
+          });
+        })();
+        </script>
       </div>
     </section>
 
@@ -337,28 +485,28 @@
         <p class="case-body" style="margin-top: 16px;">I explored 4 approaches to field layout and progressive disclosure, each handling the trade-offs differently. Through testing and team discussion, one direction stood out: show less upfront, surface more on demand.</p>
 
         <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">A</p>
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 1</p>
             <div class="device-frame">
-              <img src="assets/mocks/ce_exp_a.png?v=3" alt="Option A" loading="lazy">
+              <img src="assets/mocks/ce_exp_a.png?v=3" alt="Exploration 1" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 2</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ce_exp_b.png?v=2" alt="Exploration 2" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 3</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ce_exp_c.png?v=2" alt="Exploration 3" loading="lazy">
             </div>
           </div>
           <div class="mock-col">
-            <p class="case-caption">B</p>
+            <p class="case-caption is-accent">EXPLORATION 4 &middot; CHOSEN</p>
             <div class="device-frame">
-              <img src="assets/mocks/ce_exp_b.png?v=2" alt="Option B" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">C</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ce_exp_c.png?v=2" alt="Option C" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">D (CHOSEN)</p>
-            <div class="device-frame">
-              <video autoplay muted loop playsinline poster="assets/mocks/ce_hero_after_poster.jpg?v=29">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ce_hero_after_poster.jpg?v=29">
                 <source src="assets/mocks/ce_hero_after.mp4?v=29" type="video/mp4">
               </video>
             </div>
