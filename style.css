@@ -5986,6 +5986,20 @@ body[data-theme="light"] .ai-pd-hl.is-green {
   }
 }
 
+/* Highlighted chosen decision tier card (ShareKit Extended Incubated) */
+.principle-card.is-chosen-tier {
+  background: rgba(251, 91, 118, 0.12);
+}
+.principle-card.is-chosen-tier .principle-title {
+  color: #FB5B76;
+}
+body[data-theme="light"] .principle-card.is-chosen-tier {
+  background: rgba(225, 29, 72, 0.08);
+}
+body[data-theme="light"] .principle-card.is-chosen-tier .principle-title {
+  color: #E11D48;
+}
+
 /* ==========================================================================
    CASE STUDY PASSWORD GATE (`uxian12`)
    ========================================================================== */
