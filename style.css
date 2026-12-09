@@ -1864,7 +1864,8 @@ body[data-theme="light"] .hero-hover-word.is-accent.is-flash {
 .leo-work-cover {
   position: relative;
   width: 100%;
-  height: 468px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   border-radius: 26px;
   overflow: hidden;
   isolation: isolate;
@@ -1882,7 +1883,7 @@ body[data-theme="light"] .hero-hover-word.is-accent.is-flash {
 }
 
 #project-sharekit .leo-work-cover {
-  background: #142B47;
+  background: #0D0E12;
   border: none;
 }
 
@@ -5846,7 +5847,8 @@ body[data-theme="light"] .frameless-mock.is-elevated-dialog img {
   }
 
   .leo-work-cover {
-    height: 290px;
+    aspect-ratio: 4 / 3;
+    height: auto;
   }
 
   .leo-exp-role-card {
@@ -5855,6 +5857,132 @@ body[data-theme="light"] .frameless-mock.is-elevated-dialog img {
 
   .leo-footer-wordmark {
     height: 68px;
+  }
+}
+
+/* ==========================================================================
+   AI CONTACTS PROBLEM FRAMING DIAGRAM (THEME-AWARE EDITORIAL ANATOMY)
+   ========================================================================== */
+.ai-problem-diagram {
+  margin: 32px 0 8px;
+  padding: 40px 32px;
+  border-radius: 24px;
+  background: var(--bg-surface, #141416);
+  box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme="light"] .ai-problem-diagram {
+  background: #FFFFFF;
+  box-shadow: 0 18px 44px -22px rgba(14, 31, 47, 0.14);
+}
+
+.ai-pd-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ai-pd-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-pd-note.is-top {
+  padding-bottom: 14px;
+  border-left: 2px solid var(--pd-color);
+  padding-left: 14px;
+}
+
+.ai-pd-note.is-bottom {
+  padding-top: 14px;
+  border-left: 2px solid var(--pd-color);
+  padding-left: 14px;
+}
+
+.ai-pd-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pd-color);
+}
+
+.ai-pd-q {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.ai-pd-sentence {
+  margin: 26px auto;
+  text-align: center;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(28px, 4.2vw, 46px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.ai-pd-hl {
+  display: inline-block;
+  padding: 2px 14px 4px;
+  border-radius: 10px;
+  font-style: italic;
+}
+
+.ai-pd-hl.is-blue {
+  background: rgba(66, 133, 244, 0.24);
+  color: #9DD2FF;
+}
+.ai-pd-hl.is-red {
+  background: rgba(234, 67, 53, 0.24);
+  color: #FCA5A5;
+}
+.ai-pd-hl.is-yellow {
+  background: rgba(251, 188, 4, 0.22);
+  color: #FDE68A;
+}
+.ai-pd-hl.is-green {
+  background: rgba(52, 168, 83, 0.24);
+  color: #86EFAC;
+}
+
+body[data-theme="light"] .ai-pd-hl.is-blue {
+  background: rgba(66, 133, 244, 0.20);
+  color: #174EA6;
+}
+body[data-theme="light"] .ai-pd-hl.is-red {
+  background: rgba(234, 67, 53, 0.18);
+  color: #A50E0E;
+}
+body[data-theme="light"] .ai-pd-hl.is-yellow {
+  background: rgba(251, 188, 4, 0.28);
+  color: #7C4D00;
+}
+body[data-theme="light"] .ai-pd-hl.is-green {
+  background: rgba(52, 168, 83, 0.20);
+  color: #0D652D;
+}
+
+@media (max-width: 640px) {
+  .ai-problem-diagram {
+    padding: 28px 20px;
+  }
+  .ai-pd-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 

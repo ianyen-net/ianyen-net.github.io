@@ -28,7 +28,7 @@
 
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=261">
+  <link rel="stylesheet" href="style.css?v=262">
   <link rel="stylesheet" href="foldfolio.css?v=308">
 </head>
 <body data-theme="dark" id="top" class="case-study-body is-locked">
@@ -402,8 +402,36 @@
         <h3 class="case-h3-italic">We Didn't Have a Real User Problem</h3>
         <p class="case-body">Auto-saving everyone a user texts or emails sounded seamless on paper, but early concepts exposed an immediate gap: nobody had proven which moments actually warranted AI intervention, or where silent saving would break user trust.</p>
         <p class="case-body">Contacts is one of the most personal databases on a phone. Automatically adding strangers from one-off delivery texts, overwriting phone numbers, or guessing relationships without consent risked filling people's address books with noise and eroding confidence across Pixel, Gmail, and Gemini. Before designing a single screen, we needed real user evidence on where people actually lose contact context and how much control they expect when AI steps in.</p>
-        <div class="case-figure framer-reveal">
-          <img src="https://static.wixstatic.com/media/e3505c_db0e4a0d98094420b5bc1b14a4dd0463~mv2.png" alt="Problem Framing" loading="lazy">
+        <div class="ai-problem-diagram framer-reveal" role="figure" aria-label="Problem framing breakdown of the prompt Hey Google, remember everyone for me">
+          <div class="ai-pd-row">
+            <div class="ai-pd-note is-top" style="--pd-color: #EA4335;">
+              <span class="ai-pd-tag">MEMORY &amp; RETENTION</span>
+              <p class="ai-pd-q">What should Google remember? For how long?</p>
+            </div>
+            <div class="ai-pd-note is-top" style="--pd-color: #34A853;">
+              <span class="ai-pd-tag">TRANSPARENCY &amp; CONTROL</span>
+              <p class="ai-pd-q">Where does the user get a say? How do we design for consent and control?</p>
+            </div>
+          </div>
+
+          <div class="ai-pd-sentence">
+            <span>Hey</span>
+            <span class="ai-pd-hl is-blue">Google,</span>
+            <span class="ai-pd-hl is-red">remember</span>
+            <span class="ai-pd-hl is-yellow">everyone</span>
+            <span class="ai-pd-hl is-green">for me.</span>
+          </div>
+
+          <div class="ai-pd-row">
+            <div class="ai-pd-note is-bottom" style="--pd-color: #4285F4;">
+              <span class="ai-pd-tag">STORAGE &amp; SURFACES</span>
+              <p class="ai-pd-q">Where? On their device? In the cloud? On what surfaces? What data?</p>
+            </div>
+            <div class="ai-pd-note is-bottom" style="--pd-color: #F59E0B;">
+              <span class="ai-pd-tag">CURATION &amp; SIGNAL</span>
+              <p class="ai-pd-q">Everyone?! Should we curate who matters instead of saving everyone?</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
