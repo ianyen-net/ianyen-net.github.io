@@ -5154,9 +5154,29 @@ body[data-theme="light"] .case-h3-italic {
 
 .hmw-comparison {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
   margin: 24px 0;
+}
+
+.hmw-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, #689DF6);
+  opacity: 0.85;
+  padding: 0 2px;
+}
+
+@media (max-width: 720px) {
+  .hmw-comparison {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .hmw-arrow svg {
+    transform: rotate(90deg);
+  }
 }
 
 .hmw-box {
