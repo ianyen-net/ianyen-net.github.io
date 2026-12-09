@@ -2730,7 +2730,7 @@ body[data-theme="dark"] .aurora-chip-text {
   100% { transform: translate(522px, 212px) scale(0.76); opacity: 0; }
 }
 
-/* Centered bottom action stack in Resume spread (View Resume above Scroll to projects) */
+/* Centered bottom action stack in Resume spread (Scroll to projects above View Resume, equal size) */
 .fold-projects-stack {
   position: absolute;
   left: 50%;
@@ -2744,6 +2744,20 @@ body[data-theme="dark"] .aurora-chip-text {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fold-projects-stack > a,
+.fold-projects-stack > button {
+  width: 196px;
+  height: 42px;
+  padding: 0 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 .fold-projects-stack.is-visible {
   opacity: 1;
