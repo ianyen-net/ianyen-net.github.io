@@ -534,7 +534,7 @@
         <h2 class="case-h2">Fixing the Signed-Out Dead End</h2>
         <h3 class="case-h3-italic">Balancing Product Value Before Gating Sign-In</h3>
         <p class="case-body">Lifting outbound shares is only half a viral loop. Even when Gemini links reached recipients, fewer than 2% signed in to interact: signed-out visitors hit a static transcript gated by a floating <strong>Sign in</strong> wall, and signing in dropped them on a blank <em>"Where should we start?"</em> screen with the shared chat gone.</p>
-        <p class="case-body">We needed to balance sign-in capture with letting recipients experience Gemini first, redesigning signed-out landings for both text and image shares.</p>
+        <p class="case-body">We needed to balance sign-in capture with letting recipients experience Gemini first, replacing the immediate wall with a contextual signed-out trial.</p>
 
         <!-- Gemini Sharing Journey Sankey Funnel -->
         <div class="sk-sankey-card framer-reveal" id="sk-gemini-funnel">
@@ -736,8 +736,8 @@
           </div>
         </div>
 
-        <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
-        <p class="case-body">For text shares, we removed the immediate wall so recipients land in context with follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and a live <strong>Continue chat</strong> composer. Before ramping, we ran three experiment arms to measure drop-off at each friction point:</p>
+        <h4 class="case-h4" style="margin-top: 40px;">Testing Sign-In Timing Across Three Experiment Arms</h4>
+        <p class="case-body">We removed the immediate wall so recipients land in context with follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and a live <strong>Continue chat</strong> composer. Before ramping, we ran three experiment arms to measure drop-off at each friction point:</p>
 
         <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
           <div class="principle-card framer-reveal">
@@ -781,53 +781,6 @@
             <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
             <div class="device-frame">
               <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 52px;">Image Sharing: High-Intent Remix Entry &amp; Preserved Context</h4>
-        <p class="case-body">Previously, shared images opened in a generic chat view with no remix path. Because image generation still requires sign-in, we placed <strong>Make edits</strong> and <strong>Make my own</strong> right below the image. Tapping shows a lightweight <strong>Sign in to continue</strong> sheet and returns users straight to the image with their chosen flow ready.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 24px;">BEFORE &middot; GENERIC SHARED CHAT VIEW (NO REMIX ACTIONS)</p>
-        <div class="mock-grid-2 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. PASSIVE CHAT VIEW</p>
-            <div class="device-frame is-equal-phone">
-              <img src="assets/mocks/sk_signedout_s336_before_1.png?v=1" alt="Before: Shared Gemini chat offers only Save this chat with no image remix entry" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. NO REMIX PATH</p>
-            <div class="device-frame is-equal-phone">
-              <img src="assets/mocks/sk_signedout_s336_before_2.png?v=1" alt="Before: Shared Gemini image displays inline with a generic Ask Gemini bar and no remix actions" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; IMAGE REMIX ENTRY &rarr; SIGN-IN GATE &rarr; PRESERVED CONTEXT</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. REMIX ACTIONS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_1.png?v=1" alt="Shared Gemini image with Make edits and Make my own actions" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. VALUE-FRAMED GATE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_2.png?v=1" alt="Contextual Sign in to continue sheet for image creation" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">3. MAKE MY OWN</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_3.png?v=1" alt="Post-sign-in lands directly in Make my own flow with shared image preserved" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">4. MAKE EDITS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s337_4.png?v=1" alt="Post-sign-in lands directly in Make edits flow with shared image preserved" loading="lazy">
             </div>
           </div>
         </div>
