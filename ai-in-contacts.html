@@ -28,7 +28,7 @@
 
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=269">
+  <link rel="stylesheet" href="style.css?v=270">
   <link rel="stylesheet" href="foldfolio.css?v=308">
 </head>
 <body data-theme="dark" id="top" class="case-study-body is-locked">
@@ -725,8 +725,49 @@
         <p class="case-body">CUJ 2 was about simplifying a mundane task. In Gmail, users knew contact details were sitting in email bodies and signatures, but skipped saving them because copy-pasting took too many steps. The goal was to collapse that into one step without making users feel like Google was silently reading their mail.</p>
 
         <p class="case-caption" style="text-align: left; margin-top: 24px;">THE PROBLEM &middot; CONTACT DETAILS BURIED IN EMAIL BODY &amp; SIGNATURE</p>
-        <div class="desktop-window-frame framer-reveal" style="max-width: 640px; margin-left: auto; margin-right: auto; margin-top: 12px;">
-          <img src="assets/mocks/ai_gmail_email_problem.png?v=2" alt="Zoomed Gmail email showing Elisa Beckett's phone number and signature details buried in the message" loading="lazy">
+        <div class="gmail-problem-card framer-reveal" role="figure" aria-label="Gmail message from Elisa Beckett with phone number and contact details in the body and signature">
+          <div class="gpc-subject-row">
+            <h4 class="gpc-subject">Catch up over coffee</h4>
+            <div class="gpc-subject-icons" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          </div>
+
+          <div class="gpc-sender-row">
+            <img src="assets/mocks/elisa_avatar.png?v=1" alt="Elisa Beckett" class="gpc-avatar">
+            <div class="gpc-sender-meta">
+              <div class="gpc-sender-name">Elisa Beckett</div>
+              <div class="gpc-sender-to">to me, Alex &#9662;</div>
+            </div>
+            <div class="gpc-sender-right">
+              <span class="gpc-time">12:15 PM (2 hours ago)</span>
+              <span class="gpc-action-icons" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="gpc-body">
+            <p>Hi Jane,</p>
+            <p>Any chance you are free this week for a coffee to catch up with me and Alex?<br>
+            My number is <span class="gpc-link">(206) 566 6123</span> feel free to give me a call!</p>
+
+            <div class="gpc-signature">
+              <div class="gpc-sig-name">Elisa Beckett (she/ her)</div>
+              <div>Senior Business Manager</div>
+              <div>(206) 266-6123</div>
+              <div>elisa@gmail.com</div>
+            </div>
+
+            <div class="gpc-replies" aria-hidden="true">
+              <span class="gpc-reply-chip">Sure, what time?</span>
+              <span class="gpc-reply-chip">Sure!</span>
+              <span class="gpc-reply-chip">No, sorry.</span>
+            </div>
+          </div>
         </div>
 
         <h4 class="case-h4">Choosing the Pattern that Matches User Intent</h4>
