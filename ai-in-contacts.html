@@ -28,7 +28,7 @@
 
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=259">
+  <link rel="stylesheet" href="style.css?v=261">
   <link rel="stylesheet" href="foldfolio.css?v=308">
 </head>
 <body data-theme="dark" id="top" class="case-study-body is-locked">
@@ -312,15 +312,27 @@
         <div class="brief-video-carousel framer-reveal" data-brief-carousel>
           <div class="brief-carousel-header">
             <p class="case-caption brief-carousel-active-label" data-brief-carousel-label>1 &middot; MAGIC CUE &amp; SAVE</p>
-            <div class="brief-carousel-dots" role="tablist" aria-label="Feature video slides">
-              <button type="button" class="brief-carousel-dot is-active" data-brief-dot="0" aria-label="1 · Magic Cue & Save" aria-selected="true">
-                <span class="brief-dot-fill"></span>
-              </button>
-              <button type="button" class="brief-carousel-dot" data-brief-dot="1" aria-label="2 · Gemini x Contacts Sync" aria-selected="false">
-                <span class="brief-dot-fill"></span>
-              </button>
-              <button type="button" class="brief-carousel-dot" data-brief-dot="2" aria-label="3 · Gmail Contact Info Extraction" aria-selected="false">
-                <span class="brief-dot-fill"></span>
+            <div class="brief-carousel-controls">
+              <div class="brief-carousel-dots" role="tablist" aria-label="Feature video slides">
+                <button type="button" class="brief-carousel-dot is-active" data-brief-dot="0" aria-label="1 · Magic Cue & Save" aria-selected="true">
+                  <span class="brief-dot-fill"></span>
+                </button>
+                <button type="button" class="brief-carousel-dot" data-brief-dot="1" aria-label="2 · Gemini x Contacts Sync" aria-selected="false">
+                  <span class="brief-dot-fill"></span>
+                </button>
+                <button type="button" class="brief-carousel-dot" data-brief-dot="2" aria-label="3 · Gmail Contact Info Extraction" aria-selected="false">
+                  <span class="brief-dot-fill"></span>
+                </button>
+              </div>
+              <button type="button" class="brief-carousel-pause" data-brief-pause aria-pressed="false" aria-label="Pause auto-advance">
+                <svg class="brief-icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+                <svg class="brief-icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span data-brief-pause-label>Pause</span>
               </button>
             </div>
           </div>
@@ -389,6 +401,7 @@
         <h2 class="case-h2">We Had a Solution</h2>
         <h3 class="case-h3-italic">We Didn't Have a Real User Problem</h3>
         <p class="case-body">Auto-saving everyone a user texts or emails sounded seamless on paper, but early concepts exposed an immediate gap: nobody had proven which moments actually warranted AI intervention, or where silent saving would break user trust.</p>
+        <p class="case-body">Contacts is one of the most personal databases on a phone. Automatically adding strangers from one-off delivery texts, overwriting phone numbers, or guessing relationships without consent risked filling people's address books with noise and eroding confidence across Pixel, Gmail, and Gemini. Before designing a single screen, we needed real user evidence on where people actually lose contact context and how much control they expect when AI steps in.</p>
         <div class="case-figure framer-reveal">
           <img src="https://static.wixstatic.com/media/e3505c_db0e4a0d98094420b5bc1b14a4dd0463~mv2.png" alt="Problem Framing" loading="lazy">
         </div>
@@ -810,6 +823,6 @@
   </footer>
 
 
-  <script src="script.js?v=232"></script>
+  <script src="script.js?v=233"></script>
 </body>
 </html>

@@ -8816,6 +8816,69 @@ body[data-theme="light"] .sk-hero-unified-item.is-desktop .sk-hero-unified-media
   }
 }
 
+/* Pause / Resume auto-advance button on Contacts prototype carousel */
+.brief-carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brief-carousel-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.brief-carousel-pause:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.brief-carousel-pause:active {
+  transform: scale(0.96);
+}
+
+body[data-theme="light"] .brief-carousel-pause {
+  background: rgba(14, 31, 47, 0.07);
+  color: #111111;
+}
+
+body[data-theme="light"] .brief-carousel-pause:hover {
+  background: rgba(14, 31, 47, 0.13);
+}
+
+.brief-carousel-pause .brief-icon-play {
+  display: none;
+}
+
+[data-brief-carousel].is-paused .brief-carousel-pause {
+  background: var(--accent, #3186FF);
+  color: #FFFFFF;
+}
+
+[data-brief-carousel].is-paused .brief-carousel-pause .brief-icon-pause {
+  display: none;
+}
+
+[data-brief-carousel].is-paused .brief-carousel-pause .brief-icon-play {
+  display: block;
+}
+
+[data-brief-carousel].is-paused .brief-dot-fill {
+  animation-play-state: paused !important;
+}
+
 
 
 

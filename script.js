@@ -1327,10 +1327,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = Array.from(briefCarousel.querySelectorAll('[data-brief-slide]'));
     const dots = Array.from(briefCarousel.querySelectorAll('[data-brief-dot]'));
     const labelEl = briefCarousel.querySelector('[data-brief-carousel-label]');
+    const pauseBtn = briefCarousel.querySelector('[data-brief-pause]');
+    const pauseLabel = briefCarousel.querySelector('[data-brief-pause-label]');
 
     if (slides.length > 1) {
       let activeSlideIdx = 0;
       let briefTimer = null;
+      let isPaused = false;
 
       const showBriefSlide = (nextIdx) => {
         activeSlideIdx = ((nextIdx % slides.length) + slides.length) % slides.length;
@@ -1369,17 +1372,55 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
 
+      const stopBriefTimer = () => {
+        if (briefTimer) {
+          clearInterval(briefTimer);
+          briefTimer = null;
+        }
+      };
+
       const startBriefTimer = () => {
-        if (briefTimer) clearInterval(briefTimer);
+        stopBriefTimer();
+        if (isPaused) return;
         briefTimer = setInterval(() => {
           showBriefSlide(activeSlideIdx + 1);
         }, 5000);
       };
 
+      const setPaused = (paused) => {
+        isPaused = paused;
+        briefCarousel.classList.toggle('is-paused', isPaused);
+        if (pauseBtn) {
+          pauseBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+          pauseBtn.setAttribute('aria-label', isPaused ? 'Resume auto-advance' : 'Pause auto-advance');
+        }
+        if (pauseLabel) {
+          pauseLabel.textContent = isPaused ? 'Resume' : 'Pause';
+        }
+        if (isPaused) {
+          stopBriefTimer();
+        } else {
+          // Restart progress bar on active dot and resume auto-advance
+          const activeDot = dots[activeSlideIdx];
+          if (activeDot) {
+            activeDot.classList.remove('is-active');
+            void activeDot.offsetWidth;
+            activeDot.classList.add('is-active');
+          }
+          startBriefTimer();
+        }
+      };
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          setPaused(!isPaused);
+        });
+      }
+
       dots.forEach((dot, idx) => {
         dot.addEventListener('click', () => {
           showBriefSlide(idx);
-          startBriefTimer();
+          if (!isPaused) startBriefTimer();
         });
       });
 
