@@ -721,8 +721,19 @@
         </script>
 
         <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE &middot; SIGNED-OUT WALL &amp; LOST CONTEXT</p>
-        <div class="case-figure framer-reveal" style="max-width: 720px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
-          <img src="assets/mocks/sk_signedout_s333_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by Sign in button and redirecting to a blank start screen" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
+        <div class="mock-grid-2 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. HARD SIGN-IN WALL</p>
+            <div class="device-frame is-equal-phone">
+              <img src="assets/mocks/sk_signedout_s333_before_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by a hard Sign in button" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. BLANK START SCREEN</p>
+            <div class="device-frame is-equal-phone">
+              <img src="assets/mocks/sk_signedout_s333_before_2.png?v=1" alt="Before: Signing in redirects to a blank Where should we start screen, losing the shared context" loading="lazy">
+            </div>
+          </div>
         </div>
 
         <h4 class="case-h4" style="margin-top: 40px;">Text Sharing: Testing Sign-In Timing Across Three Experiment Arms</h4>
@@ -778,8 +789,19 @@
         <p class="case-body">Previously, shared images opened in a generic chat view with no remix path. Because image generation still requires sign-in, we placed <strong>Make edits</strong> and <strong>Make my own</strong> right below the image. Tapping shows a lightweight <strong>Sign in to continue</strong> sheet and returns users straight to the image with their chosen flow ready.</p>
 
         <p class="case-caption" style="text-align: left; margin-top: 24px;">BEFORE &middot; GENERIC SHARED CHAT VIEW (NO REMIX ACTIONS)</p>
-        <div class="case-figure framer-reveal" style="max-width: 640px; margin: 14px auto 28px; background: #FFFFFF; padding: 20px; border-radius: 20px;">
-          <img src="assets/mocks/sk_signedout_s336_1.png?v=1" alt="Before: Shared Gemini image landing in a generic chat view without remix actions" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 10px;">
+        <div class="mock-grid-2 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. PASSIVE CHAT VIEW</p>
+            <div class="device-frame is-equal-phone">
+              <img src="assets/mocks/sk_signedout_s336_before_1.png?v=1" alt="Before: Shared Gemini chat offers only Save this chat with no image remix entry" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. NO REMIX PATH</p>
+            <div class="device-frame is-equal-phone">
+              <img src="assets/mocks/sk_signedout_s336_before_2.png?v=1" alt="Before: Shared Gemini image displays inline with a generic Ask Gemini bar and no remix actions" loading="lazy">
+            </div>
+          </div>
         </div>
 
         <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER &middot; IMAGE REMIX ENTRY &rarr; SIGN-IN GATE &rarr; PRESERVED CONTEXT</p>
