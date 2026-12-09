@@ -1392,6 +1392,35 @@ body.is-fold-mode[data-theme="dark"] .fold-history-co-dates {
   z-index: 1;
   flex: 1;
   min-width: 0;
+  text-align: left;
+}
+
+.fold-intro-glass {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fold-intro-glass:hover {
+  transform: translateY(-1px);
+}
+
+.fold-intro-caret {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.68;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.fold-intro-glass:hover .fold-intro-caret {
+  opacity: 1;
+  transform: translateX(2px);
 }
 
 .fold-intro-glass::before {

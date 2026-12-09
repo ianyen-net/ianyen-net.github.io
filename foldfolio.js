@@ -70,14 +70,24 @@
       btn.addEventListener('click', () => setFinish(btn.getAttribute('data-finish')));
     });
 
-    // 4. "Scroll to unfold" opens Team History spread; "Scroll to see projects" scrolls to #work
-    const unfoldBtn = document.getElementById('fold-unfold-btn');
-    if (unfoldBtn) {
-      unfoldBtn.addEventListener('click', () => {
+    // 4. "6 years" banner unfolds Team History / Resume spread; "Scroll to projects" scrolls straight to #work
+    const resumeBannerBtn = document.getElementById('fold-resume-banner-btn');
+    if (resumeBannerBtn) {
+      resumeBannerBtn.addEventListener('click', () => {
         const heroTop = heroRunway.getBoundingClientRect().top + window.scrollY;
         const scrollable = Math.max(1, heroRunway.offsetHeight - window.innerHeight);
         const unfoldTargetY = heroTop + scrollable * 0.48;
         window.scrollTo({ top: unfoldTargetY, behavior: 'smooth' });
+      });
+    }
+
+    const unfoldBtn = document.getElementById('fold-unfold-btn');
+    if (unfoldBtn) {
+      unfoldBtn.addEventListener('click', () => {
+        const workEl = document.getElementById('work');
+        if (workEl) {
+          workEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     }
 
