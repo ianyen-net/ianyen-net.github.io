@@ -1641,7 +1641,9 @@ body.is-fold-mode[data-theme="dark"] .fold-lock-icon-btn:hover {
 
 .fold-unfold-pill {
   border: 1px solid rgba(255, 255, 255, 0.9);
-  padding: 10px 22px;
+  height: 38px;
+  min-width: 158px;
+  padding: 0 22px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
@@ -1649,6 +1651,11 @@ body.is-fold-mode[data-theme="dark"] .fold-lock-icon-btn:hover {
   font-family: var(--ff-font-sans);
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.14);
   transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -2747,12 +2754,14 @@ body[data-theme="dark"] .aurora-chip-text {
 }
 .fold-projects-stack > a,
 .fold-projects-stack > button {
-  width: 196px;
-  height: 42px;
-  padding: 0 20px;
-  font-size: 13.5px;
-  font-weight: 600;
+  width: 158px;
+  min-width: 158px;
+  height: 38px;
+  padding: 0 22px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2794,11 +2803,6 @@ body.is-fold-mode[data-theme="dark"] .fold-unfold-pill.fold-projects-pill.is-in-
   .fold-projects-stack {
     bottom: 20px;
     gap: 10px;
-  }
-  .fold-unfold-pill {
-    padding: 9px 20px;
-    font-size: 13px;
-    font-weight: 600;
   }
 }
 
