@@ -28,7 +28,7 @@
 
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=267">
+  <link rel="stylesheet" href="style.css?v=268">
   <link rel="stylesheet" href="foldfolio.css?v=308">
 </head>
 <body data-theme="dark" id="top" class="case-study-body is-locked">
@@ -403,35 +403,48 @@
         <p class="case-body">Auto-saving everyone a user texts or emails sounded seamless on paper, but early concepts exposed an immediate gap: nobody had proven which moments actually warranted AI intervention, or where silent saving would break user trust.</p>
         <p class="case-body">Contacts is one of the most personal databases on a phone. Automatically adding strangers from one-off delivery texts, overwriting phone numbers, or guessing relationships without consent risked filling people's address books with noise and eroding confidence across Pixel, Gmail, and Gemini. Before designing a single screen, we needed real user evidence on where people actually lose contact context and how much control they expect when AI steps in.</p>
         <div class="ai-problem-diagram framer-reveal" role="figure" aria-label="Problem framing breakdown of the prompt Hey Google, remember everyone for me">
-          <div class="ai-pd-row">
-            <div class="ai-pd-note is-top" style="--pd-color: #EA4335;">
-              <span class="ai-pd-tag">MEMORY &amp; RETENTION</span>
-              <p class="ai-pd-q">What should Google remember? For how long?</p>
-            </div>
-            <div class="ai-pd-note is-top" style="--pd-color: #34A853;">
-              <span class="ai-pd-tag">TRANSPARENCY &amp; CONTROL</span>
-              <p class="ai-pd-q">Where does the user get a say? How do we design for consent and control?</p>
-            </div>
-          </div>
+          <svg class="ai-pd-svg" viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Red Annotation -> points straight down to "remember" (x=381) -->
+            <line x1="381" y1="24" x2="381" y2="136" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="381" cy="136" r="3.5" fill="#EA4335"/>
+            <text x="365" y="54" text-anchor="end" class="ai-pd-svg-note">What should Google remember?</text>
+            <text x="365" y="78" text-anchor="end" class="ai-pd-svg-note">For how long?</text>
 
-          <div class="ai-pd-sentence">
-            <span>Hey</span>
-            <span class="ai-pd-hl is-blue">Google,</span>
-            <span class="ai-pd-hl is-red">remember</span>
-            <span class="ai-pd-hl is-yellow">everyone</span>
-            <span class="ai-pd-hl is-green">for me.</span>
-          </div>
+            <!-- Top Green Annotation -> points straight down to "for me." (x=744) -->
+            <line x1="744" y1="24" x2="744" y2="136" stroke="#34A853" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="744" cy="136" r="3.5" fill="#34A853"/>
+            <text x="728" y="48" text-anchor="end" class="ai-pd-svg-note">Where does the user get a say?</text>
+            <text x="728" y="72" text-anchor="end" class="ai-pd-svg-note">How do we think about transparency</text>
+            <text x="728" y="96" text-anchor="end" class="ai-pd-svg-note">and control?</text>
 
-          <div class="ai-pd-row">
-            <div class="ai-pd-note is-bottom" style="--pd-color: #4285F4;">
-              <span class="ai-pd-tag">STORAGE &amp; SURFACES</span>
-              <p class="ai-pd-q">Where? On their device? In the cloud? On what surfaces? What data?</p>
-            </div>
-            <div class="ai-pd-note is-bottom" style="--pd-color: #F59E0B;">
-              <span class="ai-pd-tag">CURATION &amp; SIGNAL</span>
-              <p class="ai-pd-q">Everyone?! Should we curate who matters instead of saving everyone?</p>
-            </div>
-          </div>
+            <!-- Highlighted Prompt Sentence: "Hey Google, remember everyone for me." -->
+            <text x="116" y="189" text-anchor="end" class="ai-pd-svg-word">Hey</text>
+
+            <rect x="128" y="148" width="146" height="56" rx="10" class="ai-pd-pill is-blue"/>
+            <text x="201" y="189" text-anchor="middle" class="ai-pd-svg-word is-blue">Google,</text>
+
+            <rect x="286" y="148" width="190" height="56" rx="10" class="ai-pd-pill is-red"/>
+            <text x="381" y="189" text-anchor="middle" class="ai-pd-svg-word is-red">remember</text>
+
+            <rect x="488" y="148" width="176" height="56" rx="10" class="ai-pd-pill is-yellow"/>
+            <text x="576" y="189" text-anchor="middle" class="ai-pd-svg-word is-yellow">everyone</text>
+
+            <rect x="676" y="148" width="136" height="56" rx="10" class="ai-pd-pill is-green"/>
+            <text x="744" y="189" text-anchor="middle" class="ai-pd-svg-word is-green">for me.</text>
+
+            <!-- Bottom Blue Annotation -> points straight up to "Google," (x=201) -->
+            <line x1="201" y1="216" x2="201" y2="326" stroke="#4285F4" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="201" cy="216" r="3.5" fill="#4285F4"/>
+            <text x="185" y="256" text-anchor="end" class="ai-pd-svg-note">Where? On their device?</text>
+            <text x="185" y="280" text-anchor="end" class="ai-pd-svg-note">In the cloud? On what</text>
+            <text x="185" y="304" text-anchor="end" class="ai-pd-svg-note">surfaces? What data?</text>
+
+            <!-- Bottom Yellow Annotation -> points straight up to "everyone" (x=576) -->
+            <line x1="576" y1="216" x2="576" y2="326" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="576" cy="216" r="3.5" fill="#F59E0B"/>
+            <text x="592" y="268" text-anchor="start" class="ai-pd-svg-note">Everyone?! Should we</text>
+            <text x="592" y="292" text-anchor="start" class="ai-pd-svg-note">curate that somehow?</text>
+          </svg>
         </div>
       </div>
     </section>

@@ -5888,11 +5888,11 @@ body[data-theme="light"] .frameless-mock.is-elevated-dialog img {
 }
 
 /* ==========================================================================
-   AI CONTACTS PROBLEM FRAMING DIAGRAM (THEME-AWARE EDITORIAL ANATOMY)
+   AI CONTACTS PROBLEM FRAMING DIAGRAM (THEME-AWARE INLINE SVG)
    ========================================================================== */
 .ai-problem-diagram {
   margin: 32px 0 8px;
-  padding: 40px 32px;
+  padding: 28px 24px;
   border-radius: 24px;
   background: var(--bg-surface, #141416);
   box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.45);
@@ -5903,113 +5903,53 @@ body[data-theme="light"] .ai-problem-diagram {
   box-shadow: 0 18px 44px -22px rgba(14, 31, 47, 0.14);
 }
 
-.ai-pd-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 720px;
-  margin: 0 auto;
+.ai-pd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.ai-pd-note {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.ai-pd-svg-note {
+  font-family: var(--font-sans, 'Geist', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  fill: var(--text-secondary, #C5D4E8);
 }
 
-.ai-pd-note.is-top {
-  padding-bottom: 14px;
-  border-left: 2px solid var(--pd-color);
-  padding-left: 14px;
+body[data-theme="light"] .ai-pd-svg-note {
+  fill: #3F4756;
 }
 
-.ai-pd-note.is-bottom {
-  padding-top: 14px;
-  border-left: 2px solid var(--pd-color);
-  padding-left: 14px;
-}
-
-.ai-pd-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pd-color);
-}
-
-.ai-pd-q {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.ai-pd-sentence {
-  margin: 26px auto;
-  text-align: center;
+.ai-pd-svg-word {
   font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
-  font-size: clamp(28px, 4.2vw, 46px);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 10px;
+  font-size: 40px;
+  fill: var(--text-primary, #F6F6F5);
 }
 
-.ai-pd-hl {
-  display: inline-block;
-  padding: 2px 14px 4px;
-  border-radius: 10px;
-  font-style: italic;
-}
+.ai-pd-pill.is-blue   { fill: rgba(66, 133, 244, 0.24); }
+.ai-pd-pill.is-red    { fill: rgba(234, 67, 53, 0.24); }
+.ai-pd-pill.is-yellow { fill: rgba(251, 188, 4, 0.22); }
+.ai-pd-pill.is-green  { fill: rgba(52, 168, 83, 0.24); }
 
-.ai-pd-hl.is-blue {
-  background: rgba(66, 133, 244, 0.24);
-  color: #9DD2FF;
-}
-.ai-pd-hl.is-red {
-  background: rgba(234, 67, 53, 0.24);
-  color: #FCA5A5;
-}
-.ai-pd-hl.is-yellow {
-  background: rgba(251, 188, 4, 0.22);
-  color: #FDE68A;
-}
-.ai-pd-hl.is-green {
-  background: rgba(52, 168, 83, 0.24);
-  color: #86EFAC;
-}
+.ai-pd-svg-word.is-blue   { fill: #9DD2FF; }
+.ai-pd-svg-word.is-red    { fill: #FCA5A5; }
+.ai-pd-svg-word.is-yellow { fill: #FDE68A; }
+.ai-pd-svg-word.is-green  { fill: #86EFAC; }
 
-body[data-theme="light"] .ai-pd-hl.is-blue {
-  background: rgba(66, 133, 244, 0.20);
-  color: #174EA6;
-}
-body[data-theme="light"] .ai-pd-hl.is-red {
-  background: rgba(234, 67, 53, 0.18);
-  color: #A50E0E;
-}
-body[data-theme="light"] .ai-pd-hl.is-yellow {
-  background: rgba(251, 188, 4, 0.28);
-  color: #7C4D00;
-}
-body[data-theme="light"] .ai-pd-hl.is-green {
-  background: rgba(52, 168, 83, 0.20);
-  color: #0D652D;
-}
+body[data-theme="light"] .ai-pd-pill.is-blue   { fill: rgba(66, 133, 244, 0.20); }
+body[data-theme="light"] .ai-pd-pill.is-red    { fill: rgba(234, 67, 53, 0.18); }
+body[data-theme="light"] .ai-pd-pill.is-yellow { fill: rgba(251, 188, 4, 0.28); }
+body[data-theme="light"] .ai-pd-pill.is-green  { fill: rgba(52, 168, 83, 0.20); }
+
+body[data-theme="light"] .ai-pd-svg-word.is-blue   { fill: #174EA6; }
+body[data-theme="light"] .ai-pd-svg-word.is-red    { fill: #A50E0E; }
+body[data-theme="light"] .ai-pd-svg-word.is-yellow { fill: #7C4D00; }
+body[data-theme="light"] .ai-pd-svg-word.is-green  { fill: #0D652D; }
 
 @media (max-width: 640px) {
   .ai-problem-diagram {
-    padding: 28px 20px;
-  }
-  .ai-pd-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    padding: 18px 12px;
   }
 }
 
