@@ -6007,6 +6007,22 @@ body[data-theme="light"] .ai-pd-hl.is-green {
   }
 }
 
+/* Muted visual treatment for non-selected design exploration options */
+.mock-col.is-rejected-option .desktop-panel-card,
+.mock-col.is-rejected-option .device-frame {
+  opacity: 0.46;
+  filter: grayscale(0.65);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+.mock-col.is-rejected-option:hover .desktop-panel-card,
+.mock-col.is-rejected-option:hover .device-frame {
+  opacity: 0.92;
+  filter: grayscale(0.08);
+}
+.mock-col.is-rejected-option .case-caption {
+  opacity: 0.58;
+}
+
 /* Highlighted chosen decision tier card (ShareKit Extended Incubated) */
 .principle-card.is-chosen-tier {
   background: rgba(251, 91, 118, 0.12);
