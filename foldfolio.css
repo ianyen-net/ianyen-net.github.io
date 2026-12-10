@@ -105,6 +105,10 @@ body.is-fold-mode[data-theme="dark"] .fold-sticky-stage {
 }
 
 body.is-fold-mode[data-theme="dark"] .fold-bg-word {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #1B3574;
   color: #1B3574;
 }
 
@@ -695,7 +699,11 @@ body.case-study-body[data-theme="dark"] .case-study-wordmark:hover {
   font-size: clamp(180px, 26vw, 370px);
   line-height: 0.78;
   letter-spacing: -0.01em;
-  color: #D1E2F6;
+  color: #2B485E;
+  background: linear-gradient(125deg, #2B485E 0%, #4B6E87 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   text-transform: uppercase;
   will-change: transform, opacity;
   white-space: nowrap;
