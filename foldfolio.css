@@ -108,8 +108,8 @@ body.is-fold-mode[data-theme="dark"] .fold-bg-word {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  -webkit-text-fill-color: #1B3574;
-  color: #1B3574;
+  -webkit-text-fill-color: #23304A;
+  color: #23304A;
 }
 
 body.is-fold-mode[data-theme="dark"] .fold-wordmark {
