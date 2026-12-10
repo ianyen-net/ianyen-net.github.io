@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="gmBack" x1="16" y1="18" x2="96" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8AB4F8"/>
+      <stop offset="100%" stop-color="#4D90FE"/>
+    </linearGradient>
+    <linearGradient id="gmFront" x1="36" y1="36" x2="112" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#1967D2"/>
+    </linearGradient>
+  </defs>
+  <!-- Back overlapping speech bubble (official Google Messages product logo) -->
+  <path d="M40 20H76C90.4 20 102 31.6 102 46V60C102 74.4 90.4 86 76 86H40C25.6 86 14 74.4 14 60V46C14 31.6 25.6 20 40 20Z" fill="url(#gmBack)"/>
+  <!-- Front overlapping speech bubble with bottom-right tail -->
+  <path d="M52 38H88C102.4 38 114 49.6 114 64V78C114 82.8 112.7 87.3 110.4 91.2L114.6 105.6C115.4 108.4 112.8 111 110 110.2L95.6 106C93.2 106.7 90.6 107 88 107H52C37.6 107 26 95.4 26 81V64C26 49.6 37.6 38 52 38Z" fill="url(#gmFront)"/>
+</svg>

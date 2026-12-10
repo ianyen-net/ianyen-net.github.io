@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="ytRed" x1="64" y1="24" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF1E42"/>
+      <stop offset="100%" stop-color="#E50022"/>
+    </linearGradient>
+  </defs>
+  <path d="M116.5 40.3C115.2 35.5 111.4 31.7 106.6 30.4C97.9 28 64 28 64 28C64 28 30.1 28 21.4 30.4C16.6 31.7 12.8 35.5 11.5 40.3C9.2 49.1 9.2 64 9.2 64C9.2 64 9.2 78.9 11.5 87.7C12.8 92.5 16.6 96.3 21.4 97.6C30.1 100 64 100 64 100C64 100 97.9 100 106.6 97.6C111.4 96.3 115.2 92.5 116.5 87.7C118.8 78.9 118.8 64 118.8 64C118.8 64 118.8 49.1 116.5 40.3Z" fill="url(#ytRed)"/>
+  <path d="M53.2 79.4L81.8 64L53.2 48.6V79.4Z" fill="#FFFFFF"/>
+</svg>
