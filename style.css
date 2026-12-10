@@ -5318,21 +5318,83 @@ body[data-theme="light"] .case-h3-italic {
   transform: translateY(-2px);
 }
 
-/* Scroll Reveal Utility (charles-ux-animation Entrances: 350ms ease-out, subtle rise + 2px blur) */
+/* Scroll Reveal Utility (Apple iPhone Duo StaggeredFadeIn: 700ms translate3d + 900ms opacity, 30px rise, zero blur) */
+:root {
+  --apple-decel: cubic-bezier(0, 0, 0.5, 1);
+  --apple-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --apple-scrim: cubic-bezier(0.4, 0.1, 0.4, 1);
+  --apple-spring-micro: cubic-bezier(0.3, 2, 0.5, 1);
+}
+
 .framer-reveal {
   opacity: 0;
-  transform: translateY(12px);
-  filter: blur(2px);
+  transform: translate3d(0, 30px, 0) scale(0.988);
+  will-change: opacity, transform;
   transition:
-    opacity var(--dur-enter) var(--ease-out) var(--reveal-delay, 0s),
-    transform var(--dur-enter) var(--ease-out) var(--reveal-delay, 0s),
-    filter var(--dur-enter) var(--ease-out) var(--reveal-delay, 0s);
+    opacity 0.9s var(--apple-ease-out) var(--reveal-delay, 0s),
+    transform 0.7s var(--apple-ease-out) var(--reveal-delay, 0s);
 }
 
 .framer-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Auto-staggered child items inside grids (Apple 120ms-150ms StaggeredFadeIn cascade) */
+.apple-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.9s var(--apple-ease-out) calc(var(--stagger-i, 0) * 120ms),
+    transform 0.7s var(--apple-ease-out) calc(var(--stagger-i, 0) * 120ms);
+}
+
+.apple-stagger-item.is-stagger-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Apple scroll-scrubbed subtle depth scale on primary media stages */
+.apple-scroll-depth {
+  transform: translate3d(0, var(--apple-sy, 0px), 0) scale(var(--apple-ss, 1));
+  will-change: transform;
+}
+
+/* Apple snappy decelerate (0.3s) on cards & tactile micro-spring (0.4s) on pills/buttons */
+.leo-work-card,
+.leo-proto-card,
+.metric-card,
+.principle-card {
+  transition:
+    transform 0.3s var(--apple-decel),
+    box-shadow 0.344s ease,
+    background-color 0.344s ease;
+}
+
+.btn,
+.fold-unfold-pill,
+.fold-cta-dark,
+.leo-nav-home-icon {
+  transition:
+    transform 0.4s var(--apple-spring-micro),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.3s var(--apple-decel);
+}
+
+.btn:active,
+.fold-unfold-pill:active,
+.fold-cta-dark:active,
+.leo-nav-home-icon:active {
+  transform: scale(0.95);
+}
+
+/* Morphing scrolled frosted-glass nav pill (Apple #localnav 20px blur) */
+.leo-nav-wrapper.is-scrolled .leo-nav {
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: backdrop-filter 0.4s ease-out, box-shadow 0.4s ease-out, transform 0.4s ease-out;
 }
 
 /* ==========================================================================
@@ -8913,9 +8975,12 @@ body[data-theme="light"] #project-sonicare:focus-visible .leo-work-chevron-btn {
     scroll-behavior: auto !important;
   }
 
-  .framer-reveal {
+  .framer-reveal,
+  .apple-stagger-item,
+  .apple-scroll-depth {
     transform: none !important;
     filter: none !important;
+    opacity: 1 !important;
     transition: opacity var(--dur-press) ease !important;
   }
 

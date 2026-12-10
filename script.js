@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     localStorage.removeItem('ian-leo-theme');
   } catch (_) {}
-  const savedTheme = sessionStorage.getItem('ian-theme-session') || 'dark';
+  const savedTheme = sessionStorage.getItem('ian-theme-session') || 'light';
   document.body.setAttribute('data-theme', savedTheme);
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-checked', savedTheme === 'dark' ? 'true' : 'false');
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const root = document.documentElement;
-      const current = document.body.getAttribute('data-theme') || 'dark';
+      const current = document.body.getAttribute('data-theme') || 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       root.classList.add('theme-changing');
       document.body.setAttribute('data-theme', next);
@@ -875,10 +875,97 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
     revealElements.forEach((el) => revealObs.observe(el));
   }
+
+  /* ==========================================================================
+     9B. APPLE iPHONE DUO MOTION SYSTEM (STAGGERED GRIDS, SCROLL DEPTH, NAV MORPH)
+     ========================================================================== */
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. StaggeredFadeIn child cascade across all homepage & case study grids (120ms per item)
+  const staggerGridSelectors = [
+    '.mock-grid-2 > .mock-col',
+    '.mock-grid-3 > .mock-col',
+    '.mock-grid-4 > .mock-col',
+    '.metrics-grid > .metric-card',
+    '.principles-grid > .principle-card',
+    '.case-meta-grid > .case-meta-item',
+    '.hitl-card-masonry .hitl-card-item',
+    '.leo-proto-grid > .leo-proto-card'
+  ];
+  const staggerParents = new Set();
+  staggerGridSelectors.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((child) => {
+      if (child.parentElement) staggerParents.add(child.parentElement);
+    });
+  });
+
+  if (!prefersReducedMotion && staggerParents.size) {
+    const staggerObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll(':scope > .apple-stagger-item').forEach((item) => {
+              item.classList.add('is-stagger-in');
+            });
+            staggerObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    staggerParents.forEach((parent) => {
+      const children = Array.from(parent.children);
+      children.forEach((child, idx) => {
+        child.classList.add('apple-stagger-item');
+        child.style.setProperty('--stagger-i', String(Math.min(idx, 5)));
+      });
+      staggerObs.observe(parent);
+    });
+  }
+
+  // 2. Continuous scroll-scrubbed subtle scale/depth on major media containers + scrolled nav morph
+  const navWrapper = document.querySelector('.leo-nav-wrapper');
+  const depthTargets = prefersReducedMotion
+    ? []
+    : Array.from(
+        document.querySelectorAll(
+          '.leo-work-cover, .case-hero-stage, .sk-sankey-card, .eval-dataset-card, .gmail-problem-flow'
+        )
+      );
+  depthTargets.forEach((el) => el.classList.add('apple-scroll-depth'));
+
+  let appleScrollRaf = null;
+  const updateAppleScroll = () => {
+    appleScrollRaf = null;
+    if (navWrapper) {
+      navWrapper.classList.toggle('is-scrolled', window.scrollY > 48);
+    }
+    if (!depthTargets.length) return;
+    const vh = window.innerHeight || 800;
+    for (let i = 0; i < depthTargets.length; i++) {
+      const el = depthTargets[i];
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -60 || r.top > vh + 60) continue;
+      // Smoothly settles from 0.972 -> 1.0 and 14px -> 0px as element enters the lower half of the viewport
+      const progress = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.58)));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const scale = 0.972 + 0.028 * eased;
+      const ty = (1 - eased) * 14;
+      el.style.setProperty('--apple-ss', scale.toFixed(4));
+      el.style.setProperty('--apple-sy', `${ty.toFixed(2)}px`);
+    }
+  };
+  const scheduleAppleScroll = () => {
+    if (!appleScrollRaf) appleScrollRaf = requestAnimationFrame(updateAppleScroll);
+  };
+  window.addEventListener('scroll', scheduleAppleScroll, { passive: true });
+  window.addEventListener('resize', scheduleAppleScroll, { passive: true });
+  updateAppleScroll();
 
   /* ==========================================================================
      10. CASE STUDY & PROTOTYPE PASSWORD PROTECTION (SHA-256 HASHED, SESSION-SCOPED)
