@@ -873,81 +873,32 @@
         <h4 class="case-h4">When We Aren't Confident About the Data</h4>
         <p class="case-body">I partnered with the Pixel team to define when suggestions should surface without breaking trust, and designed what happens after a tap across both the save/share flow and the resulting contact card. We tiered the UX by confidence and sensitivity: <em>high-confidence, low-sensitivity</em> details could surface inline, while anything uncertain or personal required explicit review. Gate codes and social handles felt intrusive regardless of presentation, so the right call was to leave them out.</p>
 
-        <div class="mock-grid-3 framer-reveal" id="conf-seq-grid">
-          <div class="mock-col" data-conf-col="0">
-            <p class="case-caption is-accent">VERY HIGH CONFIDENCE</p>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">VERY HIGH CONFIDENCE</p>
             <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
-              <video muted playsinline preload="auto" poster="assets/mocks/ai_conf_1_poster.jpg?v=2" data-conf-video="0" style="transform: scale(1.01);">
-                <source src="assets/mocks/ai_conf_1_anim.mp4?v=2" type="video/mp4">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_1_poster.jpg?v=3" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_conf_1_anim.mp4?v=3" type="video/mp4">
               </video>
             </div>
           </div>
-          <div class="mock-col" data-conf-col="1">
+          <div class="mock-col">
             <p class="case-caption">HIGH CONFIDENCE</p>
             <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
-              <video muted playsinline preload="auto" poster="assets/mocks/ai_conf_2_poster.jpg?v=2" data-conf-video="1" style="transform: scale(1.01);">
-                <source src="assets/mocks/ai_conf_2_anim.mp4?v=2" type="video/mp4">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_2_poster.jpg?v=3" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_conf_2_anim.mp4?v=3" type="video/mp4">
               </video>
             </div>
           </div>
-          <div class="mock-col" data-conf-col="2">
+          <div class="mock-col">
             <p class="case-caption">MIDDLE CONFIDENCE</p>
             <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
-              <video muted playsinline preload="auto" poster="assets/mocks/ai_conf_3_poster.jpg?v=2" data-conf-video="2" style="transform: scale(1.01);">
-                <source src="assets/mocks/ai_conf_3_anim.mp4?v=2" type="video/mp4">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_3_poster.jpg?v=3" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_conf_3_anim.mp4?v=3" type="video/mp4">
               </video>
             </div>
           </div>
         </div>
-        <script>
-        (function() {
-          const grid = document.getElementById('conf-seq-grid');
-          if (!grid) return;
-          const cols = Array.from(grid.querySelectorAll('[data-conf-col]'));
-          const vids = Array.from(grid.querySelectorAll('[data-conf-video]'));
-          if (vids.length < 3) return;
-          let active = 0;
-          let started = false;
-
-          function playStep(idx) {
-            active = idx % vids.length;
-            vids.forEach((v, i) => {
-              const cap = cols[i] && cols[i].querySelector('.case-caption');
-              if (cap) cap.classList.toggle('is-accent', i === active);
-              if (i === active) {
-                try { v.currentTime = 0; } catch (e) {}
-                v.play().catch(() => {});
-              } else {
-                v.pause();
-                try { v.currentTime = 0; } catch (e) {}
-              }
-            });
-          }
-
-          vids.forEach((v, i) => {
-            v.addEventListener('ended', () => {
-              if (i === active) {
-                setTimeout(() => playStep((active + 1) % vids.length), 350);
-              }
-            });
-          });
-
-          if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting && !started) {
-                  started = true;
-                  playStep(0);
-                }
-              });
-            }, { threshold: 0.25 });
-            io.observe(grid);
-          } else {
-            started = true;
-            playStep(0);
-          }
-        })();
-        </script>
 
         <h4 class="case-h4">Confidence &amp; Ambiguity Scaffolding</h4>
         <p class="case-body">The extraction model isn't right 100% of the time, so I designed the UI to adapt to model confidence: direct actions at 95% and above, inline diffs between 70-94%, and clarification dialogs under 70%.</p>
