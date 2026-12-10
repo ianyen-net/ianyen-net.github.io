@@ -6335,11 +6335,15 @@ body[data-theme="light"] .eval-pill.is-red   { background: rgba(225, 29, 72, 0.1
 }
 .mock-col.is-rejected-option:hover .desktop-panel-card,
 .mock-col.is-rejected-option:hover .device-frame {
-  opacity: 0.92;
-  filter: grayscale(0.08);
+  opacity: 1;
+  filter: none;
 }
 .mock-col.is-rejected-option .case-caption {
   opacity: 0.58;
+  transition: opacity 0.25s ease;
+}
+.mock-col.is-rejected-option:hover .case-caption {
+  opacity: 1;
 }
 
 /* Highlighted chosen decision tier card (ShareKit Extended Incubated) */
