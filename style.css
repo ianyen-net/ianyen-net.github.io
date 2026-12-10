@@ -5206,6 +5206,10 @@ body[data-theme="light"] .case-h3-italic {
   background: var(--bg-page);
 }
 
+.hmw-box.revised .case-eyebrow {
+  color: var(--accent, #1A73E8);
+}
+
 .hmw-text {
   font-family: var(--font-serif);
   font-size: 21px;
