@@ -699,7 +699,7 @@ body.case-study-body[data-theme="dark"] .case-study-wordmark:hover {
   font-size: clamp(180px, 26vw, 370px);
   line-height: 0.78;
   letter-spacing: -0.01em;
-  color: #D1E2F6;
+  color: #C8CEDB;
   text-transform: uppercase;
   will-change: transform, opacity;
   white-space: nowrap;
