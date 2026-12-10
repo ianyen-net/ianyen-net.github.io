@@ -417,6 +417,18 @@
       }, 150);
     });
 
+    // Jump instantaneously to hash targets (e.g. index.html#work from case study back arrows) without flashing or scrolling through the hero
+    if (location.hash && location.hash !== '#top') {
+      try {
+        const hashTarget = document.querySelector(location.hash);
+        if (hashTarget) {
+          const targetTop = hashTarget.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: targetTop, behavior: 'instant' });
+        }
+      } catch (_) {}
+    }
+
     renderFrame();
+    document.documentElement.classList.remove('is-instant-hash');
   });
 })();
