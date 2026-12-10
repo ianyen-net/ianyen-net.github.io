@@ -5099,12 +5099,13 @@ body[data-theme="light"] .case-h3-italic {
 }
 
 .principle-title {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
   margin-bottom: 6px;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .principle-desc {
@@ -5211,9 +5212,11 @@ body[data-theme="light"] .case-h3-italic {
 }
 
 .hmw-text {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  line-height: 1.38;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
   margin-top: 8px;
 }
