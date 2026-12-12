@@ -5308,13 +5308,16 @@ body[data-theme="light"] .case-h3-italic {
 .btn-light {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px 24px;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 22px;
   border-radius: 999px;
   background: var(--text-primary);
   color: var(--bg-page);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
+  line-height: 1;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out-expo);
 }
 
@@ -8231,18 +8234,19 @@ body[data-theme="light"] .proto-portal-tag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 28px;
+  gap: 7px;
+  height: 40px;
+  padding: 0 22px;
   border-radius: 999px;
   background: #3186FF;
   color: #FFFFFF;
   font-family: var(--font-sans);
-  font-variation-settings: 'opsz' 24, 'wght' 680, 'ROND' 80;
-  font-size: 15px;
-  font-weight: 680;
+  font-variation-settings: 'opsz' 20, 'wght' 600, 'ROND' 80;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.01em;
-  box-shadow: 0 12px 28px -8px rgba(49, 134, 255, 0.42);
+  box-shadow: 0 8px 20px -6px rgba(49, 134, 255, 0.36);
   transition:
     background-color 0.28s ease,
     color 0.28s ease,
@@ -8253,7 +8257,7 @@ body[data-theme="light"] .proto-portal-tag {
 body[data-theme="light"] .proto-portal-cta {
   background: #0A55D1;
   color: #FFFFFF;
-  box-shadow: 0 12px 28px -8px rgba(10, 85, 209, 0.38);
+  box-shadow: 0 8px 20px -6px rgba(10, 85, 209, 0.34);
 }
 
 .proto-directory-portal:hover .proto-portal-cta {

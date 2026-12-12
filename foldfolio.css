@@ -1273,9 +1273,10 @@ body.is-fold-mode[data-theme="dark"] .fold-intro-icon {
 }
 body.is-fold-mode[data-theme="dark"] .fold-unfold-pill,
 body.is-fold-mode[data-theme="dark"] .fold-lock-icon-btn {
-  background: rgba(22, 24, 30, 0.80);
-  border-color: rgba(255, 255, 255, 0.20);
+  background: #1C2028;
+  border-color: #323846;
   color: #F6F6F5;
+  backdrop-filter: none;
   box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
 }
 body.is-fold-mode[data-theme="dark"] .fold-unfold-pill:hover,
@@ -1650,15 +1651,15 @@ body.is-fold-mode[data-theme="dark"] .fold-lock-icon-btn:hover {
 
 .fold-unfold-pill {
   border: 1px solid rgba(255, 255, 255, 0.9);
-  height: 38px;
+  height: 40px;
   min-width: 158px;
   padding: 0 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   color: #111111;
   font-family: var(--ff-font-sans);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   line-height: 1;
   display: inline-flex;
@@ -1711,10 +1712,11 @@ body.is-fold-mode[data-theme="dark"] .fold-unfold-pill:hover {
   box-shadow: none;
 }
 body.is-fold-mode[data-theme="dark"] .fold-unfold-pill.fold-projects-pill {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: #1E222B;
+  border-color: #323846;
   color: #F6F6F5;
-  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.65);
 }
 body.is-fold-mode[data-theme="dark"] .fold-unfold-pill.fold-projects-pill.is-visible:hover {
   transform: translate3d(-50%, -2px, 8px);
@@ -1852,14 +1854,17 @@ body.is-fold-mode[data-theme="dark"] .fold-inside-name .fold-name-line {
 .fold-cta-dark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 12px 22px;
+  height: 40px;
+  padding: 0 22px;
   border-radius: 999px;
   background: #111111;
   color: #FFFFFF;
   font-family: var(--ff-font-sans);
   font-size: 13.5px;
   font-weight: 500;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
@@ -1879,13 +1884,16 @@ body.is-fold-mode[data-theme="dark"] .fold-cta-dark:hover {
 .fold-cta-light {
   display: inline-flex;
   align-items: center;
-  padding: 12px 20px;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
   border-radius: 999px;
   background: rgba(17, 17, 17, 0.07);
   color: #111111;
   font-family: var(--ff-font-sans);
   font-size: 13.5px;
   font-weight: 500;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
