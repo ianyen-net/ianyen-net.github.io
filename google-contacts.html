@@ -28,7 +28,46 @@
 
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=274">
+  <link rel="stylesheet" href="style.css?v=275">
+  <style>
+    .exp-annot-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .exp-annot-text {
+      fill: #F1F5F9;
+      font-family: var(--font-sans, 'Google Sans Flex', Inter, -apple-system, sans-serif);
+      font-size: 34px;
+      font-weight: 500;
+    }
+    .exp-annot-circle {
+      fill: #525B6B;
+    }
+    .exp-annot-line {
+      stroke: #94A3B8;
+      stroke-width: 3;
+    }
+    .exp-annot-dot {
+      fill: #94A3B8;
+    }
+    body[data-theme="light"] .exp-annot-text {
+      fill: #1F2937;
+    }
+    body[data-theme="light"] .exp-annot-circle {
+      fill: #374151;
+    }
+    body[data-theme="light"] .exp-annot-line {
+      stroke: #4B5563;
+    }
+    body[data-theme="light"] .exp-annot-dot {
+      fill: #4B5563;
+    }
+  </style>
   <link rel="stylesheet" href="foldfolio.css?v=315">
 </head>
 <body data-theme="light" id="top" class="case-study-body is-locked">
@@ -171,7 +210,7 @@
           </div>
           <div style="position: relative; width: 100%; display: block;">
             <img src="assets/mocks/ce_expectation_1.png?v=33" alt="Contacts Completeness: Expectation vs Reality" loading="lazy" style="display: block; width: 100%;">
-            <svg viewBox="0 0 2095 1057" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;">
+            <svg viewBox="0 0 2095 1057" aria-hidden="true" class="exp-annot-svg">
               <!-- Annotation 1: Illustration -->
               <text x="242" y="277" text-anchor="end" class="exp-annot-text">Illustration</text>
               <circle cx="312" cy="266" r="40" class="exp-annot-circle"/>
@@ -231,7 +270,7 @@
           </div>
           <div style="position: relative; width: 100%; display: block;">
             <img src="assets/mocks/ce_expectation_2.png?v=32" alt="Android Homepage Widgets: Expectation vs Reality" loading="lazy" style="display: block; width: 100%;">
-            <svg viewBox="0 0 2095 1057" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;">
+            <svg viewBox="0 0 2095 1057" aria-hidden="true" class="exp-annot-svg">
               <!-- Annotation 1: Photo -->
               <text x="256" y="564" text-anchor="end" class="exp-annot-text">Photo</text>
               <circle cx="326" cy="554" r="40" class="exp-annot-circle"/>
