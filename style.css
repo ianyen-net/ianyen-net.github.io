@@ -7403,6 +7403,42 @@ body[data-theme="light"] .frameless-mock.is-expectation-reality img {
     drop-shadow(0 1px 3px rgba(12, 29, 75, 0.16));
 }
 
+.exp-annot-text {
+  fill: #E2E8F0;
+  font-family: var(--font-sans, 'Google Sans Flex', Inter, -apple-system, sans-serif);
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.exp-annot-circle {
+  fill: #525B6B;
+}
+
+.exp-annot-line {
+  stroke: #94A3B8;
+  stroke-width: 3;
+}
+
+.exp-annot-dot {
+  fill: #94A3B8;
+}
+
+body[data-theme="light"] .exp-annot-text {
+  fill: #1F2937;
+}
+
+body[data-theme="light"] .exp-annot-circle {
+  fill: #374151;
+}
+
+body[data-theme="light"] .exp-annot-line {
+  stroke: #4B5563;
+}
+
+body[data-theme="light"] .exp-annot-dot {
+  fill: #4B5563;
+}
+
 /* 2. "From Conflicting Priorities" Shared Validation Plan Grid */
 .validation-plan-flow {
   display: grid;
