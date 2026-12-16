@@ -70,13 +70,6 @@
       </span>
     </a>
 
-    <a href="#activation" class="leo-nav-link" data-nav-hover>
-      <span class="slot-text-wrap">
-        <span class="slot-text-primary">Activation</span>
-        <span class="slot-text-clone" aria-hidden="true">Activation</span>
-      </span>
-    </a>
-
     <a href="#tier" class="leo-nav-link" data-nav-hover>
       <span class="slot-text-wrap">
         <span class="slot-text-primary">0-to-1</span>
@@ -398,7 +391,7 @@
         <p class="case-eyebrow">SHIPPED GROWTH EXPERIMENTS</p>
         <h2 class="case-h2">Moving Real Numbers Across</h2>
         <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
-        <p class="case-body">Funnel analysis showed that the two biggest drop-offs in the sharing journey happened in the <strong>ShareSheet UI</strong> (56% of share intents abandoned before picking a destination) and on <strong>return traffic</strong> (recipients bouncing at a signed-out wall, leaving under 2% activated). Our solutions targeted those two moments: first lifting outbound completion across Gemini, NotebookLM, and Google Maps with ShareKit's sheet, then fixing the signed-out landing experience.</p>
+        <p class="case-body">Funnel analysis showed that the two biggest drop-offs in the sharing journey happened in the <strong>ShareSheet UI</strong> (56% of share intents abandoned before picking a destination) and on <strong>return traffic</strong> (recipients failing to engage on landing, leaving under 2% activated). Our solutions targeted those two moments: lifting outbound completion across Gemini, NotebookLM, and Google Maps with ShareKit's sheet, and driving return-traffic activation with a 0-to-1 prompt remix loop on Gemini.</p>
 
         <!-- Gemini Sharing Journey Sankey Funnel -->
         <div class="sk-sankey-card framer-reveal" id="sk-gemini-funnel">
@@ -709,93 +702,17 @@
           </div>
         </div>
 
-        <p class="case-body" style="margin-top: 32px;">Shipping ShareKit addressed the first major drop-off by lifting outbound sharing across all three apps. Next, we targeted the second biggest drop-off the funnel revealed: return traffic bouncing at Gemini's signed-out wall, followed by a 0-to-1 prompt remix bet that stretched beyond the core system.</p>
-      </div>
-    </section>
-
-    <!-- Section: Fixing the Gemini Signed-Out Dead End (Receive & Activation Funnel) -->
-    <section class="case-section framer-reveal" id="activation">
-      <div class="case-container">
-        <p class="case-eyebrow">GEMINI DEEP DIVE 01 &middot; RECEIVER ACTIVATION</p>
-        <h2 class="case-h2">Fixing the Signed-Out Dead End</h2>
-        <h3 class="case-h3-italic">Balancing Product Value Before Gating Sign-In</h3>
-        <p class="case-body">Lifting outbound shares is only half a viral loop. Even when Gemini links reached recipients, fewer than 2% signed in to interact: signed-out visitors hit a static transcript gated by a floating <strong>Sign in</strong> wall, and signing in dropped them on a blank <em>"Where should we start?"</em> screen with the shared chat gone.</p>
-        <p class="case-body">We needed to balance sign-in capture with letting recipients experience Gemini first, replacing the immediate wall with a contextual signed-out trial.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE &middot; SIGNED-OUT WALL &amp; LOST CONTEXT</p>
-        <div class="mock-grid-2 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. HARD SIGN-IN WALL</p>
-            <div class="device-frame is-equal-phone">
-              <img src="assets/mocks/sk_signedout_s333_before_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by a hard Sign in button" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. BLANK START SCREEN</p>
-            <div class="device-frame is-equal-phone">
-              <img src="assets/mocks/sk_signedout_s333_before_2.png?v=1" alt="Before: Signing in redirects to a blank Where should we start screen, losing the shared context" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4" style="margin-top: 40px;">Testing Sign-In Timing Across Three Experiment Arms</h4>
-        <p class="case-body">We removed the immediate wall so recipients land in context with follow-up chips (<em>"Summarize this"</em>, <em>"Suggest next steps"</em>) and a live <strong>Continue chat</strong> composer. Before ramping, we ran three experiment arms to measure drop-off at each friction point:</p>
-
-        <div class="case-grid-3" style="margin-top: 20px; margin-bottom: 24px;">
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 1</span>
-            <h4 class="principle-title">1-Turn Trial</h4>
-            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 2</span>
-            <h4 class="principle-title">2-Turn Trial</h4>
-            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 3</span>
-            <h4 class="principle-title">Dismissible Gate on Submit</h4>
-            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
-          </div>
-        </div>
-
-        <p class="case-caption is-accent" style="text-align: left; margin-top: 24px;">AFTER (ARM 2) &middot; 2-TURN INTERACTIVE TRIAL &rarr; CONTEXTUAL SIGN-IN PROMPT</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">1. LAND IN CONTEXT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s334_1.png?v=1" alt="After: Signed-out user lands with follow-up chips and live Continue chat composer" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">2. TURN 1 RESPONSE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s335_1.png?v=1" alt="After: Gemini streams a live Turn 1 answer while signed out" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">3. TURN 2 FOLLOW-UP</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s334_4.png?v=1" alt="After: User asks a second follow-up question directly in the composer" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
-            </div>
-          </div>
-        </div>
+        <p class="case-body" style="margin-top: 32px;">Shipping ShareKit addressed the first major drop-off by lifting outbound sharing across all three apps. Next, we targeted the second biggest drop-off the funnel revealed: return-traffic activation, through a 0-to-1 prompt remix bet on Gemini that stretched beyond the core system.</p>
       </div>
     </section>
 
     <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
-    <section class="case-section alt-bg framer-reveal" id="tier">
+    <section class="case-section framer-reveal" id="tier">
       <div class="case-container">
-        <p class="case-eyebrow">GEMINI DEEP DIVE 02 &middot; 0-TO-1 VIRAL BET &amp; GOVERNANCE</p>
+        <p class="case-eyebrow">GEMINI DEEP DIVE &middot; 0-TO-1 VIRAL BET &amp; GOVERNANCE</p>
         <h2 class="case-h2">Gemini Prompt Sharing</h2>
         <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
-        <p class="case-body">With the receiver landing unblocked, Gemini pushed for a 0-to-1 World Cup remix loop: sharing a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it also tested how the system could support custom growth bets.</p>
+        <p class="case-body">To turn shared return traffic into active engagement, Gemini pushed for a 0-to-1 World Cup remix loop: sharing a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it also tested how the system could support custom growth bets.</p>
         <p class="case-body">That introduced a clear trade-off: prompts drove recipient activation, but senders needed a way to edit out personal details first. Static mocks couldn't tell us whether an edit step would hurt completion or raise trust.</p>
 
         <div class="mock-grid-2 framer-reveal">
@@ -927,7 +844,7 @@
     </section>
 
     <!-- Section: Reflection -->
-    <section class="case-section framer-reveal" id="learnings">
+    <section class="case-section alt-bg framer-reveal" id="learnings">
       <div class="case-container">
         <p class="case-eyebrow">REFLECTION</p>
         <h2 class="case-h2">Growth Learnings</h2>
