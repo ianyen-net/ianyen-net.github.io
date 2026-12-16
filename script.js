@@ -1026,7 +1026,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </button>
             </div>
             <p class="case-password-help">Don’t have the password? <a href="mailto:ianyenyh@gmail.com?subject=Portfolio%20Access%20Request&amp;body=Hi%20Ian%2C%0A%0AI%27d%20love%20to%20request%20the%20password%20to%20view%20your%20portfolio%20case%20studies%20and%20prototypes.%0A%0AThanks!">email me</a> to ask for it</p>
-            <button type="submit" class="case-password-submit">Continue</button>
+            <button type="submit" class="case-password-submit" disabled>Continue</button>
             <div class="case-password-error" id="case-password-error" role="alert">Incorrect password. Please try again.</div>
           </form>
         </div>
@@ -1069,7 +1069,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const input = document.getElementById('case-password-input');
       const toggleBtn = document.getElementById('case-password-toggle');
       const errorEl = document.getElementById('case-password-error');
+      const submitBtn = form ? form.querySelector('.case-password-submit') : null;
       const card = gate.querySelector('.case-password-card');
+
+      const syncSubmitState = () => {
+        if (submitBtn && input) {
+          submitBtn.disabled = input.value.trim().length === 0;
+        }
+      };
+      syncSubmitState();
 
       setTimeout(() => {
         if (input) input.focus();
@@ -1084,10 +1092,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      if (input && errorEl) {
+      if (input) {
         input.addEventListener('input', () => {
+          syncSubmitState();
           input.classList.remove('is-error');
-          errorEl.classList.remove('is-visible');
+          if (errorEl) errorEl.classList.remove('is-visible');
         });
       }
 
@@ -1165,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </button>
               </div>
               <p class="case-password-help">Don’t have the password? <a href="mailto:ianyenyh@gmail.com?subject=Portfolio%20Access%20Request&amp;body=Hi%20Ian%2C%0A%0AI%27d%20love%20to%20request%20the%20password%20to%20view%20your%20portfolio%20case%20studies%20and%20prototypes.%0A%0AThanks!">email me</a> to ask for it</p>
-              <button type="submit" class="case-password-submit">Continue</button>
+              <button type="submit" class="case-password-submit" disabled>Continue</button>
               <div class="case-password-error" id="proto-password-error" role="alert">Incorrect password. Please try again.</div>
             </form>
           </div>
@@ -1178,7 +1187,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const protoToggle = document.getElementById('proto-password-toggle');
       const protoError = document.getElementById('proto-password-error');
       const protoCancel = document.getElementById('proto-password-cancel');
+      const protoSubmit = protoForm ? protoForm.querySelector('.case-password-submit') : null;
       const protoCard = protoGate.querySelector('.case-password-card');
+
+      const syncProtoSubmitState = () => {
+        if (protoSubmit && protoInput) {
+          protoSubmit.disabled = protoInput.value.trim().length === 0;
+        }
+      };
+      syncProtoSubmitState();
 
       const closeProtoGate = () => {
         protoGate.classList.add('is-hidden');
@@ -1188,6 +1205,7 @@ document.addEventListener('DOMContentLoaded', () => {
           protoInput.value = '';
           protoInput.classList.remove('is-error');
         }
+        syncProtoSubmitState();
         if (protoError) protoError.classList.remove('is-visible');
       };
 
@@ -1200,6 +1218,7 @@ document.addEventListener('DOMContentLoaded', () => {
           protoInput.classList.remove('is-error');
           setTimeout(() => protoInput.focus(), 60);
         }
+        syncProtoSubmitState();
         if (protoError) protoError.classList.remove('is-visible');
       };
 
@@ -1229,10 +1248,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      if (protoInput && protoError) {
+      if (protoInput) {
         protoInput.addEventListener('input', () => {
+          syncProtoSubmitState();
           protoInput.classList.remove('is-error');
-          protoError.classList.remove('is-visible');
+          if (protoError) protoError.classList.remove('is-visible');
         });
       }
 
