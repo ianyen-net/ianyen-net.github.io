@@ -1574,33 +1574,35 @@ document.addEventListener('DOMContentLoaded', () => {
   /* =========================================================================
      13. WORK SECTION TABS (PROFESSIONAL / PERSONAL)
      ========================================================================= */
-  const workTabs = Array.from(document.querySelectorAll('[data-work-tab]'));
-  const workCards = Array.from(document.querySelectorAll('.leo-work-card[data-work-category]'));
-  if (workTabs.length && workCards.length) {
-    const activateWorkTab = (tabKey) => {
-      workTabs.forEach((btn) => {
-        const isActive = btn.dataset.workTab === tabKey;
-        btn.classList.toggle('is-active', isActive);
-        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      });
-      workCards.forEach((card) => {
-        const match = card.dataset.workCategory === tabKey;
-        card.classList.toggle('is-tab-hidden', !match);
-        card.hidden = !match;
-        if (match) {
-          card.classList.add('is-visible');
-          const vid = card.querySelector('video');
-          if (vid && vid.paused) {
-            vid.play().catch(() => {});
+  {
+    const workFilterTabs = Array.from(document.querySelectorAll('[data-work-tab]'));
+    const workFilterCards = Array.from(document.querySelectorAll('.leo-work-card[data-work-category]'));
+    if (workFilterTabs.length && workFilterCards.length) {
+      const activateWorkTab = (tabKey) => {
+        workFilterTabs.forEach((btn) => {
+          const isActive = btn.dataset.workTab === tabKey;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        workFilterCards.forEach((card) => {
+          const match = card.dataset.workCategory === tabKey;
+          card.classList.toggle('is-tab-hidden', !match);
+          card.hidden = !match;
+          if (match) {
+            card.classList.add('is-visible');
+            const vid = card.querySelector('video');
+            if (vid && vid.paused) {
+              vid.play().catch(() => {});
+            }
           }
-        }
-      });
-    };
+        });
+      };
 
-    workTabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activateWorkTab(btn.dataset.workTab);
+      workFilterTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateWorkTab(btn.dataset.workTab);
+        });
       });
-    });
+    }
   }
 });
