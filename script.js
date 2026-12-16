@@ -1126,9 +1126,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   } else {
-    // Homepage password gate for individual Interactive Prototype links (excluding the Prototype Directory page itself)
+    // Homepage password gate for individual Interactive Prototype & protected live project links (excluding the Prototype Directory page itself)
     const homepageProtoLinks = Array.from(
-      document.querySelectorAll('a.proto-launcher-item, a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]')
+      document.querySelectorAll('a[data-password-gate], a.proto-launcher-item, a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]')
     );
     if (homepageProtoLinks.length) {
       let protoGate = document.getElementById('proto-password-gate');
@@ -1189,6 +1189,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const protoCancel = document.getElementById('proto-password-cancel');
       const protoSubmit = protoForm ? protoForm.querySelector('.case-password-submit') : null;
       const protoCard = protoGate.querySelector('.case-password-card');
+      const protoKicker = protoGate.querySelector('.case-password-kicker');
+      const protoDesc = protoGate.querySelector('.case-password-desc');
+      let pendingIsExternal = false;
 
       const syncProtoSubmitState = () => {
         if (protoSubmit && protoInput) {
@@ -1201,6 +1204,7 @@ document.addEventListener('DOMContentLoaded', () => {
         protoGate.classList.add('is-hidden');
         protoGate.inert = true;
         pendingProtoUrl = null;
+        pendingIsExternal = false;
         if (protoInput) {
           protoInput.value = '';
           protoInput.classList.remove('is-error');
@@ -1209,8 +1213,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (protoError) protoError.classList.remove('is-visible');
       };
 
-      const openProtoGate = (targetUrl) => {
+      const openProtoGate = (targetUrl, isExternal) => {
         pendingProtoUrl = targetUrl.split('#')[0];
+        pendingIsExternal = !!isExternal;
+        if (protoKicker) protoKicker.textContent = pendingIsExternal ? 'Live Personal Project' : 'Protected Prototype';
+        if (protoDesc) protoDesc.textContent = pendingIsExternal ? 'Enter the password to open the live site' : 'Enter the password to launch this prototype';
         protoGate.inert = false;
         protoGate.classList.remove('is-hidden');
         if (protoInput) {
@@ -1227,15 +1234,18 @@ document.addEventListener('DOMContentLoaded', () => {
           if (e.defaultPrevented) return;
           const baseHref = (link.getAttribute('href') || '').split('#')[0];
           if (!baseHref) return;
+          const isExternal = link.dataset.passwordGate === 'external';
 
           const unlockedInSession = sessionStorage.getItem(AUTH_STORAGE_KEY) === CASE_PASSWORD_HASH;
           if (unlockedInSession) {
-            link.setAttribute('href', baseHref + '#unlock=dXhpYW4xMg==');
+            if (!isExternal) {
+              link.setAttribute('href', baseHref + '#unlock=dXhpYW4xMg==');
+            }
             return;
           }
 
           e.preventDefault();
-          openProtoGate(baseHref);
+          openProtoGate(baseHref, isExternal);
         });
       });
 
@@ -1277,7 +1287,9 @@ document.addEventListener('DOMContentLoaded', () => {
           const inputHash = await sha256Hex(val);
           if (inputHash === CASE_PASSWORD_HASH) {
             try { sessionStorage.setItem(AUTH_STORAGE_KEY, CASE_PASSWORD_HASH); } catch (ex) {}
-            const launchUrl = (pendingProtoUrl || 'https://ianyen.net/prototypes/') + '#unlock=dXhpYW4xMg==';
+            const launchUrl = pendingIsExternal
+              ? (pendingProtoUrl || 'https://ianyen.net/')
+              : (pendingProtoUrl || 'https://ianyen.net/prototypes/') + '#unlock=dXhpYW4xMg==';
             closeProtoGate();
             window.open(launchUrl, '_blank', 'noopener,noreferrer');
           } else {
