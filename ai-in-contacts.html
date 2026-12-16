@@ -278,7 +278,7 @@
         <div class="case-meta-grid" style="margin-top: 36px;">
           <div class="case-meta-item">
             <span class="case-meta-label">MY ROLE</span>
-            <div class="case-meta-value">Sole product designer, partnering with 15 engineers, a UXR, and 3 PMs</div>
+            <div class="case-meta-value">Lead Product Designer, partnering with 15 engineers, a UXR, and 3 PMs</div>
           </div>
           <div class="case-meta-item">
             <span class="case-meta-label">TIMELINE</span>
@@ -720,9 +720,100 @@
     <section class="case-section framer-reveal">
       <div class="case-container">
         <p class="case-eyebrow">SHIPPED DESIGN</p>
-        <h2 class="case-h2">2. Gmail AI Extraction</h2>
+        <h2 class="case-h2">2. Magic Cue & Magic Save for Contacts</h2>
         <h3 class="case-h3-italic">Solving CUJ 2</h3>
-        <p class="case-body">CUJ 2 was about simplifying a mundane task. In Gmail, users knew contact details were sitting in email bodies and signatures, but skipped saving them because copy-pasting took too many steps. The goal was to collapse that into one step without making users feel like Google was silently reading their mail.</p>
+        <p class="case-body">CUJ 2 was about making contact details shared in conversations actionable without extra effort. Before this launch, details shared in messages went unused: users either missed info a friend sent or had to dig manually for a number someone asked for. To solve this, we launched Magic Save and Magic Cue:</p>
+        <p class="case-body"><strong>Magic Save:</strong> sender provides contact info → chip suggests saving it to Contacts</p>
+        <p class="case-body"><strong>Magic Cue:</strong> sender asks for info already in your Contacts ("what's your car dealer's number?") → surfaces as a suggestion, one tap to share</p>
+
+        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
+          <a href="https://ianyen.net/magic-cue-contacts/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the prototype ↗</a>
+        </div>
+
+        <div style="display: flex; justify-content: center; margin: 24px auto 32px;">
+          <div class="device-frame framer-reveal" style="max-width: 245px; border-radius: 34px; overflow: hidden;">
+            <video autoplay muted loop playsinline poster="assets/mocks/ai_proto_3_magic_poster.jpg?v=24" style="border-radius: 34px; transform: scale(1.015);">
+              <source src="assets/mocks/ai_proto_3_magic.mp4?v=24" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="case-h4">When We Aren't Confident About the Data</h4>
+        <p class="case-body">I partnered with the Pixel team to define when suggestions should surface without breaking trust, and designed what happens after a tap across both the save/share flow and the resulting contact card. We tiered the UX by confidence and sensitivity: <em>high-confidence, low-sensitivity</em> details could surface inline, while anything uncertain or personal required explicit review. Gate codes and social handles felt intrusive regardless of presentation, so the right call was to leave them out.</p>
+
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">VERY HIGH CONFIDENCE</p>
+            <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_1_poster.jpg?v=5" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_conf_1_anim.mp4?v=5" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">HIGH CONFIDENCE</p>
+            <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_2_poster.jpg?v=4" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_conf_2_anim.mp4?v=4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">MIDDLE CONFIDENCE</p>
+            <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_3_poster.jpg?v=3" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_conf_3_anim.mp4?v=4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Confidence &amp; Ambiguity Scaffolding</h4>
+        <p class="case-body">The extraction model isn't right 100% of the time, so I designed the UI to adapt to model confidence: direct actions at 95% and above, inline diffs between 70-94%, and clarification dialogs under 70%.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">MAGIC SAVE CONFIRMATION EXPLORATIONS</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 1</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ai_magic_1.png?v=187" alt="Magic Save Exploration 1" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">EXPLORATION 2 &middot; NORTH STAR</p>
+            <div class="device-frame" style="border-radius: 26px; overflow: hidden;">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_magic_2.png?v=185" style="width: 100%; height: auto; display: block;">
+                <source src="assets/mocks/ai_magic_2_anim.mp4?v=5" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 3</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ai_magic_3.png?v=187" alt="Magic Save Exploration 3" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">EXPLORATION 4 &middot; MVP</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ai_magic_4.png?v=185" alt="Magic Save Exploration 4 (MVP)" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Introducing Friction Modulation</h4>
+        <p class="case-body">We also drew a line between actions based on stakes. <strong>Magic Cue</strong> is a single tap to share suggested info. <strong>Magic Save</strong> takes two taps, adding a confirmation sheet so users can review and edit before saving.</p>
+        <p class="case-body"><strong>Exploration 2 was our North Star</strong> (planned as a fast-follow), but we shipped <strong>Exploration 4 for MVP</strong> for three reasons: it let users <strong>edit the contact name</strong> directly while we validated model accuracy; it built on the <strong>existing Contacts sheet</strong> for familiarity and clear provenance; and it got us to market faster so we could learn from real users.</p>
+      </div>
+    </section>
+
+    <!-- Section: Shipped Design 3 -->
+    <section class="case-section alt-bg framer-reveal">
+      <div class="case-container">
+        <p class="case-eyebrow">SHIPPED DESIGN</p>
+        <h2 class="case-h2">3. Gmail AI Extraction</h2>
+        <h3 class="case-h3-italic">Solving CUJ 2</h3>
+        <p class="case-body">The same CUJ 2 friction showed up in Gmail. Users knew contact details were sitting in email bodies and signatures, but skipped saving them because copy-pasting took too many steps. The goal was to collapse that into one step without making users feel like Google was silently reading their mail.</p>
 
         <p class="case-caption" style="text-align: left; margin-top: 24px;">THE PROBLEM &middot; CONTACT DETAILS BURIED IN EMAIL BODY &amp; SIGNATURE</p>
         <div class="gmail-problem-flow framer-reveal" role="figure" aria-label="Gmail message from Elisa Beckett with contact details flowing into Google Contacts">
@@ -869,97 +960,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Section: Shipped Design 3 -->
-    <section class="case-section alt-bg framer-reveal">
-      <div class="case-container">
-        <p class="case-eyebrow">SHIPPED DESIGN</p>
-        <h2 class="case-h2">3. Magic Cue & Magic Save for Contacts</h2>
-        <h3 class="case-h3-italic">Solving CUJ 2</h3>
-        <p class="case-body">Before this launch, contact details shared in messages weren't actionable. Users either missed info a friend sent or had to dig manually for a number someone asked for. To solve this, we launched Magic Save and Magic Cue:</p>
-        <p class="case-body"><strong>Magic Save:</strong> sender provides contact info → chip suggests saving it to Contacts</p>
-        <p class="case-body"><strong>Magic Cue:</strong> sender asks for info already in your Contacts ("what's your car dealer's number?") → surfaces as a suggestion, one tap to share</p>
-
-        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
-          <a href="https://ianyen.net/magic-cue-contacts/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the prototype ↗</a>
-        </div>
-
-        <div style="display: flex; justify-content: center; margin: 24px auto 32px;">
-          <div class="device-frame framer-reveal" style="max-width: 245px; border-radius: 34px; overflow: hidden;">
-            <video autoplay muted loop playsinline poster="assets/mocks/ai_proto_3_magic_poster.jpg?v=24" style="border-radius: 34px; transform: scale(1.015);">
-              <source src="assets/mocks/ai_proto_3_magic.mp4?v=24" type="video/mp4">
-            </video>
-          </div>
-        </div>
-
-        <h4 class="case-h4">When We Aren't Confident About the Data</h4>
-        <p class="case-body">I partnered with the Pixel team to define when suggestions should surface without breaking trust, and designed what happens after a tap across both the save/share flow and the resulting contact card. We tiered the UX by confidence and sensitivity: <em>high-confidence, low-sensitivity</em> details could surface inline, while anything uncertain or personal required explicit review. Gate codes and social handles felt intrusive regardless of presentation, so the right call was to leave them out.</p>
-
-        <div class="mock-grid-3 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">VERY HIGH CONFIDENCE</p>
-            <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
-              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_1_poster.jpg?v=5" style="width: 100%; height: auto; display: block;">
-                <source src="assets/mocks/ai_conf_1_anim.mp4?v=5" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">HIGH CONFIDENCE</p>
-            <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
-              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_2_poster.jpg?v=4" style="width: 100%; height: auto; display: block;">
-                <source src="assets/mocks/ai_conf_2_anim.mp4?v=4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">MIDDLE CONFIDENCE</p>
-            <div class="device-frame" style="border-radius: 28px; overflow: hidden;">
-              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_conf_3_poster.jpg?v=3" style="width: 100%; height: auto; display: block;">
-                <source src="assets/mocks/ai_conf_3_anim.mp4?v=4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4">Confidence &amp; Ambiguity Scaffolding</h4>
-        <p class="case-body">The extraction model isn't right 100% of the time, so I designed the UI to adapt to model confidence: direct actions at 95% and above, inline diffs between 70-94%, and clarification dialogs under 70%.</p>
-
-        <p class="case-caption" style="text-align: left; margin-top: 28px;">MAGIC SAVE CONFIRMATION EXPLORATIONS</p>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col is-rejected-option">
-            <p class="case-caption">EXPLORATION 1</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ai_magic_1.png?v=187" alt="Magic Save Exploration 1" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">EXPLORATION 2 &middot; NORTH STAR</p>
-            <div class="device-frame" style="border-radius: 26px; overflow: hidden;">
-              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ai_magic_2.png?v=185" style="width: 100%; height: auto; display: block;">
-                <source src="assets/mocks/ai_magic_2_anim.mp4?v=5" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="mock-col is-rejected-option">
-            <p class="case-caption">EXPLORATION 3</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ai_magic_3.png?v=187" alt="Magic Save Exploration 3" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">EXPLORATION 4 &middot; MVP</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ai_magic_4.png?v=185" alt="Magic Save Exploration 4 (MVP)" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4">Introducing Friction Modulation</h4>
-        <p class="case-body">We also drew a line between actions based on stakes. <strong>Magic Cue</strong> is a single tap to share suggested info. <strong>Magic Save</strong> takes two taps, adding a confirmation sheet so users can review and edit before saving.</p>
-        <p class="case-body"><strong>Exploration 2 was our North Star</strong> (planned as a fast-follow), but we shipped <strong>Exploration 4 for MVP</strong> for three reasons: it let users <strong>edit the contact name</strong> directly while we validated model accuracy; it built on the <strong>existing Contacts sheet</strong> for familiarity and clear provenance; and it got us to market faster so we could learn from real users.</p>
       </div>
     </section>
 
