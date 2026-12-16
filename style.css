@@ -6487,6 +6487,7 @@ body[data-theme="light"] .case-password-gate {
 }
 
 .case-password-card {
+  position: relative;
   width: 100%;
   max-width: 420px;
   background: var(--bg-card);
@@ -6707,25 +6708,28 @@ body[data-theme="light"] .case-password-submit:hover {
 }
 
 .case-password-back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 14px;
+  justify-content: center;
+  margin: 0;
   padding: 0;
-  background: none;
+  background: transparent;
   border: none;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--text-muted);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .case-password-back:hover {
   color: var(--text-primary);
+  background: rgba(128, 128, 128, 0.12);
 }
 
 @keyframes caseGateShake {

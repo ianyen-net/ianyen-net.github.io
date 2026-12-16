@@ -994,6 +994,12 @@ document.addEventListener('DOMContentLoaded', () => {
       gate.className = 'case-password-gate';
       gate.innerHTML = `
         <div class="case-password-card" role="dialog" aria-modal="true" aria-labelledby="case-gate-title">
+          <a href="index.html" class="case-password-back" aria-label="Back to home" title="Back to home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
           <div class="case-password-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -1023,7 +1029,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <button type="submit" class="case-password-submit">Continue</button>
             <div class="case-password-error" id="case-password-error" role="alert">Incorrect password. Please try again.</div>
           </form>
-          <a href="index.html" class="case-password-back">← Back to Home</a>
         </div>
       `;
       document.body.appendChild(gate);
@@ -1127,6 +1132,12 @@ document.addEventListener('DOMContentLoaded', () => {
         protoGate.inert = true;
         protoGate.innerHTML = `
           <div class="case-password-card" role="dialog" aria-modal="true" aria-labelledby="proto-gate-title">
+            <button type="button" class="case-password-back" id="proto-password-cancel" aria-label="Back" title="Back">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
             <div class="case-password-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -1157,7 +1168,6 @@ document.addEventListener('DOMContentLoaded', () => {
               <button type="submit" class="case-password-submit">Continue</button>
               <div class="case-password-error" id="proto-password-error" role="alert">Incorrect password. Please try again.</div>
             </form>
-            <button type="button" class="case-password-back" id="proto-password-cancel">← Cancel</button>
           </div>
         `;
         document.body.appendChild(protoGate);
