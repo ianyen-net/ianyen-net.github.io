@@ -2642,25 +2642,39 @@ body.case-study-body[data-theme="dark"] .case-password-input:focus {
 }
 
 body.case-study-body .case-password-submit {
+  height: 40px;
+  min-width: 158px;
+  padding: 0 22px;
+  border-radius: 999px;
   font-family: var(--ff-font-sans);
-  font-weight: 600;
-  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  background: #FFFFFF;
   color: #111111;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 body.case-study-body .case-password-submit:hover {
-  background: transparent;
-  color: #1F3B9B;
+  transform: translateY(-2px);
+  background: #192967;
+  border-color: #192967;
+  color: #FFFFFF;
+  box-shadow: none;
 }
 body.case-study-body[data-theme="dark"] .case-password-submit {
-  background: transparent;
+  background: #1E222B;
+  border: 1px solid #323846;
   color: #F6F6F5;
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.65);
 }
 body.case-study-body[data-theme="dark"] .case-password-submit:hover {
-  background: transparent;
-  color: #9DD2FF;
+  transform: translateY(-2px);
+  background: #9DD2FF;
+  border-color: #9DD2FF;
+  color: #0B0B0B;
+  box-shadow: none;
 }
 
 /* Center-align Expectation vs Reality phone mocks on desktop (ignoring left-side callout annotations) */
