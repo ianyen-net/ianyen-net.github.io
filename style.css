@@ -5324,10 +5324,27 @@ body[data-theme="light"] .case-h3-italic {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 32px;
+}
+
+.next-case-inner > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.next-case-inner .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .next-case-inner {
+    flex-wrap: wrap;
+    padding: 32px 28px;
+  }
 }
 
 .next-case-eyebrow {
