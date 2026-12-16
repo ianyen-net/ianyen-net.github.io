@@ -5834,6 +5834,24 @@ body[data-theme="light"] .frameless-mock.is-elevated-dialog img {
   max-width: 230px;
 }
 
+.mock-group-split.is-1-to-3 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 28px;
+}
+
+.mock-group-split.is-1-to-3 .mock-single {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+
+.mock-group-split.is-1-to-3 .mock-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
 /* Clean Frameless Half-Group so `.device-frame` phones don't sit inside a second container box! */
 .mock-group-half {
   padding: 0;
