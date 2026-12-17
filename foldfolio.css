@@ -240,7 +240,6 @@ body.is-fold-mode[data-theme="light"] .proto-portal-cta {
   box-shadow: 0 12px 26px -8px rgba(17, 17, 17, 0.28);
   transition: background 0.24s ease, color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
 }
-body.is-fold-mode[data-theme="light"] .proto-directory-portal:hover .proto-portal-cta,
 body.is-fold-mode[data-theme="light"] .proto-portal-cta:hover {
   background: #192967;
   color: #FFFFFF;
@@ -256,7 +255,6 @@ body.is-fold-mode[data-theme="dark"] .proto-portal-cta {
   box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.45);
   transition: background 0.24s ease, color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
 }
-body.is-fold-mode[data-theme="dark"] .proto-directory-portal:hover .proto-portal-cta,
 body.is-fold-mode[data-theme="dark"] .proto-portal-cta:hover {
   background: #9DD2FF;
   color: #0B0B0B;

@@ -8413,29 +8413,29 @@ body[data-theme="light"] .proto-portal-cta {
   box-shadow: 0 8px 20px -6px rgba(10, 85, 209, 0.34);
 }
 
-.proto-directory-portal:hover .proto-portal-cta {
+.proto-portal-cta:hover {
   background: #68C489;
   color: #072711;
   transform: translateY(-2px);
   box-shadow: 0 16px 32px -8px rgba(104, 196, 137, 0.48);
 }
 
-body[data-theme="light"] .proto-directory-portal:hover .proto-portal-cta {
+body[data-theme="light"] .proto-portal-cta:hover {
   background: #146C2E;
   color: #FFFFFF;
   box-shadow: 0 16px 32px -8px rgba(20, 108, 46, 0.45);
 }
 
-.proto-directory-portal:hover .proto-portal-cta .slot-text-primary {
+.proto-portal-cta:hover .slot-text-primary {
   transform: translateY(-125%);
 }
 
-.proto-directory-portal:hover .proto-portal-cta .slot-text-clone {
+.proto-portal-cta:hover .slot-text-clone {
   transform: translateY(-125%);
   color: #072711;
 }
 
-body[data-theme="light"] .proto-directory-portal:hover .proto-portal-cta .slot-text-clone {
+body[data-theme="light"] .proto-portal-cta:hover .slot-text-clone {
   color: #FFFFFF;
 }
 
@@ -9073,7 +9073,7 @@ body[data-theme="light"] #project-sonicare:focus-visible .leo-work-chevron-btn {
 .proto-launcher-item:hover,
 .proto-launcher-item:focus-visible {
   background: rgba(49, 134, 255, 0.14);
-  border-color: rgba(157, 210, 255, 0.24);
+  border-color: transparent;
   outline: none;
 }
 
