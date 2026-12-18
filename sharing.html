@@ -698,7 +698,72 @@
           </div>
         </div>
 
-        <p class="case-body" style="margin-top: 32px;">Shipping ShareKit addressed the first major drop-off by lifting outbound sharing across all three apps. Next, we targeted the second biggest drop-off the funnel revealed: return-traffic activation, through a 0-to-1 prompt remix bet on Gemini that stretched beyond the core system.</p>
+        <h4 class="case-h4" style="margin-top: 64px;">Gemini: Fixing the Signed-Out Dead End</h4>
+        <p class="case-body">Shipping ShareKit across Gemini, NotebookLM, and Maps addressed the first major drop-off in our funnel. Next, we targeted the second: return traffic. Even when shared Gemini links reached recipients, fewer than 2% signed in to interact. Signed-out visitors hit a static transcript gated by a floating <strong>Sign in</strong> wall, and signing in dropped them on a blank <em>"Where should we start?"</em> screen with the shared chat gone.</p>
+        <p class="case-body">Rather than gating upfront or removing sign-in altogether, we replaced the immediate wall with a contextual signed-out trial (follow-up chips plus a live <strong>Continue chat</strong> composer) and ran three experiment arms to measure where sign-in timing best balanced product value with conversion.</p>
+
+        <p class="case-caption" style="text-align: left; margin-top: 28px;">BEFORE</p>
+        <div class="mock-grid-2 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. HARD SIGN-IN WALL</p>
+            <div class="device-frame is-equal-phone">
+              <img src="assets/mocks/sk_signedout_s333_before_1.png?v=1" alt="Before: Signed-out Gemini shared link blocked by a hard Sign in button" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. BLANK START SCREEN</p>
+            <div class="device-frame is-equal-phone">
+              <img src="assets/mocks/sk_signedout_s333_before_2.png?v=1" alt="Before: Signing in redirects to a blank Where should we start screen, losing the shared context" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <p class="case-caption" style="text-align: left; margin-top: 32px;">EXPERIMENT ARMS</p>
+        <div class="case-grid-3" style="margin-top: 12px; margin-bottom: 24px;">
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 1</span>
+            <h4 class="principle-title">1-Turn Trial</h4>
+            <p class="principle-desc">Allow users to complete 1 full turn with Gemini before prompting them to sign in.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 2</span>
+            <h4 class="principle-title">2-Turn Trial</h4>
+            <p class="principle-desc">Allow 2 full interactive turns before prompting sign-in, testing whether deeper value lifts conversion.</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <span class="case-meta-label" style="display: block; margin-bottom: 6px;">ARM 3</span>
+            <h4 class="principle-title">Dismissible Gate on Submit</h4>
+            <p class="principle-desc">Prompt sign-in right after Turn 1 submit, while letting users dismiss the sheet to continue.</p>
+          </div>
+        </div>
+
+        <p class="case-caption is-accent" style="text-align: left; margin-top: 28px;">AFTER &middot; 2-TURN TRIAL</p>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1. LAND IN CONTEXT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s334_1.png?v=1" alt="After: Signed-out user lands with follow-up chips and live Continue chat composer" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2. TURN 1 RESPONSE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s335_1.png?v=1" alt="After: Gemini streams a live Turn 1 answer while signed out" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">3. TURN 2 FOLLOW-UP</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s334_4.png?v=1" alt="After: User asks a second follow-up question directly in the composer" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">4. SIGN IN TO SAVE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_signedout_s335_3.png?v=2" alt="After 2 turns: Contextual Sign in to save this chat prompt" loading="lazy">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -708,7 +773,7 @@
         <p class="case-eyebrow">0-TO-1 EXPLORATION</p>
         <h2 class="case-h2">Gemini Prompt Sharing</h2>
         <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
-        <p class="case-body">To turn shared return traffic into active engagement, Gemini pushed for a 0-to-1 World Cup remix loop: sharing a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it also tested how the system could support custom growth bets.</p>
+        <p class="case-body">With outbound sharing lifted and the signed-out landing unblocked, Gemini pushed for a 0-to-1 World Cup remix loop: sharing a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it also tested how the system could support custom growth bets.</p>
         <p class="case-body">That introduced a clear trade-off: prompts drove recipient activation, but senders needed a way to edit out personal details first. Static mocks couldn't tell us whether an edit step would hurt completion or raise trust.</p>
 
         <div class="mock-grid-2 framer-reveal">
@@ -855,7 +920,7 @@
         <p class="case-body">Turnkey native infrastructure let NotebookLM unlock 1.6M monthly sharers and Maps lift WhatsApp shares 16% without bespoke rebuilds, freeing design and engineering velocity for higher-risk 0-to-1 AI growth experiments.</p>
 
         <h4 class="case-h4">What didn't work, and what I'd do differently</h4>
-        <p class="case-body">Pushing a single turnkey sheet failed when Gemini needed privacy controls for Prompt Sharing (Option 1 caused immediate hesitation), and the feature itself later paused over model-consistency and privacy risks outside the UI. Next time, I would bring trust, privacy, and partner-app PMs into funnel instrumentation earlier, and tackle the signed-out recipient landing page in parallel with the ShareSheet rather than as a separate downstream workstream, so we could move return-traffic activation as aggressively as outbound share completion.</p>
+        <p class="case-body">Pushing a single turnkey sheet failed when Gemini needed privacy controls for Prompt Sharing (Option 1 caused immediate hesitation), and the feature itself later paused over model-consistency and privacy risks outside the UI. Next time, I would bring trust, privacy, and partner-app PMs into funnel instrumentation earlier, and align on signed-out landing experiments with partner teams from day one rather than sequencing them after ShareSheet rollout, so we could move return-traffic activation on the same timeline as outbound share completion.</p>
       </div>
     </section>
     <!-- Next Case Study -->
