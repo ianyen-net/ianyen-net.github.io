@@ -994,7 +994,7 @@ document.addEventListener('DOMContentLoaded', () => {
       gate.className = 'case-password-gate';
       gate.innerHTML = `
         <div class="case-password-card" role="dialog" aria-modal="true" aria-labelledby="case-gate-title">
-          <a href="index.html" class="case-password-back" aria-label="Back to home" title="Back to home">
+          <a href="/" class="case-password-back" aria-label="Back to home" title="Back to home">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
