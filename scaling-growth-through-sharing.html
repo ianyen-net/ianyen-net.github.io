@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scaling Growth Across Google | Ian Yen</title>
+  <meta name="description" content="ShareKit: Scaling Growth Across Google | Case Study by Ian Yen">
+  <meta property="og:title" content="Scaling Growth Across Google | Ian Yen">
+  <meta property="og:description" content="ShareKit: Scaling Growth Across Google | Case Study by Ian Yen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ianyen.net/scaling-growth-through-sharing.html">
+  <meta property="og:image" content="https://ianyen.net/assets/og-preview.png?v=233">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ianyen.net/assets/og-preview.png?v=233">
+  <meta name="thumbnail" content="https://ianyen.net/favicon-512.png?v=230">
+  <link rel="icon" href="favicon.png?v=230" type="image/png" sizes="64x64">
+  <link rel="icon" href="favicon-192.png?v=230" type="image/png" sizes="192x192">
+  <link rel="icon" href="favicon-512.png?v=230" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=230">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=286">
+  <link rel="stylesheet" href="foldfolio.css?v=325">
+</head>
+<body data-theme="light" id="top" class="case-study-body is-locked">
+  <script>if(sessionStorage.getItem('ian-case-auth')==='208984112481814036c6a8fb96017106d2c7ba8bf1b64c2ae5b44a5d7b283cec'){document.body.classList.remove('is-locked');}</script>
+    <!-- Ambient Film Grain / Noise Overlay -->
+  
+
+  <!-- Sticky Top Glass Dock -->
+  <header class="leo-nav-wrapper load-reveal" style="--load-delay: 0ms;">
+  <a href="index.html" class="fold-wordmark case-study-wordmark">YEN<sup>&reg;</sup></a>
+  <nav class="leo-nav" aria-label="Case Study Navigation">
+    <div class="leo-nav-highlight" aria-hidden="true"></div>
+    <span class="leo-nav-progress-bar" aria-hidden="true"></span>
+
+    <a href="index.html#work" class="leo-nav-link leo-nav-home-icon" data-nav-hover aria-label="Back to projects" title="Back to projects">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path></svg>
+    </a>
+
+    <span class="leo-nav-divider" aria-hidden="true"></span>
+
+    <a href="#problem" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Problem</span>
+        <span class="slot-text-clone" aria-hidden="true">Problem</span>
+      </span>
+    </a>
+
+    <a href="#system" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">System</span>
+        <span class="slot-text-clone" aria-hidden="true">System</span>
+      </span>
+    </a>
+
+    <a href="#adoption" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Impact</span>
+        <span class="slot-text-clone" aria-hidden="true">Impact</span>
+      </span>
+    </a>
+
+    <a href="#tier" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">0-to-1</span>
+        <span class="slot-text-clone" aria-hidden="true">0-to-1</span>
+      </span>
+    </a>
+
+    <a href="#learnings" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Learnings</span>
+        <span class="slot-text-clone" aria-hidden="true">Learnings</span>
+      </span>
+    </a>
+  </nav>
+
+  <!-- Top Right Sun/Moon Mode Toggle -->
+  <div class="top-right-controls">
+    <button type="button" class="theme-toggle-switch" data-theme-toggle aria-label="Toggle Light and Dark Mode" title="Toggle Light / Dark Mode">
+      <span class="theme-toggle-option is-sun" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </span>
+      <span class="theme-toggle-option is-moon" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </span>
+      <span class="theme-toggle-thumb" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+  <main class="case-main">
+    <!-- Case Study Hero & Metadata -->
+    <!-- Case Study Hero & Metadata -->
+    <section class="case-hero load-reveal" style="--load-delay: 90ms;">
+      <div class="case-container">
+        <header class="case-hero-header">
+          <p class="case-eyebrow">GOOGLE &middot; 2025 - 2026</p>
+          <h1 class="case-title">ShareKit: Scaling Growth Across Google</h1>
+          <p class="case-subtitle">I led growth design for ShareKit, turning fragmented sharing into a high-converting acquisition loop across Gemini, NotebookLM, and Maps on iOS, Android, and Web. Coded prototypes and live A/B tests lifted share completion up to 33% on Android, 20% on iOS, and unlocked 1.6M monthly sharers in NotebookLM.</p>
+        </header>
+
+        <!-- Hero Visual: Unified System Across Gemini, NotebookLM, Maps iOS & Maps Desktop (Slide 89) -->
+        <div class="sk-hero-unified-row framer-reveal">
+          <div class="sk-hero-unified-item is-mobile">
+            <p class="case-caption">GEMINI</p>
+            <div class="sk-hero-unified-media">
+              <img src="assets/mocks/sk_s89_1.png?v=1" alt="ShareKit on Gemini mobile">
+            </div>
+          </div>
+          <div class="sk-hero-unified-item is-mobile">
+            <p class="case-caption">NOTEBOOKLM</p>
+            <div class="sk-hero-unified-media">
+              <img src="assets/mocks/sk_s89_2.png?v=1" alt="ShareKit on NotebookLM mobile">
+            </div>
+          </div>
+          <div class="sk-hero-unified-item is-mobile">
+            <p class="case-caption">MAPS iOS</p>
+            <div class="sk-hero-unified-media">
+              <img src="assets/mocks/sk_s89_3.png?v=3" alt="ShareKit on Google Maps iOS">
+            </div>
+          </div>
+          <div class="sk-hero-unified-item is-desktop">
+            <p class="case-caption">MAPS DESKTOP</p>
+            <div class="sk-hero-unified-media">
+              <img src="assets/mocks/sk_s89_4.png?v=2" alt="ShareKit on Google Maps Desktop">
+            </div>
+          </div>
+        </div>
+
+        <div class="case-meta-grid" style="margin-top: 36px;">
+          <div class="case-meta-item">
+            <span class="case-meta-label">MY ROLE</span>
+            <div class="case-meta-value">Lead Product Designer on a horizontal team, partnering with 3 designers, 30 engineers, and 4 PMs</div>
+          </div>
+          <div class="case-meta-item">
+            <span class="case-meta-label">GROWTH LEVERS</span>
+            <div class="case-meta-value">Viral Acquisition &middot; Share Conversion &middot; Re-engagement Loops</div>
+          </div>
+          <div class="case-meta-item">
+            <span class="case-meta-label">PLATFORM</span>
+            <div class="case-meta-value">iOS &middot; Android &middot; Desktop</div>
+          </div>
+          <div class="case-meta-item">
+            <span class="case-meta-label">LAUNCH PARTNERS</span>
+            <div class="case-meta-value">Gemini &middot; NotebookLM &middot; Google Maps</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Growth Opportunity -->
+    <section class="case-section framer-reveal" id="problem">
+      <div class="case-container">
+        <p class="case-eyebrow">THE PROBLEM</p>
+        <h2 class="case-h2">Fixing Google's Highest-Leverage Acquisition Loop</h2>
+        <h3 class="case-h3-italic">Why Fragmented Sharing Was Costing Real Growth</h3>
+        <p class="case-body">Organic sharing is a core consumer acquisition engine: every shared AI answer, audio overview, or saved place brings a new user into the product at peak value.</p>
+        <p class="case-body">Yet every Google app wanting more than the bare OS ShareSheet had built a one-off flow. Auditing Maps, YouTube, Gemini, and Photos revealed four different entry points, previews, and action models, forcing users to relearn sharing and growth teams to rebuild the same leaky funnel.</p>
+        <p class="case-body">My mandate: build one measurable, native-first sharing surface across iOS, Android, and Web, launching with Gemini, NotebookLM, and Maps.</p>
+
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">MAPS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_ov_1_maps.png?v=14" alt="Maps Sharing UI" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">YOUTUBE</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_ov_2_youtube.png?v=14" alt="YouTube Sharing UI" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">GEMINI</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_ov_3_gemini.png?v=14" alt="Gemini Sharing UI" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PHOTOS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_ov_4_photos.png?v=14" alt="Photos Sharing UI" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">METRICS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+20% / +33%</div>
+              <div class="metric-label">Lift in successful mobile shares in Gemini iOS and Android</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">1.6M MAU</div>
+              <div class="metric-label">Monthly sharers unlocked via 0-to-1 NotebookLM artifact sharing (73% completion)</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">4→1</div>
+              <div class="metric-label">Fragmented app flows unified into one scalable growth surface</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Funnel Diagnosis -->
+    <section class="case-section alt-bg framer-reveal" id="research">
+      <div class="case-container">
+        <p class="case-eyebrow">RESEARCH</p>
+        <h2 class="case-h2">Four Drop-Off Points</h2>
+        <h3 class="case-h3-italic">Breaking the Acquisition Loop</h3>
+        <p class="case-body">To pinpoint where sharing was losing users, we analyzed baseline funnel telemetry on Gemini from the moment a user tapped share through recipient activation.</p>
+
+        <!-- Gemini Sharing Journey Sankey Funnel -->
+        <div class="sk-sankey-card framer-reveal" id="sk-gemini-funnel">
+          <div class="sk-sankey-top">
+            <h4 class="sk-sankey-title">Gemini Sharing Journey Funnel</h4>
+          </div>
+          <div class="sk-sankey-scroll">
+            <svg class="sk-sankey-svg" viewBox="0 0 1040 480" role="img" aria-label="Sankey funnel of the Gemini sharing journey showing 56% drop-off at the system ShareSheet, 22% link ingress, and 1.7% signed-in receiver activation">
+              <!-- Stage Column Headers -->
+              <text x="24" y="24" class="sk-sankey-stage-hdr" text-anchor="start">STAGE 1: SHARE ENTRY</text>
+              <text x="333" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 2: SYSTEM SHARESHEET</text>
+              <text x="633" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 3: HANDOFF &amp; INGRESS</text>
+              <text x="1016" y="24" class="sk-sankey-stage-hdr" text-anchor="end">STAGE 4: RECEIVER ACTIVATION</text>
+              <line x1="24" y1="40" x2="1016" y2="40" class="sk-sankey-divider"/>
+
+              <!-- Ribbons: Stage 1 -> Stage 2 -->
+              <g class="sk-sankey-ribbons">
+                <!-- Entry (68..174.64) -> Destination App (64..170.64) [3.10M] -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="dest" fill="#6366F1" fill-opacity="0.30"
+                  d="M 38 68 C 182 68, 182 64, 326 64 L 326 170.64 C 182 170.64, 182 174.64, 38 174.64 Z"/>
+                <!-- Entry (174.64..219.36) -> Copy Link (188.64..233.36) [1.30M] -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="copy" fill="#0EA5E9" fill-opacity="0.30"
+                  d="M 38 174.64 C 182 174.64, 182 188.64, 326 188.64 L 326 233.36 C 182 233.36, 182 219.36, 38 219.36 Z"/>
+                <!-- Entry (219.36..412) -> Sheet Dismissed (251.36..444) [5.60M] -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="dismiss" fill="#F43F5E" fill-opacity="0.32"
+                  d="M 38 219.36 C 182 219.36, 182 251.36, 326 251.36 L 326 444 C 182 444, 182 412, 38 412 Z"/>
+
+                <!-- Ribbons: Stage 2 -> Stage 3 -->
+                <!-- Destination App (64..120.76) -> Link Clicked Ingress (64..120.76) [1.65M] -->
+                <path class="sk-sankey-ribbon" data-from="dest" data-to="ingress" fill="#14B8A6" fill-opacity="0.36"
+                  d="M 340 64 C 483 64, 483 64, 626 64 L 626 120.76 C 483 120.76, 483 120.76, 340 120.76 Z"/>
+                <!-- Destination App (120.76..170.64) -> Unsent / Unopened (157.68..207.56) [1.45M] -->
+                <path class="sk-sankey-ribbon" data-from="dest" data-to="unclicked" fill="#F59E0B" fill-opacity="0.28"
+                  d="M 340 120.76 C 483 120.76, 483 157.68, 626 157.68 L 626 207.56 C 483 207.56, 483 170.64, 340 170.64 Z"/>
+                <!-- Copy Link (188.64..207.56) -> Link Clicked Ingress (120.76..139.68) [0.55M] -->
+                <path class="sk-sankey-ribbon" data-from="copy" data-to="ingress" fill="#14B8A6" fill-opacity="0.34"
+                  d="M 340 188.64 C 483 188.64, 483 120.76, 626 120.76 L 626 139.68 C 483 139.68, 483 207.56, 340 207.56 Z"/>
+                <!-- Copy Link (207.56..233.36) -> Unsent / Unopened (207.56..233.36) [0.75M] -->
+                <path class="sk-sankey-ribbon" data-from="copy" data-to="unclicked" fill="#F59E0B" fill-opacity="0.26"
+                  d="M 340 207.56 C 483 207.56, 483 207.56, 626 207.56 L 626 233.36 C 483 233.36, 483 233.36, 340 233.36 Z"/>
+                <!-- Sheet Dismissed (251.36..444) -> Exited at ShareSheet (251.36..444) [5.60M] -->
+                <path class="sk-sankey-ribbon" data-from="dismiss" data-to="exited" fill="#F43F5E" fill-opacity="0.22"
+                  d="M 340 251.36 C 483 251.36, 483 251.36, 626 251.36 L 626 444 C 483 444, 483 444, 340 444 Z"/>
+
+                <!-- Ribbons: Stage 3 -> Stage 4 -->
+                <!-- Link Clicked (64..69.85) -> Signed In & Interacted (64..71) [0.17M] -->
+                <path class="sk-sankey-ribbon" data-from="ingress" data-to="signin" fill="#10B981" fill-opacity="0.52"
+                  d="M 640 64 C 821 64, 821 64, 1002 64 L 1002 71 C 821 71, 821 69.85, 640 69.85 Z"/>
+                <!-- Link Clicked (69.85..139.68) -> Bounced at Sign-In Wall (92..161.83) [2.03M] -->
+                <path class="sk-sankey-ribbon" data-from="ingress" data-to="bounced" fill="#8B5CF6" fill-opacity="0.36"
+                  d="M 640 69.85 C 821 69.85, 821 92, 1002 92 L 1002 161.83 C 821 161.83, 821 139.68, 640 139.68 Z"/>
+                <!-- Unsent / Unopened (157.68..233.36) -> No Ingress Traffic (179.83..255.51) [2.20M] -->
+                <path class="sk-sankey-ribbon" data-from="unclicked" data-to="noingress" fill="#F59E0B" fill-opacity="0.24"
+                  d="M 640 157.68 C 821 157.68, 821 179.83, 1002 179.83 L 1002 255.51 C 821 255.51, 821 233.36, 640 233.36 Z"/>
+                <!-- Exited at ShareSheet (251.36..444) -> No Ingress Traffic (255.51..448.15) [5.60M] -->
+                <path class="sk-sankey-ribbon" data-from="exited" data-to="noingress" fill="#F43F5E" fill-opacity="0.22"
+                  d="M 640 251.36 C 821 251.36, 821 255.51, 1002 255.51 L 1002 448.15 C 821 448.15, 821 444, 640 444 Z"/>
+              </g>
+
+              <!-- Nodes & Labels -->
+              <!-- Stage 1 -->
+              <g class="sk-sankey-node" data-node="entry">
+                <rect x="24" y="68" width="14" height="344" rx="5" fill="#2563EB"/>
+                <text x="48" y="236" class="sk-sankey-lbl-main" text-anchor="start">Share Tapped (Gemini)</text>
+                <text x="48" y="253" class="sk-sankey-lbl-sub" text-anchor="start">10.00M (100.0%)</text>
+              </g>
+
+              <!-- Stage 2 -->
+              <g class="sk-sankey-node" data-node="dest">
+                <rect x="326" y="64" width="14" height="106.64" rx="5" fill="#6366F1"/>
+                <text x="350" y="114" class="sk-sankey-lbl-main" text-anchor="start">Destination App Tapped</text>
+                <text x="350" y="131" class="sk-sankey-lbl-sub" text-anchor="start">3.10M (31.0%)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="copy">
+                <rect x="326" y="188.64" width="14" height="44.72" rx="5" fill="#0EA5E9"/>
+                <text x="350" y="207" class="sk-sankey-lbl-main" text-anchor="start">Copy Link Tapped</text>
+                <text x="350" y="224" class="sk-sankey-lbl-sub" text-anchor="start">1.30M (13.0%)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="dismiss">
+                <rect x="326" y="251.36" width="14" height="192.64" rx="5" fill="#F43F5E"/>
+                <rect x="350" y="313" width="108" height="18" rx="9" fill="#F43F5E" fill-opacity="0.16"/>
+                <text x="404" y="325.2" class="sk-sankey-badge-txt" fill="#F43F5E" text-anchor="middle">BIGGEST DROP-OFF</text>
+                <text x="350" y="348" class="sk-sankey-lbl-main" text-anchor="start">Sheet Dismissed / Abandoned</text>
+                <text x="350" y="365" class="sk-sankey-lbl-sub" text-anchor="start">5.60M (56.0%)</text>
+              </g>
+
+              <!-- Stage 3 -->
+              <g class="sk-sankey-node" data-node="ingress">
+                <rect x="626" y="64" width="14" height="75.68" rx="5" fill="#14B8A6"/>
+                <text x="650" y="98" class="sk-sankey-lbl-main" text-anchor="start">Link Clicked (Ingress)</text>
+                <text x="650" y="115" class="sk-sankey-lbl-sub" text-anchor="start">2.20M (22.0%)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="unclicked">
+                <rect x="626" y="157.68" width="14" height="75.68" rx="5" fill="#F59E0B"/>
+                <text x="650" y="191" class="sk-sankey-lbl-main" text-anchor="start">Unsent or Unopened by Receiver</text>
+                <text x="650" y="208" class="sk-sankey-lbl-sub" text-anchor="start">2.20M (22.0% &middot; No Ingress)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="exited">
+                <rect x="626" y="251.36" width="14" height="192.64" rx="5" fill="#F43F5E" fill-opacity="0.65"/>
+                <text x="650" y="343" class="sk-sankey-lbl-main" text-anchor="start">Exited at ShareSheet</text>
+                <text x="650" y="360" class="sk-sankey-lbl-sub" text-anchor="start">5.60M (56.0%)</text>
+              </g>
+
+              <!-- Stage 4 -->
+              <g class="sk-sankey-node" data-node="signin">
+                <rect x="1002" y="64" width="14" height="9" rx="4.5" fill="#10B981"/>
+                <text x="992" y="67" class="sk-sankey-lbl-main" text-anchor="end">Signed In &amp; Interacted</text>
+                <text x="992" y="83" class="sk-sankey-lbl-sub" text-anchor="end">0.17M (1.7% &middot; Sub-2%)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="bounced">
+                <rect x="1002" y="92" width="14" height="69.83" rx="5" fill="#8B5CF6"/>
+                <text x="992" y="123" class="sk-sankey-lbl-main" text-anchor="end">Bounced (Signed-Out Wall)</text>
+                <text x="992" y="140" class="sk-sankey-lbl-sub" text-anchor="end">2.03M (20.3%)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="noingress">
+                <rect x="1002" y="179.83" width="14" height="268.32" rx="5" fill="#F43F5E"/>
+                <text x="992" y="310" class="sk-sankey-lbl-main" text-anchor="end">No Ingress Traffic</text>
+                <text x="992" y="327" class="sk-sankey-lbl-sub" text-anchor="end">7.80M (78.0%)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sk-sankey-takeaways">
+            <div class="sk-sankey-stat">
+              <span class="sk-sankey-stat-val is-drop">56.0%</span>
+              <span class="sk-sankey-stat-desc">Dropped directly on the bare OS ShareSheet before picking a destination</span>
+            </div>
+            <div class="sk-sankey-stat">
+              <span class="sk-sankey-stat-val is-warn">22.0%</span>
+              <span class="sk-sankey-stat-desc">Reached link ingress; another 22.0% tapped an app or copied a link but either never hit send or the receiver never opened it</span>
+            </div>
+            <div class="sk-sankey-stat">
+              <span class="sk-sankey-stat-val is-conv">&lt;2% (1.7%)</span>
+              <span class="sk-sankey-stat-desc">Of share intents converted into a signed-in receiver interacting with Gemini</span>
+            </div>
+          </div>
+        </div>
+
+        <script>
+        (function() {
+          const wrap = document.getElementById('sk-gemini-funnel');
+          if (!wrap) return;
+          const svg = wrap.querySelector('.sk-sankey-svg');
+          const nodes = svg.querySelectorAll('.sk-sankey-node');
+          const ribbons = svg.querySelectorAll('.sk-sankey-ribbon');
+
+          const reset = () => {
+            svg.classList.remove('is-hovering');
+            nodes.forEach(n => n.classList.remove('is-lit'));
+            ribbons.forEach(r => r.classList.remove('is-lit'));
+          };
+
+          const lightNode = (id) => {
+            svg.classList.add('is-hovering');
+            const litNodes = new Set([id]);
+            ribbons.forEach(r => {
+              if (r.dataset.from === id || r.dataset.to === id) {
+                r.classList.add('is-lit');
+                litNodes.add(r.dataset.from);
+                litNodes.add(r.dataset.to);
+              } else {
+                r.classList.remove('is-lit');
+              }
+            });
+            nodes.forEach(n => n.classList.toggle('is-lit', litNodes.has(n.dataset.node)));
+          };
+
+          nodes.forEach(n => {
+            n.addEventListener('mouseenter', () => lightNode(n.dataset.node));
+            n.addEventListener('mouseleave', reset);
+          });
+
+          ribbons.forEach(r => {
+            r.addEventListener('mouseenter', () => {
+              svg.classList.add('is-hovering');
+              ribbons.forEach(rb => rb.classList.toggle('is-lit', rb === r));
+              nodes.forEach(n => n.classList.toggle('is-lit', n.dataset.node === r.dataset.from || n.dataset.node === r.dataset.to));
+            });
+            r.addEventListener('mouseleave', reset);
+          });
+        })();
+        </script>
+
+        <p class="case-body" style="margin-top: 28px;">Two drop-offs stood out: <strong>56%</strong> abandoned the bare OS ShareSheet before picking a destination, and among the <strong>22%</strong> who opened a link, most bounced on landing, leaving <strong>under 2%</strong> activated. That focused our solutions on the ShareSheet UI and return traffic. Below are the four UX breakdowns across <em>Discover, Share, Receive, and Re-engage</em>:</p>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">01</div>
+            <span class="feature-tag">DISCOVER</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Hidden entry points suppressed share volume</h4>
+            <p class="case-body">Share actions were buried in overflow menus or styled inconsistently, cutting top-of-funnel volume at moments of peak delight.</p>
+          </div>
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <img src="assets/mocks/sk_prob_1_icons_9.png?v=216" alt="Discover stage share icons" class="share-icons-direct" loading="lazy">
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">02</div>
+            <span class="feature-tag">SHARE</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Silent handoffs broke sender confidence</h4>
+            <p class="case-body">Weak or missing confirmation after tapping a destination or Copy link left users unsure whether shares succeeded.</p>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 195px;">
+              <img src="assets/mocks/sk_prob_2_share_anim.gif?v=1" alt="Silent handoff: tapping Copy collapses the share sheet with no confirmation" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">03</div>
+            <span class="feature-tag">RECEIVE</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Ambiguous links dropped recipient click-through</h4>
+            <p class="case-body">Without a preview of what recipients would see, raw URLs eroded trust and lowered open rates in WhatsApp and iMessage.</p>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 195px;">
+              <img src="assets/mocks/sk_prob_3_receive.png?v=21" alt="Receive stage" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">04</div>
+            <span class="feature-tag">RE-ENGAGE</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Post-share dead ends broke the retention loop</h4>
+            <p class="case-body">After sharing, neither sender nor recipient had a clear next step, breaking the loop that turns viewers into repeat users.</p>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 195px;">
+              <img src="assets/mocks/sk_prob_4_reengage_anim.gif?v=3" alt="Tapping a shared Gemini hyperlink in a messaging app opens a static signed-out dead-end screen" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <p class="case-body" style="margin-top: 24px;">Our hypothesis: surface entry points at value moments, show rich previews, confirm every handoff, and keep the native ShareSheet fast.</p>
+      </div>
+    </section>
+
+    <!-- Section: Scaling Native Mobile Craft (Splitti Architecture) -->
+    <section class="case-section framer-reveal" id="system">
+      <div class="case-container">
+        <p class="case-eyebrow">THE SYSTEM</p>
+        <h2 class="case-h2">Designing With the OS,</h2>
+        <h3 class="case-h3-italic">Not Against It</h3>
+        <p class="case-body">Mobile growth converts best when it feels native. Rather than replacing the iOS and Android ShareSheet, our framework (<strong>Splitti</strong>) layers a rich preview and personalized action row directly over the system sheet.</p>
+        <p class="case-body">The OS handles contact ranking, recent threads, and gestures. ShareKit owns the conversion levers: visual previews, clear attribution, and consistent app actions.</p>
+
+        <!-- Hero Visual: ShareKit Desktop Dialog & Splitti Mobile Wireframe -->
+        <div class="case-hero-stage is-wide-slide is-sharekit-hero-scaled framer-reveal" style="max-width: 680px; margin: 32px auto 40px !important;">
+          <div class="sk-hero-labeled-pair">
+            <div class="sk-hero-labeled-col is-desktop">
+              <p class="case-caption">DESKTOP</p>
+              <img src="assets/mocks/sk_hero_desktop_clean.png?v=216" alt="ShareKit Desktop Dialog">
+            </div>
+            <div class="sk-hero-labeled-col is-mobile">
+              <p class="case-caption">MOBILE</p>
+              <img src="assets/mocks/sk_hero_mobile_clean.png?v=216" alt="Splitti Mobile Wireframe">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row is-annotated-principle framer-reveal">
+          <div class="annotated-principle-copy">
+            <div>
+              <h4 class="case-h4" style="margin-top: 0;">Surface CTAs at peak value</h4>
+              <p class="case-body">Elevate share entry points directly beside high-value content instead of burying them inside overflow menus.</p>
+            </div>
+            <div>
+              <h4 class="case-h4" style="margin-top: 0;">Preview what recipients see</h4>
+              <p class="case-body">Show an accurate, large-format preview before sending so senders feel confident and recipient links earn higher click-through.</p>
+            </div>
+          </div>
+          <div class="annotated-principle-visual">
+            <p class="case-caption">IDENTITY</p>
+            <div class="sk-annotated-mock">
+              <img src="assets/mocks/sk_slide_218.png?v=210" alt="ShareKit Profile Attribution Proposal" class="sk-base-layer" loading="lazy">
+              <img src="assets/mocks/sk_slide_218_annot.png?v=210" alt="" aria-hidden="true" class="sk-annot-layer" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row is-annotated-principle framer-reveal">
+          <div class="annotated-principle-copy">
+            <div>
+              <h4 class="case-h4" style="margin-top: 0;">Give senders lightweight control</h4>
+              <p class="case-body">Let users toggle attribution or customize context quickly without turning a one-tap share into a multi-step form.</p>
+            </div>
+            <div>
+              <h4 class="case-h4" style="margin-top: 0;">Rich metadata for in-chat conversion</h4>
+              <p class="case-body">Pair every link with structured metadata so recipients immediately understand the value before tapping.</p>
+            </div>
+          </div>
+          <div class="annotated-principle-visual">
+            <p class="case-caption">PREVIEW</p>
+            <div class="sk-annotated-mock">
+              <img src="assets/mocks/sk_slide_219.png?v=27" alt="ShareKit Preview, Content Description and Content Action Proposal" class="sk-base-layer" loading="lazy">
+              <img src="assets/mocks/sk_slide_219_annot.png?v=27" alt="" aria-hidden="true" class="sk-annot-layer" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row is-annotated-principle framer-reveal">
+          <div class="annotated-principle-copy is-single">
+            <div>
+              <h4 class="case-h4" style="margin-top: 0;">Personalized destination ranking</h4>
+              <p class="case-body">Rank app targets and actions around each user's actual habits and channel context rather than static universal defaults.</p>
+            </div>
+          </div>
+          <div class="annotated-principle-visual">
+            <p class="case-caption">ACTIONS</p>
+            <div class="sk-annotated-mock">
+              <img src="assets/mocks/sk_slide_220.png?v=27" alt="ShareKit Standard and App-Specific Actions Proposal" class="sk-base-layer" loading="lazy">
+              <img src="assets/mocks/sk_slide_220_annot.png?v=27" alt="" aria-hidden="true" class="sk-annot-layer" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h3 class="case-h3-italic" style="margin-top: 64px;">Closing the Gap Between Design and Production</h3>
+        <p class="case-body">Static mocks hide details that move mobile conversion: tap feel, transitions, and cross-brand theming. I built an interactive coded tool so engineers and partner designers could test live micro-interactions and OS themes before production PRs.</p>
+        <div style="display: flex; justify-content: flex-start; margin: 20px 0 24px;">
+          <a href="https://ianyen.net/prototypes/splitti-theme-generator/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the Tool</a>
+        </div>
+        <div class="case-figure framer-reveal" style="max-width: 780px; margin: 24px auto;">
+          <video autoplay muted loop playsinline poster="https://static.wixstatic.com/media/e3505c_809e2df6d208413d8ba601accb7e0432f000.jpg">
+            <source src="https://video.wixstatic.com/video/e3505c_809e2df6d208413d8ba601accb7e0432/1080p/mp4/file.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h4 class="case-h4">Component variants and color palettes</h4>
+        <p class="case-body">In the same tool, I mapped component states across each design system and audited existing files for accessibility, catching rogue hex codes and detached instances.</p>
+
+        <h4 class="case-h4">Stress-testing with dynamic content</h4>
+        <p class="case-body">Instead of Lorem Ipsum, I tested Splitti with real copy in languages like German and Chinese, error messages, and long strings to make sure the layout and text wrapping held up.</p>
+      </div>
+    </section>
+
+    <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
+    <section class="case-section alt-bg framer-reveal" id="adoption">
+      <div class="case-container">
+        <p class="case-eyebrow">SHIPPED DESIGNS</p>
+        <h2 class="case-h2">Moving Real Numbers Across</h2>
+        <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
+
+
+        <h4 class="case-h4">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
+        <p class="case-body">In Gemini mobile, actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were buried in the three-dot menu right after an AI answer. We simplified the action bar and routed all outbound distribution through ShareKit's native sheet for one clear path.</p>
+
+        <div class="mock-group-split is-2-to-1 framer-reveal">
+          <div class="mock-group-half">
+            <p class="case-caption">BEFORE</p>
+            <div class="mock-pair">
+              <div class="device-frame" style="position: relative;">
+                <img src="assets/mocks/sk_gem_1.png?v=14" alt="Gemini Before 1" loading="lazy">
+                <svg viewBox="0 0 540 1166" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;">
+                  <rect x="50" y="622" width="300" height="110" rx="24" fill="rgba(255, 59, 92, 0.13)" stroke="#FF3B5C" stroke-width="6"/>
+                </svg>
+              </div>
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_2.png?v=14" alt="Gemini Before 2" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="mock-group-half">
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="mock-single">
+              <div class="device-frame">
+                <img src="assets/mocks/sk_gem_after_anim.gif?v=1" alt="Gemini After: pulling up the ShareKit sheet reveals Export to Docs and Draft in Gmail" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">METRICS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+20%</div>
+              <div class="metric-label">Lift in successful shares on Gemini iOS</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+33%</div>
+              <div class="metric-label">Lift in successful shares on Gemini Android</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 64px;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
+        <p class="case-body">Before ShareKit, NotebookLM had no artifact sharing, stranding Audio Overviews and videos inside the app. Adopting ShareKit's turnkey sheet shipped 0-to-1 sharing with zero custom UI, turning AI outputs into an organic acquisition channel.</p>
+
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">1 &middot; SHARE SHEET</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_nlm_2.png?v=15" alt="NotebookLM ShareKit share sheet" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">2 &middot; MANAGE ACCESS</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_nlm_4.png?v=15" alt="NotebookLM manage notebook access sheet" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">3 &middot; LINK COPIED</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_nlm_3.png?v=15" alt="NotebookLM audio view with share button and link copied confirmation" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">METRICS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">73%</div>
+              <div class="metric-label">Share completion rate on turnkey artifact sharing</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">1.6M</div>
+              <div class="metric-label">Monthly active users sharing NotebookLM artifacts</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4" style="margin-top: 64px;">Google Maps: Validating Channel Conversion Through Experimentation</h4>
+        <p class="case-body">On Google Maps, a controlled web experiment on place listings tested how cleaner hierarchy, rich previews, and sharper destination targets affected conversion, lifting high-volume channels and justifying mobile rollout.</p>
+
+        <div class="case-grid-2 framer-reveal" style="align-items: start; gap: 24px; max-width: 680px; margin: 20px auto 0;">
+          <div>
+            <p class="case-caption">BEFORE</p>
+            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
+              <img src="assets/mocks/sk_maps_before.png?v=15" alt="Google Maps Share Web Dialog: Before" loading="lazy">
+            </div>
+          </div>
+          <div>
+            <p class="case-caption is-accent">AFTER</p>
+            <div class="frameless-mock is-elevated-dialog" style="margin-top: 8px;">
+              <img src="assets/mocks/sk_maps_after.png?v=15" alt="Google Maps ShareKit Web Dialog: After" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <p class="case-eyebrow">METRICS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+2.2%</div>
+              <div class="metric-label">Increase in overall outbound shares</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+4.3%</div>
+              <div class="metric-label">Increase in Copy link conversions</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+16%</div>
+              <div class="metric-label">Increase in WhatsApp shares</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+15%</div>
+              <div class="metric-label">Increase in "Embed a map" clicks</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="case-body" style="margin-top: 32px;">Shipping ShareKit addressed the first major drop-off by lifting outbound sharing across all three apps. Next, we targeted the second biggest drop-off the funnel revealed: return-traffic activation, through a 0-to-1 prompt remix bet on Gemini that stretched beyond the core system.</p>
+      </div>
+    </section>
+
+    <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
+    <section class="case-section framer-reveal" id="tier">
+      <div class="case-container">
+        <p class="case-eyebrow">0-TO-1 EXPLORATION</p>
+        <h2 class="case-h2">Gemini Prompt Sharing</h2>
+        <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
+        <p class="case-body">To turn shared return traffic into active engagement, Gemini pushed for a 0-to-1 World Cup remix loop: sharing a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it also tested how the system could support custom growth bets.</p>
+        <p class="case-body">That introduced a clear trade-off: prompts drove recipient activation, but senders needed a way to edit out personal details first. Static mocks couldn't tell us whether an edit step would hurt completion or raise trust.</p>
+
+        <div class="mock-grid-2 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_prompt_1_curr.png?v=211" alt="Currently Supported Image Only Share" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_prompt_2_want.png?v=211" alt="Gemini Prompt Sharing Image + Prompt" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Testing three conversion paths with interactive prototypes</h4>
+        <p class="case-body">Gemini's PM wanted a custom modal from day one. Instead of debating, I built interactive prototypes for three funnel paths and tested comprehension, confidence, and friction with users.</p>
+
+        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 1 &middot; Single Sheet</h5>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_1.png?v=211" alt="Turnkey Exploration: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_2.png?v=211" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_3.png?v=211" alt="Turnkey Exploration: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Packing the image preview, prompt toggle, edit control, and share targets into one sheet caused immediate hesitation. Users misread toggle pills as send actions and were unsure whether their raw prompt would be exposed, risking drop-off right before sending.</p>
+
+        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 2 &middot; Tabbed Sheet</h5>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_1.png?v=211" alt="Configured Exploration: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_2.png?v=211" alt="Configured Exploration: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_3.png?v=211" alt="Configured Exploration: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Adding tabs above the preview clarified state but added visual noise. The controls competed directly with the image, turning a quick viral share into what felt like a heavy editor.</p>
+
+        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 3 &middot; Pre-Share Sheet <span style="color: var(--accent);">(Chosen)</span></h5>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_1.png?v=211" alt="Extended Half Sheet: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_2.png?v=211" alt="Extended Half Sheet: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_3.png?v=211" alt="Extended Half Sheet: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">NATIVE SHARESHEET</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_4.png?v=211" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Splitting into two focused steps won decisively: a pre-share half sheet to toggle and edit the prompt, handing off to the native ShareKit sheet. Giving each step one clear job raised sender confidence to complete the share.</p>
+
+        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
+          <a href="https://ianyen.net/prototypes/prompt-sharing/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the live prototype</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; margin: 28px auto;">
+          <p class="case-caption">PROTOTYPE</p>
+          <div class="device-frame framer-reveal" style="max-width: 248px; margin-top: 10px;">
+            <video autoplay muted loop playsinline poster="assets/mocks/sk_extended_demo_poster.jpg?v=21">
+              <source src="assets/mocks/sk_extended_demo.mp4?v=21" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Going 0 to 1 while making decisions scale</h4>
+        <p class="case-body">To let growth teams ship 0-to-1 bets without fragmenting the codebase, I defined a three-tier scaling model with PM and engineering so experiments promote only after multi-app demand and metrics prove out:</p>
+
+        <div class="case-grid-3">
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Turnkey</h4>
+            <p class="principle-desc">Ship native ShareKit out of the box for fast growth wins (NotebookLM, Maps)</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Configured</h4>
+            <p class="principle-desc">Tested funnel variants within the shared layout and token model</p>
+          </div>
+          <div class="principle-card is-chosen-tier framer-reveal">
+            <h4 class="principle-title">Extended (Incubated)</h4>
+            <p class="principle-desc">0-to-1 growth experiments co-built on ShareKit infrastructure, tracked with conversion metrics before promotion</p>
+          </div>
+        </div>
+
+        <p class="case-body" style="margin-top: 24px;">Gemini later paused the launch over model-consistency and privacy trade-offs. Still, testing in code gave leadership a clear decision in days and established our incubation model for AI growth experiments.</p>
+      </div>
+    </section>
+
+    <!-- Section: Reflection -->
+    <section class="case-section alt-bg framer-reveal" id="learnings">
+      <div class="case-container">
+        <p class="case-eyebrow">REFLECTION</p>
+        <h2 class="case-h2">Growth Learnings</h2>
+
+        <h4 class="case-h4" style="margin-top: 20px;">Optimize the entire viral loop, not just the tap</h4>
+        <p class="case-body">Getting more people to tap Share is only half the loop. Pairing clear entry points with rich previews and reliable handoff confirmation was what drove both sender completion (+20% to +33% in Gemini) and recipient trust.</p>
+
+        <h4 class="case-h4">Prototype in code to settle growth debates fast</h4>
+        <p class="case-body">When teams disagreed on adding a pre-share edit step for Gemini Prompt Sharing, building three working prototypes settled the debate with real user evidence in days and closed the gap between design intent and engineering execution.</p>
+
+        <h4 class="case-h4">Pair 0-to-1 growth bets with scalable infrastructure</h4>
+        <p class="case-body">Turnkey native infrastructure let NotebookLM unlock 1.6M monthly sharers and Maps lift WhatsApp shares 16% without bespoke rebuilds, freeing design and engineering velocity for higher-risk 0-to-1 AI growth experiments.</p>
+      </div>
+    </section>
+    <!-- Next Case Study -->
+    <section class="next-case-banner framer-reveal">
+      <div class="next-case-inner">
+        <div>
+          <p class="next-case-eyebrow">NEXT CASE STUDY</p>
+          <h2 class="next-case-title">Agentic Contacts</h2>
+          <p class="next-case-subtitle">Google AI</p>
+        </div>
+        <a href="designing-agentic-contacts.html" class="btn btn-light">View Case Study</a>
+      </div>
+    </section>
+  </main>
+
+    <!-- Minimal Single-Line Footer -->
+  <footer class="clientele-footer" id="contact">
+    <div class="clientele-footer-credits">
+      <span>&copy; 2026 Ian Yen</span>
+      <span class="clientele-footer-dot" aria-hidden="true"></span>
+      <span>Created by <a href="index.html">Ian Yen</a></span>
+    </div>
+  </footer>
+
+
+  <script src="script.js?v=241"></script>
+</body>
+</html>

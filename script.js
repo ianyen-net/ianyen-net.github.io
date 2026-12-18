@@ -1042,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (e) {}
 
-    const PROTO_LINK_SELECTOR = 'a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]';
+    const PROTO_LINK_SELECTOR = 'a[href*="ianyen.net/prototypes/magic-cue"], a[href*="ianyen.net/prototypes/gemini-contacts-sync"], a[href*="ianyen.net/prototypes/instant-curation"], a[href*="ianyen.net/prototypes/prompt-sharing"], a[href*="ianyen.net/prototypes/splitti-theme-generator"], a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]';
 
     const syncCaseStudyPrototypeLinks = () => {
       document.querySelectorAll(PROTO_LINK_SELECTOR).forEach((link) => {
@@ -1128,7 +1128,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     // Homepage password gate for individual Interactive Prototype & protected live project links (excluding the Prototype Directory page itself)
     const homepageProtoLinks = Array.from(
-      document.querySelectorAll('a[data-password-gate], a.proto-launcher-item, a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]')
+      document.querySelectorAll('a[data-password-gate], a.proto-launcher-item, a[href*="ianyen.net/prototypes/magic-cue"], a[href*="ianyen.net/prototypes/gemini-contacts-sync"], a[href*="ianyen.net/prototypes/instant-curation"], a[href*="ianyen.net/prototypes/prompt-sharing"], a[href*="ianyen.net/prototypes/splitti-theme-generator"], a[href*="ianyen.net/magic-cue-contacts"], a[href*="ianyen.net/contacts-crud-remy"], a[href*="ianyen.net/instant-curation"], a[href*="ianyen.net/prompt-sharing"], a[href*="ianyen.net/splitti"]')
     );
     if (homepageProtoLinks.length) {
       let protoGate = document.getElementById('proto-password-gate');

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Platform Information Architecture for Contacts | Ian Yen</title>
+  <meta name="description" content="Cross-Platform Information Architecture for Contacts | Case Study by Ian Yen">
+  <meta property="og:title" content="Cross-Platform Information Architecture for Contacts | Ian Yen">
+  <meta property="og:description" content="Cross-Platform Information Architecture for Contacts | Case Study by Ian Yen">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ianyen.net/contacts-information-architecture.html">
+  <meta property="og:image" content="https://ianyen.net/assets/og-preview.png?v=233">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ianyen.net/assets/og-preview.png?v=233">
+  <meta name="thumbnail" content="https://ianyen.net/favicon-512.png?v=230">
+  <link rel="icon" href="favicon.png?v=230" type="image/png" sizes="64x64">
+  <link rel="icon" href="favicon-192.png?v=230" type="image/png" sizes="192x192">
+  <link rel="icon" href="favicon-512.png?v=230" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=230">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansFlex-Variable.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=282">
+  <style>
+    .exp-annot-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .exp-annot-text {
+      fill: #F1F5F9;
+      font-family: var(--font-sans, 'Google Sans Flex', Inter, -apple-system, sans-serif);
+      font-size: 34px;
+      font-weight: 500;
+    }
+    .exp-annot-circle {
+      fill: #525B6B;
+    }
+    .exp-annot-line {
+      stroke: #94A3B8;
+      stroke-width: 3;
+    }
+    .exp-annot-dot {
+      fill: #94A3B8;
+    }
+    body[data-theme="light"] .exp-annot-text {
+      fill: #1F2937;
+    }
+    body[data-theme="light"] .exp-annot-circle {
+      fill: #374151;
+    }
+    body[data-theme="light"] .exp-annot-line {
+      stroke: #4B5563;
+    }
+    body[data-theme="light"] .exp-annot-dot {
+      fill: #4B5563;
+    }
+  </style>
+  <link rel="stylesheet" href="foldfolio.css?v=325">
+</head>
+<body data-theme="light" id="top" class="case-study-body is-locked">
+  <script>if(sessionStorage.getItem('ian-case-auth')==='208984112481814036c6a8fb96017106d2c7ba8bf1b64c2ae5b44a5d7b283cec'){document.body.classList.remove('is-locked');}</script>
+    <!-- Ambient Film Grain / Noise Overlay -->
+  
+
+  <!-- Sticky Top Glass Dock -->
+  <header class="leo-nav-wrapper load-reveal" style="--load-delay: 0ms;">
+  <a href="index.html" class="fold-wordmark case-study-wordmark">YEN<sup>&reg;</sup></a>
+  <nav class="leo-nav" aria-label="Case Study Navigation">
+    <div class="leo-nav-highlight" aria-hidden="true"></div>
+    <span class="leo-nav-progress-bar" aria-hidden="true"></span>
+
+    <a href="index.html#work" class="leo-nav-link leo-nav-home-icon" data-nav-hover aria-label="Back to projects" title="Back to projects">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path></svg>
+    </a>
+
+    <span class="leo-nav-divider" aria-hidden="true"></span>
+
+    <a href="#problem" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Problem</span>
+        <span class="slot-text-clone" aria-hidden="true">Problem</span>
+      </span>
+    </a>
+
+    <a href="#hypotheses" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Hypotheses</span>
+        <span class="slot-text-clone" aria-hidden="true">Hypotheses</span>
+      </span>
+    </a>
+
+    <a href="#experiments" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Experiments</span>
+        <span class="slot-text-clone" aria-hidden="true">Experiments</span>
+      </span>
+    </a>
+
+    <a href="#designs" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Designs</span>
+        <span class="slot-text-clone" aria-hidden="true">Designs</span>
+      </span>
+    </a>
+
+    <a href="#learnings" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Learnings</span>
+        <span class="slot-text-clone" aria-hidden="true">Learnings</span>
+      </span>
+    </a>
+  </nav>
+
+  <!-- Top Right Sun/Moon Mode Toggle -->
+  <div class="top-right-controls">
+    <button type="button" class="theme-toggle-switch" data-theme-toggle aria-label="Toggle Light and Dark Mode" title="Toggle Light / Dark Mode">
+      <span class="theme-toggle-option is-sun" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </span>
+      <span class="theme-toggle-option is-moon" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </span>
+      <span class="theme-toggle-thumb" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+  <main class="case-main">
+    <!-- Case Study Hero & Metadata -->
+    <section class="case-hero load-reveal" style="--load-delay: 90ms;">
+      <div class="case-container">
+        <header class="case-hero-header">
+          <p class="case-eyebrow">GOOGLE &middot; 2024</p>
+          <h1 class="case-title">Cross-Platform Information Architecture for Contacts</h1>
+          <p class="case-subtitle">I redesigned the Contacts data entry flow across mobile, Wear OS, and desktop, balancing information density and usability without losing power.</p>
+        </header>
+
+        <!-- Hero Stage: Before & After Contacts Editor (Slide 146) -->
+        <div class="case-hero-stage is-editor-before-after framer-reveal">
+          <div class="editor-ba-card">
+            <span class="editor-ba-label">Before</span>
+            <div class="device-frame is-ba-phone">
+              <video autoplay muted loop playsinline poster="assets/mocks/ce_hero_before_poster.jpg?v=29">
+                <source src="assets/mocks/ce_hero_before.mp4?v=29" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="editor-ba-card is-after">
+            <span class="editor-ba-label">After</span>
+            <div class="device-frame is-ba-phone">
+              <video autoplay muted loop playsinline poster="assets/mocks/ce_hero_after_poster.jpg?v=29">
+                <source src="assets/mocks/ce_hero_after.mp4?v=29" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-meta-grid" style="margin-top: 36px;">
+          <div class="case-meta-item">
+            <span class="case-meta-label">MY ROLE</span>
+            <div class="case-meta-value">Lead product designer across Android, Wear OS, and desktop, working with PM, 8 engineers, and 1 UXR</div>
+          </div>
+          <div class="case-meta-item">
+            <span class="case-meta-label">TIMELINE</span>
+            <div class="case-meta-value">2024</div>
+          </div>
+          <div class="case-meta-item">
+            <span class="case-meta-label">PLATFORM</span>
+            <div class="case-meta-value">Android &middot; Wear OS &middot; Desktop</div>
+          </div>
+          <div class="case-meta-item">
+            <span class="case-meta-label">PRODUCT AREAS</span>
+            <div class="case-meta-value">Google Contacts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Core Challenge -->
+    <section class="case-section framer-reveal" id="problem">
+      <div class="case-container">
+        <p class="case-eyebrow">CORE CHALLENGE</p>
+        <h2 class="case-h2">A Product Designed For Completeness</h2>
+        <h3 class="case-h3-italic">But Is Rarely Complete</h3>
+        <p class="case-body">The effectiveness of Google's connected experiences (Maps, Calendar, Assistant) depends entirely on the richness of contact data stored by users. Without an address, Maps can't surface a contact's location. Without a birthday, Calendar can't trigger a reminder. Contacts is the backbone of many features across Google.</p>
+        <p class="case-body">The gap between what Contacts was designed to do and what users actually did with it had become a strategic problem for the product. Improving contact data quality required understanding and removing the barriers to editing.</p>
+
+        <div class="frameless-mock is-expectation-reality framer-reveal" style="margin: 36px 0 32px;">
+          <div class="exp-reality-label-row" style="position: relative; height: 28px; margin-bottom: 10px;">
+            <span class="case-caption" style="position: absolute; left: 37.4%; transform: translateX(-50%); margin: 0;">EXPECTATION</span>
+            <span class="case-caption" style="position: absolute; left: 88.2%; transform: translateX(-50%); margin: 0;">REALITY</span>
+          </div>
+          <div style="position: relative; width: 100%; display: block;">
+            <img src="assets/mocks/ce_expectation_1.png?v=33" alt="Contacts Completeness: Expectation vs Reality" loading="lazy" style="display: block; width: 100%;">
+            <svg viewBox="0 0 2095 1057" aria-hidden="true" class="exp-annot-svg">
+              <!-- Annotation 1: Illustration -->
+              <text x="242" y="277" text-anchor="end" class="exp-annot-text">Illustration</text>
+              <circle cx="312" cy="266" r="40" class="exp-annot-circle"/>
+              <g transform="translate(292, 247)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 10h4l3-4h16l3 4h4a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+                <circle cx="20" cy="22" r="6.5"/>
+              </g>
+              <line x1="382" y1="260" x2="582" y2="260" class="exp-annot-line"/>
+              <circle cx="582" cy="260" r="7.5" class="exp-annot-dot"/>
+
+              <!-- Annotation 2: Birthday reminder -->
+              <text x="284" y="615" text-anchor="end" class="exp-annot-text">Birthday reminder</text>
+              <circle cx="354" cy="604" r="40" class="exp-annot-circle"/>
+              <g transform="translate(335, 583)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 4c1.4 1.6 1.4 3.4 0 5-1.4-1.6-1.4-3.4 0-5z"/>
+                <line x1="19" y1="9" x2="19" y2="15"/>
+                <rect x="4" y="15" width="30" height="20" rx="4"/>
+                <path d="M4 24c3.5 0 3.5 3 7.5 3s4-3 7.5-3 4 3 7.5 3 4-3 7.5-3"/>
+              </g>
+              <line x1="409" y1="624" x2="592" y2="624" class="exp-annot-line"/>
+              <circle cx="592" cy="624" r="7.5" class="exp-annot-dot"/>
+
+              <!-- Annotation 3: Local weather -->
+              <text x="284" y="778" text-anchor="end" class="exp-annot-text">Local weather</text>
+              <circle cx="354" cy="767" r="40" class="exp-annot-circle"/>
+              <g transform="translate(334, 747)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 35s-11-9.6-11-18a11 11 0 1 1 22 0c0 8.4-11 18-11 18z"/>
+                <circle cx="20" cy="17" r="4"/>
+              </g>
+              <line x1="409" y1="753" x2="681" y2="753" class="exp-annot-line"/>
+              <circle cx="681" cy="753" r="7.5" class="exp-annot-dot"/>
+
+              <!-- Annotation 4: Email -->
+              <line x1="962" y1="529" x2="1114" y2="529" class="exp-annot-line"/>
+              <circle cx="962" cy="529" r="7.5" class="exp-annot-dot"/>
+              <circle cx="1171" cy="515" r="40" class="exp-annot-circle"/>
+              <g transform="translate(1151, 497)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="34" height="24" rx="4"/>
+                <path d="M4 9l16 11 16-11"/>
+              </g>
+              <text x="1244" y="526" text-anchor="start" class="exp-annot-text">Email</text>
+
+              <!-- Annotation 5: Video call -->
+              <circle cx="1171" cy="624" r="40" class="exp-annot-circle"/>
+              <g transform="translate(1151, 606)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="23" height="22" rx="4"/>
+                <path d="M26 14l11-6v20l-11-6z"/>
+              </g>
+              <text x="1244" y="635" text-anchor="start" class="exp-annot-text">Video call</text>
+            </svg>
+          </div>
+        </div>
+        <div class="frameless-mock is-expectation-reality framer-reveal" style="margin: 36px 0 32px;">
+          <div class="exp-reality-label-row" style="position: relative; height: 28px; margin-bottom: 10px;">
+            <span class="case-caption" style="position: absolute; left: 37.4%; transform: translateX(-50%); margin: 0;">EXPECTATION</span>
+            <span class="case-caption" style="position: absolute; left: 88.2%; transform: translateX(-50%); margin: 0;">REALITY</span>
+          </div>
+          <div style="position: relative; width: 100%; display: block;">
+            <img src="assets/mocks/ce_expectation_2.png?v=32" alt="Android Homepage Widgets: Expectation vs Reality" loading="lazy" style="display: block; width: 100%;">
+            <svg viewBox="0 0 2095 1057" aria-hidden="true" class="exp-annot-svg">
+              <!-- Annotation 1: Photo -->
+              <text x="256" y="564" text-anchor="end" class="exp-annot-text">Photo</text>
+              <circle cx="326" cy="554" r="40" class="exp-annot-circle"/>
+              <g transform="translate(306, 535)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 10h4l3-4h16l3 4h4a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+                <circle cx="20" cy="22" r="6.5"/>
+              </g>
+              <line x1="396" y1="554" x2="778" y2="554" class="exp-annot-line"/>
+              <circle cx="778" cy="554" r="7.5" class="exp-annot-dot"/>
+
+              <!-- Annotation 2: Birthday -->
+              <text x="256" y="684" text-anchor="end" class="exp-annot-text">Birthday</text>
+              <circle cx="326" cy="674" r="40" class="exp-annot-circle"/>
+              <g transform="translate(307, 653)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 4c1.4 1.6 1.4 3.4 0 5-1.4-1.6-1.4-3.4 0-5z"/>
+                <line x1="19" y1="9" x2="19" y2="15"/>
+                <rect x="4" y="15" width="30" height="20" rx="4"/>
+                <path d="M4 24c3.5 0 3.5 3 7.5 3s4-3 7.5-3 4 3 7.5 3 4-3 7.5-3"/>
+              </g>
+              <line x1="396" y1="674" x2="792" y2="674" class="exp-annot-line"/>
+              <circle cx="792" cy="674" r="7.5" class="exp-annot-dot"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="case-body">To close this gap, I led the "Rich Info" redesign, overhauling the Contacts Editor across Android, Wear OS, and desktop from a dense form into a streamlined, progressive editing flow.</p>
+      </div>
+    </section>
+
+    <!-- Section: XFN Workshop Output -->
+    <section class="case-section alt-bg framer-reveal" id="hypotheses">
+      <div class="case-container">
+        <p class="case-eyebrow">XFN WORKSHOP OUTPUT</p>
+        <h2 class="case-h2">Three Hypotheses</h2>
+        <h3 class="case-h3-italic">Only Two Worth Pursuing</h3>
+        <p class="case-body">Through an empathy exercise with Product, Engineering, and Design, we synthesized friction moments into three core hypotheses.</p>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">01</div>
+            <span class="feature-tag">HYPOTHESIS 1 &middot; USABILITY</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Feels Like a Tax Form</h4>
+            <p class="case-body">The current editing experience was cluttered and high-friction, with too many fields presented upfront.</p>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 195px;">
+              <img src="assets/mocks/ce_hyp_1.png?v=3" alt="Hypothesis 1" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">02</div>
+            <span class="feature-tag">HYPOTHESIS 2 &middot; MOTIVATION</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Users Don't See the Benefit</h4>
+            <p class="case-body">Users didn't clearly understand why entering contact information was worthwhile. For example, most users didn't know that adding an address enables searching for that contact's place directly in Google Maps.</p>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 195px;">
+              <img src="assets/mocks/ce_hyp_2.png?v=3" alt="Hypothesis 2" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal" style="grid-template-columns: 1fr;">
+          <div>
+            <div class="feature-num">03</div>
+            <span class="feature-tag">HYPOTHESIS 3 &middot; DATA</span>
+            <h4 class="case-h4" style="margin-top: 8px;">Users Are Missing Critical Details</h4>
+            <p class="case-body">This was disproven as an existing survey showed 86% of participants were comfortable sharing info about their contacts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: The Conflict -->
+    <section class="case-section framer-reveal">
+      <div class="case-container">
+        <p class="case-eyebrow">THE CONFLICT</p>
+        <h2 class="case-h2">My PM and I Disagreed</h2>
+        <h3 class="case-h3-italic">On The Root Cause</h3>
+        <p class="case-body">My PM and I initially disagreed on which hypothesis mattered most. Product believed users didn't see the value of adding more details, while I believed the form itself created too much friction.</p>
+
+        <div class="hmw-comparison">
+          <div class="hmw-box">
+            <p class="case-eyebrow">PM'S VIEW</p>
+            <h4 class="case-h4" style="margin-top: 8px;">"LET'S SHIP IT AND GET REAL WORLD DATA"</h4>
+            <p class="case-body">The core problem was lack of value proposition. Users simply didn't understand why adding more contact information was useful. Show them the benefits, and they'll act.</p>
+          </div>
+          <div class="hmw-box revised">
+            <p class="case-eyebrow">MY VIEW</p>
+            <h4 class="case-h4" style="margin-top: 8px;">"WE SHOULDN'T SHIP A HYPOTHESIS WITHOUT VALIDATION"</h4>
+            <p class="case-body">Informed by early usability reviews, the core problem was the editing experience itself. It felt overwhelming and high-friction (like a tax form, not a tool).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Validation Plan -->
+    <section class="case-section alt-bg framer-reveal" id="experiments">
+      <div class="case-container">
+        <p class="case-eyebrow">VALIDATION PLAN</p>
+        <h2 class="case-h2">From Conflicting Priorities</h2>
+        <h3 class="case-h3-italic">To a Shared Validation Plan</h3>
+        <p class="case-body">To move forward without stalling either workstream, we agreed on a two-track validation plan: run a lightweight A/B experiment on value props while conducting qualitative usability research in parallel.</p>
+
+        <div class="feature-row framer-reveal" style="margin-top: 44px;">
+          <div>
+            <p class="case-eyebrow">A / B TESTING RESULTS</p>
+            <h3 class="case-h4" style="margin-top: 8px;">Users Added Less Info With Value Props Added</h3>
+            <p class="case-body">The A/B test produced a counterintuitive result. When we clarified the benefits of saving contact details, users actually added less information (15-40% less). The experiment that was meant to validate the value prop hypothesis instead disproved it and made the usability case undeniable.</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="metric-value" style="font-size: 84px; color: #C38EB4; line-height: 1; margin-bottom: 0;">↓40%</div>
+          </div>
+        </div>
+
+        <div class="case-grid-2" style="max-width: 860px; margin: 24px auto;">
+          <div>
+            <p class="case-caption">CONTROL</p>
+            <div class="case-figure framer-reveal">
+              <img src="https://static.wixstatic.com/media/e3505c_c1ff712b889f4d64a6238b7de3740d4e~mv2.png" alt="Control" loading="lazy">
+            </div>
+          </div>
+          <div>
+            <p class="case-caption is-accent">EXPERIMENT</p>
+            <div class="case-figure framer-reveal">
+              <img src="https://static.wixstatic.com/media/e3505c_172edc14ba664337b4fcbff76c262459~mv2.png" alt="Experiment" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal" style="margin-top: 48px;">
+          <div>
+            <p class="case-eyebrow">TASK FLOW OBSERVATION</p>
+            <h3 class="case-h4" style="margin-top: 8px;">Users spent half of their total task time inside the editor alone.</h3>
+            <p class="case-body">In our usability study, participants were asked to save contact information from scratch. We found that nearly half of all task time was spent in the editor, not navigating to it or locating a contact, but inside the editing experience itself. The editor wasn't just a friction point. It was the friction.</p>
+          </div>
+          <div style="text-align: center;">
+            <div class="metric-value" style="font-size: 92px; line-height: 1; margin-bottom: 0;">50%</div>
+          </div>
+        </div>
+
+        <div class="case-figure framer-reveal" style="background: transparent; box-shadow: none; padding: 0;">
+          <img src="assets/mocks/ce_task_flow_clean.png?v=1" alt="7-step Contacts editing task flow showing Steps 4 to 6 inside the editor" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 0;">
+        </div>
+
+        <!-- Contacts Editing Friction Sankey Funnel (Matches ShareKit Sankey System) -->
+        <div class="sk-sankey-card framer-reveal" id="ce-friction-funnel" style="margin-top: 28px;">
+          <div class="sk-sankey-top">
+            <h4 class="sk-sankey-title">Contacts Editing Friction Funnel</h4>
+            <span class="sk-sankey-subtitle">USABILITY STUDY &middot; 50% OF TOTAL TASK TIME SPENT INSIDE EDITOR</span>
+          </div>
+          <div class="sk-sankey-scroll">
+            <svg class="sk-sankey-svg" viewBox="0 0 1040 460" role="img" aria-label="Sankey friction funnel of the Contacts editing journey showing 46% drop-off inside the dense editor form where users spent 50% of total task time">
+              <!-- Stage Column Headers -->
+              <text x="24" y="24" class="sk-sankey-stage-hdr" text-anchor="start">STAGE 1: TASK ENTRY</text>
+              <text x="333" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 2: NAVIGATION (1&ndash;3)</text>
+              <text x="633" y="24" class="sk-sankey-stage-hdr" text-anchor="middle">STAGE 3: INSIDE EDITOR (4&ndash;6)</text>
+              <text x="1016" y="24" class="sk-sankey-stage-hdr" text-anchor="end">STAGE 4: OUTCOME (7)</text>
+              <line x1="24" y1="40" x2="1016" y2="40" class="sk-sankey-divider"/>
+
+              <!-- Ribbons -->
+              <g class="sk-sankey-ribbons">
+                <!-- Stage 1 -> Stage 2 -->
+                <!-- Entry (68..350) [82%] -> Reached Editor (64..346) -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="reached" fill="#6366F1" fill-opacity="0.30"
+                  d="M 38 68 C 182 68, 182 64, 326 64 L 326 346 C 182 346, 182 350, 38 350 Z"/>
+                <!-- Entry (350..412) [18%] -> Nav Drop-Off (364..426) -->
+                <path class="sk-sankey-ribbon" data-from="entry" data-to="navdrop" fill="#F59E0B" fill-opacity="0.24"
+                  d="M 38 350 C 182 350, 182 364, 326 364 L 326 426 C 182 426, 182 412, 38 412 Z"/>
+
+                <!-- Stage 2 -> Stage 3 -->
+                <!-- Reached Editor (64..188) [36%] -> Found Target Field (64..188) -->
+                <path class="sk-sankey-ribbon" data-from="reached" data-to="found" fill="#14B8A6" fill-opacity="0.32"
+                  d="M 340 64 C 483 64, 483 64, 626 64 L 626 188 C 483 188, 483 188, 340 188 Z"/>
+                <!-- Reached Editor (188..346) [46%] -> Editor Friction Drop (206..364) -->
+                <path class="sk-sankey-ribbon" data-from="reached" data-to="friction" fill="#F43F5E" fill-opacity="0.36"
+                  d="M 340 188 C 483 188, 483 206, 626 206 L 626 364 C 483 364, 483 346, 340 346 Z"/>
+                <!-- Nav Drop-Off (364..426) [18%] -> Exited Early (382..444) -->
+                <path class="sk-sankey-ribbon" data-from="navdrop" data-to="early" fill="#F59E0B" fill-opacity="0.22"
+                  d="M 340 364 C 483 364, 483 382, 626 382 L 626 444 C 483 444, 483 426, 340 426 Z"/>
+
+                <!-- Stage 3 -> Stage 4 -->
+                <!-- Found Field (64..164) [29%] -> Saved Rich Detail (64..164) -->
+                <path class="sk-sankey-ribbon" data-from="found" data-to="saved" fill="#10B981" fill-opacity="0.48"
+                  d="M 640 64 C 821 64, 821 64, 1002 64 L 1002 164 C 821 164, 821 164, 640 164 Z"/>
+                <!-- Found Field (164..188) [7%] -> Discarded / Incomplete (182..206) -->
+                <path class="sk-sankey-ribbon" data-from="found" data-to="discarded" fill="#8B5CF6" fill-opacity="0.34"
+                  d="M 640 164 C 821 164, 821 182, 1002 182 L 1002 206 C 821 206, 821 188, 640 188 Z"/>
+                <!-- Editor Friction Drop (206..364) [46%] -> Did Not Save (224..382) -->
+                <path class="sk-sankey-ribbon" data-from="friction" data-to="nosave" fill="#F43F5E" fill-opacity="0.32"
+                  d="M 640 206 C 821 206, 821 224, 1002 224 L 1002 382 C 821 382, 821 364, 640 364 Z"/>
+                <!-- Exited Early (382..444) [18%] -> Did Not Save (382..444) -->
+                <path class="sk-sankey-ribbon" data-from="early" data-to="nosave" fill="#F59E0B" fill-opacity="0.22"
+                  d="M 640 382 C 821 382, 821 382, 1002 382 L 1002 444 C 821 444, 821 444, 640 444 Z"/>
+              </g>
+
+              <!-- Nodes & Labels -->
+              <!-- Stage 1 -->
+              <g class="sk-sankey-node" data-node="entry">
+                <rect x="24" y="68" width="14" height="344" rx="5" fill="#2563EB"/>
+                <text x="48" y="236" class="sk-sankey-lbl-main" text-anchor="start">Intent to Save Detail</text>
+                <text x="48" y="253" class="sk-sankey-lbl-sub" text-anchor="start">100% of tasks</text>
+              </g>
+
+              <!-- Stage 2 -->
+              <g class="sk-sankey-node" data-node="reached">
+                <rect x="326" y="64" width="14" height="282" rx="5" fill="#6366F1"/>
+                <text x="350" y="201" class="sk-sankey-lbl-main" text-anchor="start">Reached Editor</text>
+                <text x="350" y="218" class="sk-sankey-lbl-sub" text-anchor="start">82% (fast nav)</text>
+              </g>
+              <g class="sk-sankey-node" data-node="navdrop">
+                <rect x="326" y="364" width="14" height="62" rx="5" fill="#F59E0B"/>
+                <text x="350" y="391" class="sk-sankey-lbl-main" text-anchor="start">Nav Drop-Off</text>
+                <text x="350" y="408" class="sk-sankey-lbl-sub" text-anchor="start">18%</text>
+              </g>
+
+              <!-- Stage 3 -->
+              <g class="sk-sankey-node" data-node="found">
+                <rect x="626" y="64" width="14" height="124" rx="5" fill="#14B8A6"/>
+                <text x="650" y="122" class="sk-sankey-lbl-main" text-anchor="start">Found Target Field</text>
+                <text x="650" y="139" class="sk-sankey-lbl-sub" text-anchor="start">36%</text>
+              </g>
+              <g class="sk-sankey-node" data-node="friction">
+                <rect x="626" y="206" width="14" height="158" rx="5" fill="#F43F5E"/>
+                <rect x="650" y="252" width="186" height="18" rx="9" fill="#F43F5E" fill-opacity="0.16"/>
+                <text x="743" y="264.2" class="sk-sankey-badge-txt" fill="#F43F5E" text-anchor="middle">MOST FRICTION &middot; 50% TIME</text>
+                <text x="650" y="288" class="sk-sankey-lbl-main" text-anchor="start">Scroll &amp; Field Hunt Drop</text>
+                <text x="650" y="305" class="sk-sankey-lbl-sub" text-anchor="start">46% stalled in dense form</text>
+              </g>
+              <g class="sk-sankey-node" data-node="early">
+                <rect x="626" y="382" width="14" height="62" rx="5" fill="#F59E0B"/>
+                <text x="650" y="409" class="sk-sankey-lbl-main" text-anchor="start">Exited Early</text>
+                <text x="650" y="426" class="sk-sankey-lbl-sub" text-anchor="start">18%</text>
+              </g>
+
+              <!-- Stage 4 -->
+              <g class="sk-sankey-node" data-node="saved">
+                <rect x="1002" y="64" width="14" height="100" rx="5" fill="#10B981"/>
+                <text x="992" y="110" class="sk-sankey-lbl-main" text-anchor="end">Saved Rich Detail</text>
+                <text x="992" y="127" class="sk-sankey-lbl-sub" text-anchor="end">29%</text>
+              </g>
+              <g class="sk-sankey-node" data-node="discarded">
+                <rect x="1002" y="182" width="14" height="24" rx="5" fill="#8B5CF6"/>
+                <text x="992" y="191" class="sk-sankey-lbl-main" text-anchor="end">Discarded / Partial</text>
+                <text x="992" y="206" class="sk-sankey-lbl-sub" text-anchor="end">7%</text>
+              </g>
+              <g class="sk-sankey-node" data-node="nosave">
+                <rect x="1002" y="224" width="14" height="220" rx="5" fill="#F43F5E"/>
+                <text x="992" y="330" class="sk-sankey-lbl-main" text-anchor="end">Did Not Save</text>
+                <text x="992" y="347" class="sk-sankey-lbl-sub" text-anchor="end">64% total drop-off</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <script>
+        (function() {
+          const card = document.getElementById('ce-friction-funnel');
+          if (!card) return;
+          const svg = card.querySelector('.sk-sankey-svg');
+          const nodes = card.querySelectorAll('.sk-sankey-node');
+          const ribbons = card.querySelectorAll('.sk-sankey-ribbon');
+          const reset = () => {
+            svg.classList.remove('is-hovering');
+            nodes.forEach(n => n.classList.remove('is-lit'));
+            ribbons.forEach(r => r.classList.remove('is-lit'));
+          };
+          nodes.forEach(node => {
+            node.addEventListener('mouseenter', () => {
+              const id = node.dataset.node;
+              svg.classList.add('is-hovering');
+              const litNodes = new Set([id]);
+              ribbons.forEach(r => {
+                if (r.dataset.from === id || r.dataset.to === id) {
+                  r.classList.add('is-lit');
+                  litNodes.add(r.dataset.from);
+                  litNodes.add(r.dataset.to);
+                } else { r.classList.remove('is-lit'); }
+              });
+              nodes.forEach(n => n.classList.toggle('is-lit', litNodes.has(n.dataset.node)));
+            });
+            node.addEventListener('mouseleave', reset);
+          });
+          ribbons.forEach(r => {
+            r.addEventListener('mouseenter', () => {
+              svg.classList.add('is-hovering');
+              ribbons.forEach(rb => rb.classList.toggle('is-lit', rb === r));
+              nodes.forEach(n => n.classList.toggle('is-lit', n.dataset.node === r.dataset.from || n.dataset.node === r.dataset.to));
+            });
+            r.addEventListener('mouseleave', reset);
+          });
+        })();
+        </script>
+      </div>
+    </section>
+
+    <!-- Section: Design Explorations -->
+    <section class="case-section framer-reveal" id="designs">
+      <div class="case-container">
+        <p class="case-eyebrow">DESIGN EXPLORATIONS</p>
+        <h2 class="case-h2">Balancing Completeness With Usability</h2>
+        <p class="case-body" style="margin-top: 16px;">I explored 4 approaches to field layout and progressive disclosure, each handling the trade-offs differently. Through testing and team discussion, one direction stood out: show less upfront, surface more on demand.</p>
+
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 1</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ce_exp_a.png?v=3" alt="Exploration 1" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 2</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ce_exp_b.png?v=2" alt="Exploration 2" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col is-rejected-option">
+            <p class="case-caption">EXPLORATION 3</p>
+            <div class="device-frame">
+              <img src="assets/mocks/ce_exp_c.png?v=2" alt="Exploration 3" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">EXPLORATION 4 &middot; CHOSEN</p>
+            <div class="device-frame" style="background: #F3F3F3;">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/mocks/ce_hero_after_poster.jpg?v=29" style="object-fit: contain; background: #F3F3F3;">
+                <source src="assets/mocks/ce_hero_after.mp4?v=29" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <p class="case-body" style="font-size: 13px; color: var(--text-secondary);">*More design explorations were done in the actual process, these are only snippets</p>
+      </div>
+    </section>
+
+    <!-- Section: Final Design -->
+    <section class="case-section framer-reveal">
+      <div class="case-container">
+        <p class="case-eyebrow">FINAL DESIGN</p>
+        <h2 class="case-h2">Designing a Less Is More</h2>
+        <h3 class="case-h3-italic">Contact Editor</h3>
+        <p class="case-body">From that winning direction, we shipped three core changes that reshaped the editing experience:</p>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">01</div>
+            <h4 class="case-h4" style="margin-top: 8px;">Progressive Field Creation: fields appear only when chosen</h4>
+            <p class="case-body">We replaced the long list of empty input fields with action-based entry points: Add phone, Add email, Add address. Fields only appear when users explicitly choose to add them. This eliminated the overwhelming "tax form" feeling while keeping all data types fully accessible.</p>
+            <span class="feature-tag">9 → 4 visible fields on open</span>
+
+            <div class="feature-num" style="margin-top: 32px;">02</div>
+            <h4 class="case-h4" style="margin-top: 8px;">Data-driven deprecation: usage data determined what to cut</h4>
+            <p class="case-body">Using product usage data, we reorganized the editor around the fields people actually used. Common fields surfaced first, while fields with less than 0.01% daily usage were deprecated. Deciding what to cut mattered as much as deciding what to add, and required close cross-functional alignment.</p>
+            <span class="feature-tag">Deprecated fields &lt;0.01% daily usage</span>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 215px;">
+              <img src="https://static.wixstatic.com/media/e3505c_cea391ff03db418ea44a3897022e73c5~mv2.gif" alt="Progressive Field Creation GIF" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row framer-reveal">
+          <div>
+            <div class="feature-num">03</div>
+            <h4 class="case-h4" style="margin-top: 8px;">Progressive disclosure: secondary fields on user demand only</h4>
+            <p class="case-body">The previous design automatically revealed secondary fields (additional phone labels, secondary email rows) during editing. This created complexity users hadn't asked for. The new design surfaces additional fields only when the user explicitly requests them, keeping the active state focused and predictable.</p>
+            <span class="feature-tag">+29-37% increase in usability ratings post-launch</span>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <div class="device-frame framer-reveal" style="max-width: 215px;">
+              <img src="https://static.wixstatic.com/media/e3505c_9f253987567a4d92bcc1df433d4c13d9~mv2.gif" alt="Progressive Disclosure GIF" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Design System -->
+    <section class="case-section alt-bg framer-reveal">
+      <div class="case-container">
+        <p class="case-eyebrow">DESIGN SYSTEM</p>
+        <h2 class="case-h2">Built for Contacts</h2>
+        <h3 class="case-h3-italic">Designed to Scale</h3>
+        <p class="case-body">Rather than designing one-off components, I structured the system as modular building blocks for different contact data types, so it could also contribute back to Google's central design system.</p>
+        <p class="case-body">What made it adoptable: scalable component properties defined upfront, consistent stateful behaviors across data types, and shared variants across platform surfaces instead of separate components per platform.</p>
+
+        <div class="case-figure framer-reveal">
+          <img src="https://static.wixstatic.com/media/e3505c_93eb778a511d4bbd8f759a2cd6c2f9bd~mv2.png" alt="Editor Design System" loading="lazy">
+        </div>
+        <div class="case-figure framer-reveal">
+          <img src="https://static.wixstatic.com/media/e3505c_3d4518fbb21544fdae8093074c7f2419~mv2.png" alt="Component System" loading="lazy">
+        </div>
+
+        <p class="case-body">Google Wallet and Magic Cue later adopted the component system for their own editing flows, adapting it to new data types without redesigning from scratch.</p>
+      </div>
+    </section>
+
+    <!-- Section: Final Product Visuals -->
+    <section class="case-section framer-reveal">
+      <div class="case-container">
+        <p class="case-eyebrow">FINAL PRODUCT &middot; ANDROID</p>
+        <div class="final-product-stage is-android framer-reveal">
+          <div class="mock-grid-2">
+            <div class="mock-col">
+              <p class="case-caption">BEFORE</p>
+              <div class="device-frame">
+                <video autoplay muted loop playsinline poster="assets/mocks/ce_hero_before_poster.jpg?v=29">
+                  <source src="assets/mocks/ce_hero_before.mp4?v=29" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="mock-col">
+              <p class="case-caption is-after-caption">AFTER</p>
+              <div class="device-frame">
+                <video autoplay muted loop playsinline poster="assets/mocks/ce_hero_after_poster.jpg?v=29">
+                  <source src="assets/mocks/ce_hero_after.mp4?v=29" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="case-eyebrow" style="margin-top: 48px;">DESKTOP</p>
+        <div class="case-figure final-product-stage is-desktop framer-reveal">
+          <img src="assets/mocks/ce_final_desktop.png?v=30" alt="Desktop Final Product" loading="lazy">
+        </div>
+
+        <p class="case-eyebrow" style="margin-top: 48px;">WEAR OS</p>
+        <div class="case-figure final-product-stage is-wear framer-reveal">
+          <img src="assets/mocks/ce_final_wear.png?v=30" alt="Wear OS Final Product" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Cross-Platform Launches & Impact -->
+    <section class="case-section framer-reveal" id="impact">
+      <div class="case-container">
+        <p class="case-eyebrow">CROSS-PLATFORM LAUNCHES</p>
+        <h2 class="case-h2">The Numbers Validated</h2>
+        <h3 class="case-h3-italic">The Usability-First Bet</h3>
+        <p class="case-body">Following the cross-platform launch across Android Mobile, Wear OS, and desktop web, the product metrics confirmed what the usability research had predicted: reducing friction directly increased engagement with contact data.</p>
+
+        <div class="principle-card framer-reveal" style="margin: 32px 0;">
+          <p class="case-eyebrow">POST LAUNCH SURVEY</p>
+          <h4 class="principle-title" style="font-size: 28px; margin-bottom: 16px;">Users found the new editor meaningfully easier</h4>
+          <div class="case-grid-3">
+            <div>
+              <div class="metric-value">24%</div>
+              <div class="metric-label">"much easier to use"</div>
+            </div>
+            <div>
+              <div class="metric-value">37%</div>
+              <div class="metric-label">"slightly easier to use"</div>
+            </div>
+            <div>
+              <div class="metric-value">29%</div>
+              <div class="metric-label">"about the same"</div>
+            </div>
+          </div>
+          <p class="case-body" style="margin-top: 20px; margin-bottom: 0;"><strong>61% of users</strong> said the new Editor was easier to use, either "much easier" or "slightly easier".</p>
+        </div>
+
+        <div class="metrics-block" style="margin-top: 32px;">
+          <p class="case-eyebrow">METRICS</p>
+          <div class="metrics-grid">
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+28%</div>
+              <div class="metric-label">Addresses added on web</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+36%</div>
+              <div class="metric-label">Notes added by users</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+27%</div>
+              <div class="metric-label">Contact groups created</div>
+            </div>
+            <div class="metric-card framer-reveal">
+              <div class="metric-value">+37%</div>
+              <div class="metric-label">Increase in usability ratings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Reflection & Press -->
+    <section class="case-section alt-bg framer-reveal" id="learnings">
+      <div class="case-container">
+        <p class="case-eyebrow">REFLECTION</p>
+        <h2 class="case-h2">Learnings</h2>
+
+        <h4 class="case-h4" style="margin-top: 20px;">Friction beats motivation every time</h4>
+        <p class="case-body">The A/B test proved that communicating value cannot overcome a high-friction interface. When ease and comprehension compete, ease wins. Every added step needs a strong justification.</p>
+
+        <h4 class="case-h4">The PM disagreement made the work better</h4>
+        <p class="case-body">Instead of deferring to the PM's hypothesis or pushing mine unilaterally, our two-track plan let the data decide and built shared ownership of the final direction.</p>
+
+        <h4 class="case-h4">Designing for adoptability compounds impact</h4>
+        <p class="case-body">Investing in a modular, scalable component architecture meant our editor patterns were later adopted by Google Wallet and Magic Cue. Designing for future adopters isn't scope creep; it's leverage.</p>
+
+        <h4 class="case-h4">Removal is design too</h4>
+        <p class="case-body">Deprecating fields with sub-0.01% daily usage was as impactful as the new patterns we introduced. Knowing what to cut, backed by data, is core to simplifying complex workflows.</p>
+
+        <p class="case-eyebrow" style="margin-top: 64px;">RECOGNITION & PRESS</p>
+        <h2 class="case-h2">Praises from the Media</h2>
+        <div class="case-figure framer-reveal">
+          <img src="https://static.wixstatic.com/media/e3505c_a2cb3ca6a548487a8dabc1183da56977~mv2.png" alt="Media Recognition" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Next Case Study -->
+    <section class="next-case-banner framer-reveal">
+      <div class="next-case-inner">
+        <div>
+          <p class="next-case-eyebrow">NEXT CASE STUDY</p>
+          <h2 class="next-case-title">Philips</h2>
+          <p class="next-case-subtitle">Sonicare App Relaunch</p>
+        </div>
+        <a href="philips-sonicare-connected-app.html" class="btn btn-light">View Case Study</a>
+      </div>
+    </section>
+  </main>
+
+    <!-- Minimal Single-Line Footer -->
+  <footer class="clientele-footer" id="contact">
+    <div class="clientele-footer-credits">
+      <span>&copy; 2026 Ian Yen</span>
+      <span class="clientele-footer-dot" aria-hidden="true"></span>
+      <span>Created by <a href="index.html">Ian Yen</a></span>
+    </div>
+  </footer>
+
+
+  <script src="script.js?v=241"></script>
+</body>
+</html>
