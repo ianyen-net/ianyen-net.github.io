@@ -63,17 +63,17 @@
       </span>
     </a>
 
-    <a href="#adoption" class="leo-nav-link" data-nav-hover>
-      <span class="slot-text-wrap">
-        <span class="slot-text-primary">Impact</span>
-        <span class="slot-text-clone" aria-hidden="true">Impact</span>
-      </span>
-    </a>
-
     <a href="#tier" class="leo-nav-link" data-nav-hover>
       <span class="slot-text-wrap">
         <span class="slot-text-primary">0-to-1</span>
         <span class="slot-text-clone" aria-hidden="true">0-to-1</span>
+      </span>
+    </a>
+
+    <a href="#adoption" class="leo-nav-link" data-nav-hover>
+      <span class="slot-text-wrap">
+        <span class="slot-text-primary">Impact</span>
+        <span class="slot-text-clone" aria-hidden="true">Impact</span>
       </span>
     </a>
 
@@ -570,15 +570,152 @@
       </div>
     </section>
 
+    <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
+    <section class="case-section alt-bg framer-reveal" id="tier">
+      <div class="case-container">
+        <p class="case-eyebrow">0-TO-1 EXPLORATION</p>
+        <h2 class="case-h2">Gemini Prompt Sharing</h2>
+        <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
+        <p class="case-body">With the core ShareKit system defined, our first major stress test came from Gemini: a 0-to-1 World Cup remix loop that shared a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it tested how far the system could flex for custom growth bets.</p>
+        <p class="case-body">That introduced a clear trade-off: prompts drove recipient activation, but senders needed a way to edit out personal details first. Static mocks couldn't tell us whether an edit step would hurt completion or raise trust.</p>
+
+        <div class="mock-grid-2 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_prompt_1_curr.png?v=211" alt="Currently Supported Image Only Share" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption is-accent">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_prompt_2_want.png?v=211" alt="Gemini Prompt Sharing Image + Prompt" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Testing three conversion paths with interactive prototypes</h4>
+        <p class="case-body">Gemini's PM wanted a custom modal from day one. Instead of debating, I built interactive prototypes for three funnel paths and tested comprehension, confidence, and friction with users.</p>
+
+        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 1 &middot; Single Sheet</h5>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_1.png?v=211" alt="Turnkey Exploration: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_2.png?v=211" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_turnkey_3.png?v=211" alt="Turnkey Exploration: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Packing the image preview, prompt toggle, edit control, and share targets into one sheet caused immediate hesitation. Users misread toggle pills as send actions and were unsure whether their raw prompt would be exposed, risking drop-off right before sending.</p>
+
+        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 2 &middot; Tabbed Sheet</h5>
+        <div class="mock-grid-3 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_1.png?v=211" alt="Configured Exploration: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_2.png?v=211" alt="Configured Exploration: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_config_3.png?v=211" alt="Configured Exploration: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Adding tabs above the preview clarified state but added visual noise. The controls competed directly with the image, turning a quick viral share into what felt like a heavy editor.</p>
+
+        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 3 &middot; Pre-Share Sheet <span style="color: var(--accent);">(Chosen)</span></h5>
+        <div class="mock-grid-4 framer-reveal">
+          <div class="mock-col">
+            <p class="case-caption">IMAGE ONLY</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_1.png?v=211" alt="Extended Half Sheet: Image Only" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">IMAGE + PROMPT</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_2.png?v=211" alt="Extended Half Sheet: Image + Prompt" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">PROMPT EDITING</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_3.png?v=211" alt="Extended Half Sheet: Prompt Editing" loading="lazy">
+            </div>
+          </div>
+          <div class="mock-col">
+            <p class="case-caption">NATIVE SHARESHEET</p>
+            <div class="device-frame">
+              <img src="assets/mocks/sk_custom_4.png?v=211" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <p class="case-body">Splitting into two focused steps won decisively: a pre-share half sheet to toggle and edit the prompt, handing off to the native ShareKit sheet. Giving each step one clear job raised sender confidence to complete the share.</p>
+
+        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
+          <a href="https://ianyen.net/prototypes/prompt-sharing/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the live prototype</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; margin: 28px auto;">
+          <p class="case-caption">PROTOTYPE</p>
+          <div class="device-frame framer-reveal" style="max-width: 248px; margin-top: 10px;">
+            <video autoplay muted loop playsinline poster="assets/mocks/sk_extended_demo_poster.jpg?v=21">
+              <source src="assets/mocks/sk_extended_demo.mp4?v=21" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <h4 class="case-h4">Going 0 to 1 while making decisions scale</h4>
+        <p class="case-body">To let growth teams ship 0-to-1 bets without fragmenting the codebase, I defined a three-tier scaling model with PM and engineering so experiments promote only after multi-app demand and metrics prove out:</p>
+
+        <div class="case-grid-3">
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Turnkey</h4>
+            <p class="principle-desc">Ship native ShareKit out of the box for fast growth wins (NotebookLM, Maps)</p>
+          </div>
+          <div class="principle-card framer-reveal">
+            <h4 class="principle-title">Configured</h4>
+            <p class="principle-desc">Tested funnel variants within the shared layout and token model</p>
+          </div>
+          <div class="principle-card is-chosen-tier framer-reveal">
+            <h4 class="principle-title">Extended (Incubated)</h4>
+            <p class="principle-desc">0-to-1 growth experiments co-built on ShareKit infrastructure, tracked with conversion metrics before promotion</p>
+          </div>
+        </div>
+
+        <p class="case-body" style="margin-top: 24px;">Gemini ultimately chose not to ship prompt sharing at all over model-consistency and privacy trade-offs, so this flow never went live. Still, testing in code gave leadership a clear decision in days, established our incubation model, and clarified where ShareKit fit immediately: media-first sharing where users share outputs without needing extra authorship or edit steps.</p>
+      </div>
+    </section>
+
     <!-- Section: Shipped Growth Experiments & Launches (Moved Up for Growth Focus) -->
-    <section class="case-section alt-bg framer-reveal" id="adoption">
+    <section class="case-section framer-reveal" id="adoption">
       <div class="case-container">
         <p class="case-eyebrow">SHIPPED DESIGNS</p>
         <h2 class="case-h2">Moving Real Numbers Across</h2>
         <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
+        <p class="case-body">Even though Gemini did not ship prompt sharing, they and partner teams rolled ShareKit out across most media-first sharing flows, where a clean preview and native sheet fit without authorship controls. Here is what shipped and moved numbers across the funnel:</p>
 
-
-        <h4 class="case-h4">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
+        <h4 class="case-h4" style="margin-top: 32px;">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
         <p class="case-body">In Gemini mobile, actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were buried in the three-dot menu right after an AI answer. We simplified the action bar and routed all outbound distribution through ShareKit's native sheet for one clear path.</p>
 
         <div class="mock-group-split is-2-to-1 framer-reveal">
@@ -767,143 +904,6 @@
       </div>
     </section>
 
-    <!-- Section: 0-to-1 AI Viral Experiment (Gemini Prompt Sharing) -->
-    <section class="case-section framer-reveal" id="tier">
-      <div class="case-container">
-        <p class="case-eyebrow">0-TO-1 EXPLORATION</p>
-        <h2 class="case-h2">Gemini Prompt Sharing</h2>
-        <h3 class="case-h3-italic">Prototyping a Remix Acquisition Loop in Code</h3>
-        <p class="case-body">With outbound sharing lifted and the signed-out landing unblocked, Gemini pushed for a 0-to-1 World Cup remix loop: sharing a generated image alongside its prompt so recipients could remix it in one tap. Because this stretched beyond turnkey ShareKit, it also tested how the system could support custom growth bets.</p>
-        <p class="case-body">That introduced a clear trade-off: prompts drove recipient activation, but senders needed a way to edit out personal details first. Static mocks couldn't tell us whether an edit step would hurt completion or raise trust.</p>
-
-        <div class="mock-grid-2 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_prompt_1_curr.png?v=211" alt="Currently Supported Image Only Share" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption is-accent">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_prompt_2_want.png?v=211" alt="Gemini Prompt Sharing Image + Prompt" loading="lazy">
-            </div>
-          </div>
-        </div>
-
-        <h4 class="case-h4">Testing three conversion paths with interactive prototypes</h4>
-        <p class="case-body">Gemini's PM wanted a custom modal from day one. Instead of debating, I built interactive prototypes for three funnel paths and tested comprehension, confidence, and friction with users.</p>
-
-        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 1 &middot; Single Sheet</h5>
-        <div class="mock-grid-3 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_1.png?v=211" alt="Turnkey Exploration: Image Only" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_2.png?v=211" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">PROMPT EDITING</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_3.png?v=211" alt="Turnkey Exploration: Prompt Editing" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="case-body">Packing the image preview, prompt toggle, edit control, and share targets into one sheet caused immediate hesitation. Users misread toggle pills as send actions and were unsure whether their raw prompt would be exposed, risking drop-off right before sending.</p>
-
-        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 2 &middot; Tabbed Sheet</h5>
-        <div class="mock-grid-3 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_config_1.png?v=211" alt="Configured Exploration: Image Only" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_config_2.png?v=211" alt="Configured Exploration: Image + Prompt" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">PROMPT EDITING</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_config_3.png?v=211" alt="Configured Exploration: Prompt Editing" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="case-body">Adding tabs above the preview clarified state but added visual noise. The controls competed directly with the image, turning a quick viral share into what felt like a heavy editor.</p>
-
-        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 3 &middot; Pre-Share Sheet <span style="color: var(--accent);">(Chosen)</span></h5>
-        <div class="mock-grid-4 framer-reveal">
-          <div class="mock-col">
-            <p class="case-caption">IMAGE ONLY</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_1.png?v=211" alt="Extended Half Sheet: Image Only" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">IMAGE + PROMPT</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_2.png?v=211" alt="Extended Half Sheet: Image + Prompt" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">PROMPT EDITING</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_3.png?v=211" alt="Extended Half Sheet: Prompt Editing" loading="lazy">
-            </div>
-          </div>
-          <div class="mock-col">
-            <p class="case-caption">NATIVE SHARESHEET</p>
-            <div class="device-frame">
-              <img src="assets/mocks/sk_custom_4.png?v=211" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="case-body">Splitting into two focused steps won decisively: a pre-share half sheet to toggle and edit the prompt, handing off to the native ShareKit sheet. Giving each step one clear job raised sender confidence to complete the share.</p>
-
-        <div style="display: flex; justify-content: flex-start; margin: 24px 0 28px;">
-          <a href="https://ianyen.net/prototypes/prompt-sharing/#unlock=dXhpYW4xMg==" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try the live prototype</a>
-        </div>
-
-        <div style="display: flex; flex-direction: column; align-items: center; margin: 28px auto;">
-          <p class="case-caption">PROTOTYPE</p>
-          <div class="device-frame framer-reveal" style="max-width: 248px; margin-top: 10px;">
-            <video autoplay muted loop playsinline poster="assets/mocks/sk_extended_demo_poster.jpg?v=21">
-              <source src="assets/mocks/sk_extended_demo.mp4?v=21" type="video/mp4">
-            </video>
-          </div>
-        </div>
-
-        <h4 class="case-h4">Going 0 to 1 while making decisions scale</h4>
-        <p class="case-body">To let growth teams ship 0-to-1 bets without fragmenting the codebase, I defined a three-tier scaling model with PM and engineering so experiments promote only after multi-app demand and metrics prove out:</p>
-
-        <div class="case-grid-3">
-          <div class="principle-card framer-reveal">
-            <h4 class="principle-title">Turnkey</h4>
-            <p class="principle-desc">Ship native ShareKit out of the box for fast growth wins (NotebookLM, Maps)</p>
-          </div>
-          <div class="principle-card framer-reveal">
-            <h4 class="principle-title">Configured</h4>
-            <p class="principle-desc">Tested funnel variants within the shared layout and token model</p>
-          </div>
-          <div class="principle-card is-chosen-tier framer-reveal">
-            <h4 class="principle-title">Extended (Incubated)</h4>
-            <p class="principle-desc">0-to-1 growth experiments co-built on ShareKit infrastructure, tracked with conversion metrics before promotion</p>
-          </div>
-        </div>
-
-        <p class="case-body" style="margin-top: 24px;">Gemini later paused the launch over model-consistency and privacy trade-offs. Still, testing in code gave leadership a clear decision in days and established our incubation model for AI growth experiments.</p>
-      </div>
-    </section>
-
     <!-- Section: Reflection -->
     <section class="case-section alt-bg framer-reveal" id="learnings">
       <div class="case-container">
@@ -920,7 +920,7 @@
         <p class="case-body">Turnkey native infrastructure let NotebookLM unlock 1.6M monthly sharers and Maps lift WhatsApp shares 16% without bespoke rebuilds, freeing design and engineering velocity for higher-risk 0-to-1 AI growth experiments.</p>
 
         <h4 class="case-h4">What didn't work, and what I'd do differently</h4>
-        <p class="case-body">Pushing a single turnkey sheet failed when Gemini needed privacy controls for Prompt Sharing (Option 1 caused immediate hesitation), and the feature itself later paused over model-consistency and privacy risks outside the UI. Next time, I would bring trust, privacy, and partner-app PMs into funnel instrumentation earlier, and align on signed-out landing experiments with partner teams from day one rather than sequencing them after ShareSheet rollout, so we could move return-traffic activation on the same timeline as outbound share completion.</p>
+        <p class="case-body">Pushing a single turnkey sheet failed when Gemini needed privacy controls for Prompt Sharing (Option 1 caused immediate hesitation), and Gemini ultimately chose not to ship prompt sharing at all over model-consistency and privacy risks outside the UI. Next time, I would bring trust, privacy, and partner-app PMs into funnel instrumentation earlier, and align on signed-out landing experiments with partner teams from day one rather than sequencing them after ShareSheet rollout, so we could move return-traffic activation on the same timeline as outbound share completion.</p>
       </div>
     </section>
     <!-- Next Case Study -->
