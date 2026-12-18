@@ -172,7 +172,8 @@
         <h3 class="case-h3-italic">Why Fragmented Sharing Was Costing Real Growth</h3>
         <p class="case-body">Organic sharing is a core consumer acquisition engine: every shared AI answer, audio overview, or saved place brings a new user into the product at peak value.</p>
         <p class="case-body">Yet every Google app wanting more than the bare OS ShareSheet had built a one-off flow. Auditing Maps, YouTube, Gemini, and Photos revealed four different entry points, previews, and action models, forcing users to relearn sharing and growth teams to rebuild the same leaky funnel.</p>
-        <p class="case-body">My mandate: build one measurable, native-first sharing surface across iOS, Android, and Web, launching with Gemini, NotebookLM, and Maps.</p>
+        <p class="case-body">Partner teams initially asked for custom, app-specific modals or a fully Google-branded replacement for the OS sheet. Using our cross-app audit and funnel data, I pushed back on that brief: rebuilding OS contact ranking and breaking system muscle memory would hurt conversion. Instead, I aligned leadership around one native-first sharing surface across iOS, Android, and Web, launching with Gemini, NotebookLM, and Maps.</p>
+        <p class="case-body">I owned the core Splitti interaction model, cross-platform component architecture, and interactive coded prototypes, while collaborating with partner-app designers and PMs on surface entry points and with engineering on OS-level feasibility and A/B instrumentation.</p>
 
         <div class="mock-grid-4 framer-reveal">
           <div class="mock-col">
@@ -477,8 +478,8 @@
         <p class="case-eyebrow">THE SYSTEM</p>
         <h2 class="case-h2">Designing With the OS,</h2>
         <h3 class="case-h3-italic">Not Against It</h3>
-        <p class="case-body">Mobile growth converts best when it feels native. Rather than replacing the iOS and Android ShareSheet, our framework (<strong>Splitti</strong>) layers a rich preview and personalized action row directly over the system sheet.</p>
-        <p class="case-body">The OS handles contact ranking, recent threads, and gestures. ShareKit owns the conversion levers: visual previews, clear attribution, and consistent app actions.</p>
+        <p class="case-body">We evaluated building a custom Google-wide ShareSheet from scratch, but custom sheets lose access to OS-level contact ranking and force users to relearn gestures. Rather than fighting the OS, our framework (<strong>Splitti</strong>) layers a rich preview and personalized action row directly over the native iOS and Android sheet.</p>
+        <p class="case-body">That split let the OS keep what it does best (contact ranking, recent threads, and speed) while ShareKit owned the conversion levers: visual previews, clear attribution, and consistent app actions without per-app maintenance.</p>
 
         <!-- Hero Visual: ShareKit Desktop Dialog & Splitti Mobile Wireframe -->
         <div class="case-hero-stage is-wide-slide is-sharekit-hero-scaled framer-reveal" style="max-width: 680px; margin: 32px auto 40px !important;">
@@ -852,6 +853,9 @@
 
         <h4 class="case-h4">Pair 0-to-1 growth bets with scalable infrastructure</h4>
         <p class="case-body">Turnkey native infrastructure let NotebookLM unlock 1.6M monthly sharers and Maps lift WhatsApp shares 16% without bespoke rebuilds, freeing design and engineering velocity for higher-risk 0-to-1 AI growth experiments.</p>
+
+        <h4 class="case-h4">What didn't work, and what I'd do differently</h4>
+        <p class="case-body">Pushing a single turnkey sheet failed when Gemini needed privacy controls for Prompt Sharing (Option 1 caused immediate hesitation), and the feature itself later paused over model-consistency and privacy risks outside the UI. Next time, I would bring trust, privacy, and partner-app PMs into funnel instrumentation earlier, and tackle the signed-out recipient landing page in parallel with the ShareSheet rather than as a separate downstream workstream, so we could move return-traffic activation as aggressively as outbound share completion.</p>
       </div>
     </section>
     <!-- Next Case Study -->

@@ -303,7 +303,7 @@
         <h2 class="case-h2">The Brief</h2>
         <h3 class="case-h3-italic">No One Could Define</h3>
         <p class="case-body">In 2025, a company-wide AI push asked Google Contacts to automatically capture the people users interact with across Google, summed up in one line: <strong>"Hey Google, remember everyone for me."</strong></p>
-        <p class="case-body">As sole product designer, I moved the team past an open-ended prompt, validated where users actually lost people context, and turned that research into <em><u>3 features</u></em> shipped to production.</p>
+        <p class="case-body">As lead product designer, I owned the end-to-end UX vision, sprint facilitation, coded prototypes, HITL interaction patterns, and the UX eval framework. I partnered with UXR on rapid privacy testing, with Pixel and Gmail partner teams on surface integration, and with PM and engineering to calibrate confidence thresholds and ship <em><u>3 features</u></em> to production.</p>
 
         <div class="ai-prototypes-intro">
           <span class="feature-tag">PROTOTYPES I BUILT</span>
@@ -611,6 +611,7 @@
             </div>
           </div>
         </div>
+        <p class="case-body" style="margin-top: 16px;">Across these four explorations, the trade-off was visibility versus chat flow. Option D (collapsed inline) kept the conversation clean but hid what the agent was about to overwrite, which failed trust checks in research. Option A (expanded details) showed every field but felt too heavy inside a chat turn. We chose a compact confirmation card that surfaces only the exact field being changed alongside equal-weight Approve and Dismiss actions, keeping high-stakes edits transparent without derailing the conversation.</p>
 
         <h4 class="case-h4">Designing Deterministic UX Evals for Google Contacts' AI Agent</h4>
         <p class="case-body">The model is non-deterministic, so my job was to make the trust boundary deterministic. To de-risk an autonomous contact-creation agent, I built a multi-tier UX eval framework that moved QA from spot-checks to regression-tested benchmarks. Instead of grading conversational fluency, I curated a golden dataset of <strong>50+ edge cases</strong>, including unformatted phone numbers, multi-turn corrections, and duplicate records. This reduced contact-overwrite errors, calibrated friction thresholds for inline confirmation cards, and set our criteria for shipping state-altering agentic tools.</p>
@@ -977,6 +978,9 @@
 
         <h4 class="case-h4">User trust isn't one thing</h4>
         <p class="case-body">Trust is contextual, relational, and depends on the type of data involved. That insight shaped how we handled privacy UX across the entire roadmap.</p>
+
+        <h4 class="case-h4">What didn't work, and what I'd do differently</h4>
+        <p class="case-body">Two early bets didn't survive validation: silent auto-saving triggered immediate privacy pushback in UXR (especially for gate codes and social handles), and our third CUJ around physical-to-digital networking handoff didn't make the roadmap because OS and hardware friction outweighed how rarely users needed it compared to messaging and Gmail. Next time, I would define the golden UX eval dataset and dismissal feedback loop before writing UI specs, so design and ML engineers calibrate confidence thresholds together from week one instead of patching edge cases after initial prototypes.</p>
       </div>
     </section>
 
