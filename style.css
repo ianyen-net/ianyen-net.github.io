@@ -9482,7 +9482,7 @@ body[data-theme="light"] .leo-exp-role-card:hover::after {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1.38fr;
   gap: 24px;
-  align-items: end;
+  align-items: start;
   width: 100%;
   max-width: 1020px;
   margin: 28px auto 8px;
