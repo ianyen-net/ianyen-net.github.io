@@ -5907,6 +5907,18 @@ body[data-theme="light"] .frameless-mock.is-elevated-dialog img {
   gap: 28px;
 }
 
+.mock-group-split.is-2-to-1 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  max-width: 780px;
+}
+
+.mock-group-split.is-2-to-1 .mock-single {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+
 .mock-group-split.is-1-to-3 .mock-single {
   display: grid;
   grid-template-columns: 1fr;
