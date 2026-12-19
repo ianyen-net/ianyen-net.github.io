@@ -563,7 +563,7 @@
         </div>
 
         <h4 class="case-h4">Component variants and color palettes</h4>
-        <p class="case-body">Using the same Antigravity and Figma MCP workflow, I audited our Figma files across partner design systems to generate component variants and check contrast. The audit caught rogue hex codes, detached instances, and an inconsistency between the native OS ShareSheet color scheme and Splitti's button colors. Updating those tokens aligned Splitti's buttons with system sheet surfaces across light, dark, and partner brand themes before engineering handoff.</p>
+        <p class="case-body">Using the same Antigravity and Figma MCP workflow, I audited our Figma files across partner design systems to generate component variants and check contrast. The audit caught rogue hex codes, detached instances, and an inconsistency between the native OS ShareSheet color scheme and Splitti's button colors. Because Splitti always sits over a dark scrim even in light mode, standard light-theme primary and secondary button tokens did not translate well (the primary color looked too subtle against the darkened backdrop). We introduced dedicated dark-scrim button overrides and aligned Splitti's tokens with system sheet surfaces across light, dark, and partner brand themes before engineering handoff.</p>
 
         <h4 class="case-h4">Stress-testing with dynamic content</h4>
         <p class="case-body">Instead of Lorem Ipsum, I tested Splitti with real copy in languages like German and Chinese, error messages, and long strings to make sure the layout and text wrapping held up.</p>
