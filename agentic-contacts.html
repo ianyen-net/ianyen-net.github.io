@@ -477,23 +477,67 @@
         <h2 class="case-h2">Testing Privacy Edge Cases</h2>
         <h3 class="case-h3-italic">With Rapid Research</h3>
         <p class="case-body">With those three CUJs as our evaluation criteria, we took our sprint prototypes straight into rapid qualitative research to test where helpful automation crosses into a privacy breach. To stress-test our second CUJ around retrieving contact details from messages, we showed participants a scenario where <strong>a friend shared their address, gate code, and Venmo handle, and Contacts auto-saved all of it</strong> so we could see where users drew the line on automated curation.</p>
+        <style>
+          #research .val-mock-wrap { position: relative; }
+          #research .val-mock-wrap.is-connector { z-index: 6; }
+          #research .val-mock-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 4;
+          }
+          @media (max-width: 768px) {
+            #research .val-pencil-arrow { display: none; }
+          }
+        </style>
         <div class="mock-grid-3 framer-reveal">
           <div class="mock-col">
             <p class="case-caption">1 &middot; CONVERSATION</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ai_val_1_chat.png?v=19" alt="Conversation sharing gate code and Venmo" loading="lazy">
+            <div class="val-mock-wrap">
+              <div class="device-frame">
+                <img src="assets/mocks/ai_val_1_chat.png?v=19" alt="Conversation sharing gate code and Venmo" loading="lazy">
+              </div>
+              <svg class="val-mock-svg" viewBox="0 0 640 1420" aria-hidden="true">
+                <rect x="9" y="203" width="269" height="72" rx="34" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+                <rect x="9" y="1188" width="331" height="69" rx="34" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+              </svg>
             </div>
           </div>
           <div class="mock-col">
             <p class="case-caption">2 &middot; CONTACT CARD</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ai_val_2_profile.png?v=208" alt="Contact Card auto-saved details" loading="lazy">
+            <div class="val-mock-wrap is-connector">
+              <div class="device-frame">
+                <img src="assets/mocks/ai_val_2_profile.png?v=208" alt="Contact Card auto-saved details" loading="lazy">
+              </div>
+              <svg class="val-mock-svg" viewBox="0 0 640 1420" aria-hidden="true">
+                <rect x="21" y="983" width="595" height="197" rx="28" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+                <rect x="21" y="1195" width="595" height="155" rx="28" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+                <circle cx="438.5" cy="145.5" r="34" fill="rgba(255, 59, 92, 0.13)" stroke="#FF3B5C" stroke-width="5.5"/>
+                <g class="val-pencil-arrow">
+                  <defs>
+                    <marker id="valPencilArrowHead" viewBox="0 0 12 12" refX="8.5" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                      <path d="M1.5 1.5L9.5 6L1.5 10.5" fill="none" stroke="#FF3B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </marker>
+                  </defs>
+                  <path d="M464 122 Q588 46 696 122" fill="none" stroke="#FF3B5C" stroke-width="6" stroke-linecap="round" marker-end="url(#valPencilArrowHead)"/>
+                </g>
+              </svg>
             </div>
           </div>
           <div class="mock-col">
             <p class="case-caption">3 &middot; REVIEW SUGGESTIONS</p>
-            <div class="device-frame">
-              <img src="assets/mocks/ai_val_3_add.png?v=19" alt="Review Contact Suggestions" loading="lazy">
+            <div class="val-mock-wrap">
+              <div class="device-frame">
+                <img src="assets/mocks/ai_val_3_add.png?v=19" alt="Review Contact Suggestions" loading="lazy">
+              </div>
+              <svg class="val-mock-svg" viewBox="0 0 640 1420" aria-hidden="true">
+                <rect x="21" y="519" width="597" height="217" rx="28" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+                <rect x="21" y="743" width="597" height="216" rx="28" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+                <rect x="21" y="966" width="597" height="217" rx="28" fill="rgba(255, 59, 92, 0.11)" stroke="#FF3B5C" stroke-width="6"/>
+              </svg>
             </div>
           </div>
         </div>
