@@ -30,6 +30,59 @@
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/GoogleSansMono-Variable.ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=286">
   <link rel="stylesheet" href="foldfolio.css?v=325">
+  <style>
+    .sk-os-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sk-os-header-row.is-right {
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+    .sk-os-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    body[data-theme="dark"] .sk-os-toggle {
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .sk-os-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Geist', 'Inter', -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sk-os-btn:hover {
+      color: var(--text-primary);
+    }
+    .sk-os-btn.is-active {
+      background: var(--text-primary);
+      color: var(--bg-page);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    body[data-theme="dark"] .sk-os-btn.is-active {
+      background: #F5F5F8;
+      color: #0D0E12;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+    }
+  </style>
 </head>
 <body data-theme="light" id="top" class="case-study-body is-locked">
   <script>if(sessionStorage.getItem('ian-case-auth')==='208984112481814036c6a8fb96017106d2c7ba8bf1b64c2ae5b44a5d7b283cec'){document.body.classList.remove('is-locked');}</script>
@@ -116,23 +169,29 @@
         </header>
 
         <!-- Hero Visual: Unified System Across Gemini, NotebookLM, Maps iOS & Maps Desktop (Slide 89) -->
-        <div class="sk-hero-unified-row framer-reveal">
+        <div class="sk-os-header-row is-right framer-reveal">
+          <div class="sk-os-toggle" role="tablist" aria-label="Toggle hero mobile share sheets between iOS and Android" data-os-toggle="hero">
+            <button type="button" class="sk-os-btn is-active" role="tab" aria-selected="true" data-os="ios">iOS</button>
+            <button type="button" class="sk-os-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+          </div>
+        </div>
+        <div class="sk-hero-unified-row framer-reveal" data-os-group="hero">
           <div class="sk-hero-unified-item is-mobile">
             <p class="case-caption">GEMINI</p>
             <div class="sk-hero-unified-media">
-              <img src="assets/mocks/sk_s89_1.png?v=1" alt="ShareKit on Gemini mobile">
+              <img src="assets/mocks/sk_s89_1.png?v=1" data-ios-src="assets/mocks/sk_s89_1.png?v=1" data-android-src="assets/mocks/sk_s89_1_android.png?v=1" alt="ShareKit on Gemini mobile">
             </div>
           </div>
           <div class="sk-hero-unified-item is-mobile">
             <p class="case-caption">NOTEBOOKLM</p>
             <div class="sk-hero-unified-media">
-              <img src="assets/mocks/sk_s89_2.png?v=1" alt="ShareKit on NotebookLM mobile">
+              <img src="assets/mocks/sk_s89_2.png?v=1" data-ios-src="assets/mocks/sk_s89_2.png?v=1" data-android-src="assets/mocks/sk_s89_2_android.png?v=1" alt="ShareKit on NotebookLM mobile">
             </div>
           </div>
           <div class="sk-hero-unified-item is-mobile">
-            <p class="case-caption">MAPS iOS</p>
+            <p class="case-caption" data-ios-caption="MAPS iOS" data-android-caption="MAPS ANDROID">MAPS iOS</p>
             <div class="sk-hero-unified-media">
-              <img src="assets/mocks/sk_s89_3.png?v=3" alt="ShareKit on Google Maps iOS">
+              <img src="assets/mocks/sk_s89_3.png?v=3" data-ios-src="assets/mocks/sk_s89_3.png?v=3" data-android-src="assets/mocks/sk_s89_3_android.png?v=1" alt="ShareKit on Google Maps mobile">
             </div>
           </div>
           <div class="sk-hero-unified-item is-desktop">
@@ -596,18 +655,24 @@
         <h4 class="case-h4">Testing three conversion paths with interactive prototypes</h4>
         <p class="case-body">Gemini's PM wanted a custom modal from day one. Instead of debating, I built interactive prototypes for three funnel paths and tested comprehension, confidence, and friction with users.</p>
 
-        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 1 &middot; Turnkey (Single Sheet)</h5>
-        <div class="mock-grid-3 framer-reveal">
+        <div class="sk-os-header-row" style="margin-top: 40px; margin-bottom: 14px;">
+          <h5 class="case-h4" style="font-size: 20px; margin: 0;">Option 1 &middot; Turnkey (Single Sheet)</h5>
+          <div class="sk-os-toggle" role="tablist" aria-label="Toggle Option 1 share sheets between iOS and Android" data-os-toggle="opt1">
+            <button type="button" class="sk-os-btn is-active" role="tab" aria-selected="true" data-os="ios">iOS</button>
+            <button type="button" class="sk-os-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+          </div>
+        </div>
+        <div class="mock-grid-3 framer-reveal" data-os-group="opt1">
           <div class="mock-col">
             <p class="case-caption">IMAGE ONLY</p>
             <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_1.png?v=211" alt="Turnkey Exploration: Image Only" loading="lazy">
+              <img src="assets/mocks/sk_turnkey_1.png?v=211" data-ios-src="assets/mocks/sk_turnkey_1.png?v=211" data-android-src="assets/mocks/sk_turnkey_1_android.png?v=1" alt="Turnkey Exploration: Image Only" loading="lazy">
             </div>
           </div>
           <div class="mock-col">
             <p class="case-caption">IMAGE + PROMPT</p>
             <div class="device-frame">
-              <img src="assets/mocks/sk_turnkey_2.png?v=211" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
+              <img src="assets/mocks/sk_turnkey_2.png?v=211" data-ios-src="assets/mocks/sk_turnkey_2.png?v=211" data-android-src="assets/mocks/sk_turnkey_2_android.png?v=1" alt="Turnkey Exploration: Image + Prompt" loading="lazy">
             </div>
           </div>
           <div class="mock-col">
@@ -619,18 +684,24 @@
         </div>
         <p class="case-body">Packing the image preview, prompt toggle, edit control, and share targets into one sheet caused immediate hesitation. Users misread toggle pills as send actions and were unsure whether their raw prompt would be exposed, risking drop-off right before sending.</p>
 
-        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 2 &middot; Configured (Tabbed Sheet)</h5>
-        <div class="mock-grid-3 framer-reveal">
+        <div class="sk-os-header-row" style="margin-top: 40px; margin-bottom: 14px;">
+          <h5 class="case-h4" style="font-size: 20px; margin: 0;">Option 2 &middot; Configured (Tabbed Sheet)</h5>
+          <div class="sk-os-toggle" role="tablist" aria-label="Toggle Option 2 share sheets between iOS and Android" data-os-toggle="opt2">
+            <button type="button" class="sk-os-btn is-active" role="tab" aria-selected="true" data-os="ios">iOS</button>
+            <button type="button" class="sk-os-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+          </div>
+        </div>
+        <div class="mock-grid-3 framer-reveal" data-os-group="opt2">
           <div class="mock-col">
             <p class="case-caption">IMAGE ONLY</p>
             <div class="device-frame">
-              <img src="assets/mocks/sk_config_1.png?v=211" alt="Configured Exploration: Image Only" loading="lazy">
+              <img src="assets/mocks/sk_config_1.png?v=211" data-ios-src="assets/mocks/sk_config_1.png?v=211" data-android-src="assets/mocks/sk_config_1_android.png?v=1" alt="Configured Exploration: Image Only" loading="lazy">
             </div>
           </div>
           <div class="mock-col">
             <p class="case-caption">IMAGE + PROMPT</p>
             <div class="device-frame">
-              <img src="assets/mocks/sk_config_2.png?v=211" alt="Configured Exploration: Image + Prompt" loading="lazy">
+              <img src="assets/mocks/sk_config_2.png?v=211" data-ios-src="assets/mocks/sk_config_2.png?v=211" data-android-src="assets/mocks/sk_config_2_android.png?v=1" alt="Configured Exploration: Image + Prompt" loading="lazy">
             </div>
           </div>
           <div class="mock-col">
@@ -642,8 +713,14 @@
         </div>
         <p class="case-body">Adding tabs above the preview clarified state but added visual noise. The controls competed directly with the image, turning a quick viral share into what felt like a heavy editor.</p>
 
-        <h5 class="case-h4" style="font-size: 20px; margin-top: 40px; margin-bottom: 14px;">Option 3 &middot; Pre-Share Sheet <span style="color: var(--accent);">(Chosen)</span></h5>
-        <div class="mock-grid-4 framer-reveal">
+        <div class="sk-os-header-row" style="margin-top: 40px; margin-bottom: 14px;">
+          <h5 class="case-h4" style="font-size: 20px; margin: 0;">Option 3 &middot; Pre-Share Sheet <span style="color: var(--accent);">(Chosen)</span></h5>
+          <div class="sk-os-toggle" role="tablist" aria-label="Toggle Option 3 share sheet between iOS and Android" data-os-toggle="opt3">
+            <button type="button" class="sk-os-btn is-active" role="tab" aria-selected="true" data-os="ios">iOS</button>
+            <button type="button" class="sk-os-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+          </div>
+        </div>
+        <div class="mock-grid-4 framer-reveal" data-os-group="opt3">
           <div class="mock-col">
             <p class="case-caption">IMAGE ONLY</p>
             <div class="device-frame">
@@ -665,7 +742,7 @@
           <div class="mock-col">
             <p class="case-caption">NATIVE SHARESHEET</p>
             <div class="device-frame">
-              <img src="assets/mocks/sk_custom_4.png?v=211" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
+              <img src="assets/mocks/sk_custom_4.png?v=211" data-ios-src="assets/mocks/sk_custom_4.png?v=211" data-android-src="assets/mocks/sk_custom_4_android.png?v=1" alt="Extended Half Sheet: ShareSheet Handoff" loading="lazy">
             </div>
           </div>
         </div>
@@ -714,10 +791,16 @@
         <h3 class="case-h3-italic">Gemini, NotebookLM, and Google Maps</h3>
         <p class="case-body">Even though Gemini did not ship prompt sharing, they and partner teams rolled ShareKit out across most media-first sharing flows, where a clean preview and native sheet fit without authorship controls. Here is what shipped and moved numbers across the funnel:</p>
 
-        <h4 class="case-h4" style="margin-top: 32px;">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
-        <p class="case-body">In Gemini mobile, actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were buried in the three-dot menu right after an AI answer. We simplified the action bar and routed all outbound distribution through ShareKit's native sheet for one clear path.</p>
+        <div class="sk-os-header-row" style="margin-top: 32px;">
+          <h4 class="case-h4" style="margin: 0;">Gemini Mobile: Consolidating the Action Bar to Lift Share Conversion</h4>
+          <div class="sk-os-toggle" role="tablist" aria-label="Toggle Gemini Mobile after mock between iOS and Android" data-os-toggle="gemini-after">
+            <button type="button" class="sk-os-btn is-active" role="tab" aria-selected="true" data-os="ios">iOS</button>
+            <button type="button" class="sk-os-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+          </div>
+        </div>
+        <p class="case-body" style="margin-top: 12px;">In Gemini mobile, actions like <em>"Export to Docs"</em> and <em>"Draft in Gmail"</em> were buried in the three-dot menu right after an AI answer. We simplified the action bar and routed all outbound distribution through ShareKit's native sheet for one clear path.</p>
 
-        <div class="mock-group-split is-2-to-1 framer-reveal">
+        <div class="mock-group-split is-2-to-1 framer-reveal" data-os-group="gemini-after">
           <div class="mock-group-half">
             <p class="case-caption">BEFORE</p>
             <div class="mock-pair">
@@ -736,7 +819,7 @@
             <p class="case-caption is-accent">AFTER</p>
             <div class="mock-single">
               <div class="device-frame">
-                <img src="assets/mocks/sk_gem_after_anim.gif?v=2" alt="Gemini After: pulling up the ShareKit sheet reveals Export to Docs and Draft in Gmail" loading="lazy">
+                <img src="assets/mocks/sk_gem_after_anim.gif?v=2" data-ios-src="assets/mocks/sk_gem_after_anim.gif?v=2" data-android-src="assets/mocks/sk_gem_after_android_anim.gif?v=1" alt="Gemini After: pulling up the ShareKit sheet reveals Export to Docs and Draft in Gmail" loading="lazy">
               </div>
             </div>
           </div>
@@ -756,14 +839,20 @@
           </div>
         </div>
 
-        <h4 class="case-h4" style="margin-top: 64px;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
-        <p class="case-body">Before ShareKit, NotebookLM had no artifact sharing, stranding Audio Overviews and videos inside the app. Adopting ShareKit's turnkey sheet shipped 0-to-1 sharing with zero custom UI, turning AI outputs into an organic acquisition channel.</p>
+        <div class="sk-os-header-row" style="margin-top: 64px;">
+          <h4 class="case-h4" style="margin: 0;">NotebookLM: 0-to-1 AI Artifact Sharing Loop</h4>
+          <div class="sk-os-toggle" role="tablist" aria-label="Toggle NotebookLM share sheet between iOS and Android" data-os-toggle="nlm">
+            <button type="button" class="sk-os-btn is-active" role="tab" aria-selected="true" data-os="ios">iOS</button>
+            <button type="button" class="sk-os-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+          </div>
+        </div>
+        <p class="case-body" style="margin-top: 12px;">Before ShareKit, NotebookLM had no artifact sharing, stranding Audio Overviews and videos inside the app. Adopting ShareKit's turnkey sheet shipped 0-to-1 sharing with zero custom UI, turning AI outputs into an organic acquisition channel.</p>
 
-        <div class="mock-grid-3 framer-reveal">
+        <div class="mock-grid-3 framer-reveal" data-os-group="nlm">
           <div class="mock-col">
             <p class="case-caption">1 &middot; SHARE SHEET</p>
             <div class="device-frame">
-              <img src="assets/mocks/sk_nlm_2.png?v=15" alt="NotebookLM ShareKit share sheet" loading="lazy">
+              <img src="assets/mocks/sk_nlm_2.png?v=15" data-ios-src="assets/mocks/sk_nlm_2.png?v=15" data-android-src="assets/mocks/sk_nlm_2_android.png?v=1" alt="NotebookLM ShareKit share sheet" loading="lazy">
             </div>
           </div>
           <div class="mock-col">
@@ -879,5 +968,34 @@
 
 
   <script src="script.js?v=242"></script>
+  <script>
+    (function() {
+      document.querySelectorAll('.sk-os-toggle').forEach(function(toggle) {
+        var groupName = toggle.getAttribute('data-os-toggle');
+        var group = document.querySelector('[data-os-group="' + groupName + '"]');
+        if (!group) return;
+        toggle.querySelectorAll('.sk-os-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var os = btn.getAttribute('data-os');
+            toggle.querySelectorAll('.sk-os-btn').forEach(function(b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            group.querySelectorAll('img[data-ios-src][data-android-src]').forEach(function(img) {
+              var nextSrc = img.getAttribute(os === 'android' ? 'data-android-src' : 'data-ios-src');
+              if (nextSrc && img.getAttribute('src') !== nextSrc) {
+                img.setAttribute('src', nextSrc);
+              }
+            });
+            group.querySelectorAll('[data-ios-caption][data-android-caption]').forEach(function(cap) {
+              var nextText = cap.getAttribute(os === 'android' ? 'data-android-caption' : 'data-ios-caption');
+              if (nextText) cap.textContent = nextText;
+            });
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
